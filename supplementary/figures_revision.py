@@ -6,7 +6,7 @@ data files are unchanged and nothing is recomputed.
                      (results/stated/inject_posthoc.csv, inject_windows_posthoc.csv); (b) the margin a window needs on
                      pasts resampled from real weeks, and the certified margin (results/calendar/pasts_curve_posthoc.csv);
                      (c) share of such pasts below 0.8 by the true drift (pasts_rules_posthoc.csv); (d) the stated-drift
-                     run by quarter (results/confirm4/season_posthoc.csv)
+                     run by quarter (results/confirm4/season_posthoc.csv; descriptive, so without the line at delta)
   fig_readings.pdf   appendix figure 'Further readings': (a) measured distance profile (results/stated/dev_profile.csv);
                      (b) after a break (step_posthoc.csv, step_windows_posthoc.csv); (c) coverage by day of the week
                      (results/calendar/weekday_posthoc.csv); (d) windows at the certificate's level (windows_posthoc.csv)
@@ -98,7 +98,6 @@ def p_quarters(a, R4):
     for arm, col, mk, lab, ky in (("long window", GREEN, "v", "$3\\!\\times\\!10^{-5}$", 34.0), ("primary", RED, "o", "$3\\!\\times\\!10^{-4}$", 28.6)):
         rows = sorted([r for r in Q if r["arm"] == arm], key=lambda r: int(r["quarter"])); face = "white" if arm != "primary" else col
         a.plot([int(r["quarter"]) for r in rows], [fl(r["below"]) for r in rows], color=col, marker=mk, ms=2.8, lw=1.0, mfc=face, mew=0.8); a.plot([5.95], [ky], mk, color=col, ms=2.8, mfc=face, mew=0.8); a.text(6.4, ky, lab, color=col, fontsize=7, ha="left", va="center")
-    a.plot([-0.5, 9.5], [10, 10], color="k", lw=0.5, ls=(0, (4, 3)), zorder=0)                    # delta
     a.set_xlim(-0.5, 9.5); a.set_xticks([0, 4, 8]); a.set_xticklabels(["Aug\n2012", "Aug\n2013", "Aug\n2014"], linespacing=0.9); a.set_xticks([2, 6], minor=True); a.set_ylim(0, 37); a.set_yticks([0, 10, 20, 30])
     a.set_xlabel("quarter beginning"); a.set_ylabel("series below 0.8 (%)")
 

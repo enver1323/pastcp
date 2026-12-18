@@ -12,26 +12,25 @@ $\delta\in(0,1)$ and $L=\log(1/\delta)$.
 \paragraph{Three coverages.} A rule is an $\cF_J$-measurable threshold $\hat q$. A user wants its \emph{coverage given
 the past}, $G_J(\hat q)$: the share of the next period it is expected to cover given everything known. When the past
 moves the next period's law, $G_J$ is random, and a certificate is stated against a \emph{reference law} $\Fs$: a
-continuous CDF fixed in advance, with $(1-\alpha)$-quantile $\us$. Between the two lies \emph{coverage given a state},
-whose reference is the next period's law given an observable \emph{state} $s_{J+1}$.
+continuous CDF that does not depend on the data, with $(1-\alpha)$-quantile $\us$. The rule does not know $\Fs$; the
+user states only how far the past may lie from it. Between the two lies \emph{coverage given a state}, whose reference
+is the next period's law given an observable \emph{state} $s_{J+1}$.
 
 \begin{definition}[Validity]\label{def:valid}
 A rule is $(\alpha,\delta)$-\emph{valid for} $\Fs$ over a class of worlds if $\PP\bigl(\Fs(\hat q)<1-\alpha\bigr)\le\delta$
 in every world of the class; \emph{valid given a state} if the same holds with the next period's law given its state,
 $F^{(s_{J+1})}$, in place of $\Fs$, at a level $1-\alpha_{s_{J+1}}$ that may differ by state; and \emph{valid given the
-past} if $\PP\bigl(G_J(\hat q)<1-\alpha\bigr)\le\delta$.
+past} if $\PP\bigl(G_J(\hat q)<1-\alpha\bigr)\le\delta$: the deployed threshold covers in all but a share $\delta$ of pasts.
 \end{definition}
-
-This is calibration-conditional coverage: the deployed threshold covers in all but a share $\delta$ of pasts.
 
 \paragraph{Displacement.} Let $D_k(u)=G_{J-k}(u)-\Fs(u)$ for $k\ge1$: how much more of the period $k$ back than of the
 reference the threshold $u$ was expected to cover. Let $D_0(u)=G_J(u)-\Fs(u)$ be the \emph{target's own displacement}.
 For weights $w_k\ge0$ and a level $\lambda$, let $q$ solve $\sum_kw_kG_{J-k}(q)=\lambda\sum_kw_k$, the population
 version of a weighted quantile of the past. Then
 \begin{equation}\label{eq:bias}
-G_J(q)\;=\;\lambda-\frac{\sum_kw_k\,D_k(q)}{\sum_kw_k}+D_0(q),
+G_J(q)\;=\;\lambda-\frac{\sum_kw_k\,D_k(q)}{\sum_kw_k}+D_0(q).
 \end{equation}
-the identity of the introduction. Under independence $\Fs=G_J$ and $D_0=0$.
+Under independence $\Fs=G_J$ and $D_0=0$.
 
 \begin{assumption}[Displacement budget]\label{as:budget}
 Costs $c_1,c_2,\ldots\ge0$, fixed in advance, satisfy $\lvert D_k(\us)\rvert\le c_k$ almost surely for every period
@@ -40,7 +39,7 @@ in use.
 
 This holds when the law $k$ periods back is within $c_k$ of the reference in Kolmogorov distance, the usual way of
 stating drift \citep{barber2023,han2024}, and it asks for less. It concerns one threshold in the tail, where a shift of
-the scores moves a law least (for a Gaussian shift, $2.3$ times less at the $0.9$-quantile). And the proof uses it only
+the scores moves a law least. And the proof uses it only
 through two weighted means of $D_k=D_k(\us)$,
 \begin{equation}\label{eq:avg}
 \textstyle\sum_kw_kD_k\le\sum_kw_kc_k,\qquad-\sum_kw_k^2D_k\le\sum_kw_k^2c_k,
@@ -106,7 +105,7 @@ Under the assumptions of Theorem~\ref{thm:main}:
 term is at most $\kappa\lVert w\rVert_2/\lVert w\rVert_1+2\varpi/W$, where the last term is absent if $b=1$.
 (b) \emph{Water-filling.} Let $V(\mu)=\sum_k\pos{\mu-c_k}^2$ and
 $\kappa^2(\mu)=2L\min\bigl\{\alpha+\mu,\ \tfrac14,\ \tfrac{\phi}{b}(\alpha+\mu)+\tfrac13\mu\bar q\bigr\}$. If
-$V(\mu)\ge\kappa^2(\mu)$, the weights $\pos{\mu-c_k}$ are valid at margin $\mu$; and with $\kappa$ held fixed, no
+$V(\mu)\ge\kappa^2(\mu)$, the weights $\pos{\mu-c_k}$ are valid at margin $\mu$; and with $\kappa$ held fixed and the range term left out, no
 weights meet (a) with a margin below the solution $\mu^\ast$ of $V(\mu)=\kappa^2$.
 (c) \emph{Drift.} If $c_k=k\Delta$, a uniform window of the last $K$ periods has mean cost $\Delta(K+1)/2$ and noise at
 most $\kappa/\sqrt K$ (plus $2\varpi/K$ if $b>1$), so for $b=1$ a margin $m$ is valid for every
@@ -143,8 +142,10 @@ $\PP\bigl(\text{the rule certifies and }F^{(s_{J+1})}(\hat q)<1-\alpha_{s_{J+1}}
 \end{theorem}
 
 Only the state's own periods carry weight, so a state seen in a share $\pi$ of periods has a margin about $\pi^{-1/3}$
-times larger (Theorem~\ref{thm:count}), hence a lower level. Stating is cheaper; certifying is safer when the state's
-effect can move after $J_0$. Neither pays for $D^{(s)}_0$, which can be measured one refinement at a time:
+times larger (Theorem~\ref{thm:count}), hence a lower level. As in Theorem~\ref{thm:main} costs enter through weighted
+means, so what the past says beyond the state is paid on average, by an allowance (Appendix~\ref{app:cert}). The bound is
+joint with the state: given a state of probability $\pi$ read off the scores it is $\delta/(K\pi)$
+(Remark~\ref{rem:inhand}). Stating is cheaper; certifying is safer when the state's effect can move after $J_0$. Neither pays for $D^{(s)}_0$, which can be measured one refinement at a time:
 
 \begin{definition}[Shortfall of a state]\label{def:suff}
 A \emph{refinement} $s'$ of the state is a finer state, known when the period starts, whose value determines $s$. The
@@ -160,11 +161,9 @@ With the whole past as the refinement: if $\PP\bigl(D^{(s_{J+1})}_0(u_{s_{J+1}})
 $\PP\bigl(\text{the rule certifies and }G_J(\hat q)<1-\alpha_{s_{J+1}}-\varepsilon\bigr)\le\delta+\eta$.
 \end{corollary}
 
-The state's effect is the shortfall of no state: for a one-state refinement the corollary is
-Theorem~\ref{thm:main}(ii) with $c_0=\varepsilon$. So the three choices recur at each refinement: ignore the shortfall,
+So the three choices recur at each refinement: ignore the shortfall,
 state it (promise $\varepsilon$ less), or certify it (refine the state, at Theorem~\ref{thm:count}'s price). A shortfall
-is a difference of two mean coverages, which data estimates, so sufficiency can be refuted, never verified. Several
-targets at once, and weights that depend on a known regime, are in Appendix~\ref{app:cert}.
+is a difference of two mean coverages, which data estimates, so sufficiency can be refuted, never verified.
 
 \subsection{The past we need}\label{sec:need}
 
@@ -178,26 +177,28 @@ all laws are uniform.
 \begin{theorem}[What past is needed]\label{thm:count}
 Let $V(\varepsilon)=\sum_k\pos{\varepsilon-c_k}^2$. (a) \emph{Enough.} If $2\varepsilon<\alpha$ and
 $V(\varepsilon)\ge4(e-2)(\alpha+\varepsilon)L$, water-filling certifies $\mu=\varepsilon$ over $\cC_c$ and over-covers
-by at most $2\varepsilon$ with probability $1-\delta$ (Theorem~\ref{thm:cert}). (b) \emph{Needed.} If
-$\varepsilon\le\alpha/2$ and $V(\varepsilon)\le\alpha(1-\alpha)/4$, every rule valid over $\cC_c$ over-covers by
-$\tfrac23\varepsilon$ at $P_0$ with probability at least $\tfrac12-\delta$:
-$P_0\bigl(\Fs(\hat q)\ge1-\alpha+\tfrac23\varepsilon\bigr)\ge\tfrac12-\delta$.
+by at most $2\varepsilon$ with probability $1-\delta$ (Theorem~\ref{thm:cert}). (b) \emph{Needed.} Let $\delta<\tfrac12$ and $L_\delta=\log\{1/(4\delta(1-\delta))\}$, at least $L/2$ for
+$\delta\le\tfrac1{16}$. If
+$\varepsilon\le\alpha/2$ and $V(\varepsilon)\le\tfrac14\alpha(1-\alpha)L_\delta$, every rule valid over $\cC_c$
+over-covers by $\tfrac23\varepsilon$ at $P_0$ with probability at least $\tfrac12$:
+$P_0\bigl(\Fs(\hat q)\ge1-\alpha+\tfrac23\varepsilon\bigr)\ge\tfrac12$.
 \end{theorem}
 
 Part (b) tilts each past law by $\pos{\varepsilon-c_k}$, a two-point modulus argument \citep{donoho1994}: the closer an
 observation, the more it is moved, and the data cannot tell. It binds at the stationary world, so a certified rule pays
 its class's worst-case margin even when nothing drifts: estimation adapts, certification cannot, as for honest
-confidence sets \citep{low1997,cai2004}. Up to constants and $L$, the certifiable error $\varepsilon^\ast$ thus solves
-$V(\varepsilon^\ast)\asymp\alpha$; and since $N(\varepsilon/2)\varepsilon^2/4\le V(\varepsilon)\le
-N(\varepsilon)\varepsilon^2$, with $N(\varepsilon)$ the number of past observations within cost $\varepsilon$,
-\emph{what is needed is about $\alpha/\varepsilon^2$ observations within cost $\varepsilon$}. Older or less similar
-observations help only through $V$. Dispersion is priced exactly: over periods with dispersion up to $\phi$, every lower
-bound here and in Section~\ref{sec:learn} holds with $b/\phi$ for $b$ (Proposition~\ref{prop:displb}).
+confidence sets \citep{low1997,cai2004}. The two parts share their dependence on the confidence: up to constants, for $\delta\le\tfrac1{16}$, the certifiable
+error $\varepsilon^\ast$ solves $V(\varepsilon^\ast)\asymp\alpha L$; and since $N(\varepsilon/2)\varepsilon^2/4\le
+V(\varepsilon)\le N(\varepsilon)\varepsilon^2$, with $N(\varepsilon)$ the number of past observations within cost
+$\varepsilon$, \emph{what is needed is about $\alpha L/\varepsilon^2$ observations within cost $\varepsilon$}. Dispersion is priced as charged: over periods with dispersion up to
+$\phi$, for $\phi$ dividing $b$, every lower bound here and in Section~\ref{sec:learn} holds with $b/\phi$ for $b$
+(Proposition~\ref{prop:displb}).
 
 \begin{corollary}[Rates]\label{cor:rates}
-(i) Drift at rate $\Delta$, $c_k=k\Delta$: $\varepsilon^\ast\asymp(\alpha\Delta)^{1/3}$, and only the last
-$\varepsilon^\ast/\Delta$ steps count. (ii) First visit, nearest observation at cost $c_{\min}$: every valid rule
-over-covers by $\tfrac23\min(c_{\min},\alpha/2)$.
+(i) Drift at rate $\Delta$, $c_k=k\Delta$, over a history of at least $\varepsilon^\ast/\Delta$ steps, for
+$\delta\le\tfrac1{16}$: $\varepsilon^\ast\asymp(\alpha L\Delta)^{1/3}$, and only the last $\varepsilon^\ast/\Delta$ steps
+count. (ii) First visit, nearest observation at cost $c_{\min}$: at $P_0$ every valid rule over-covers by
+$\tfrac23\min(c_{\min},\alpha/2)$ with probability $1-\delta$.
 \end{corollary}
 
 \subsection{Costs}\label{sec:learn}
@@ -211,7 +212,7 @@ $\cC$ if it is valid in every world of $\cC$. Let $P_\tau$ be the world that agr
 $P_0$ except $F_J=F_{J+1}=F^\tau$.
 
 \begin{theorem}[Resolution]\label{thm:res}
-Let $\cC\ni P_0$ and $\tau_b=\sqrt{\alpha(1-\alpha)/(4b)}$. For every $\tau\le\tau_b$ with
+Let $\cC\ni P_0$ and $\tau_b=\sqrt{\alpha(1-\alpha)/(4b)}$. For every $\tau\le\min\{\tau_b,\alpha/2\}$ with
 $P_\tau\in\cC$, every rule honest over $\cC$ satisfies
 $P_0\bigl(F_{J+1}(\hat q)\ge1-\alpha+\tfrac23\tau\bigr)\ge\tfrac12-\delta$.
 \end{theorem}
@@ -241,7 +242,7 @@ the water-filling quantile at its level $\bar\mu=\mu^\ast(\Dbar)$, at confidence
 Theorem~\ref{thm:cert}'s constant, or $+\infty$ if $2\bar\mu\ge\alpha$ or $\widehat\Delta^+$ is above the grid.
 
 \begin{theorem}[Steady drift: honest and adaptive]\label{thm:sd}
-For every world in $\SD(M,\ell)$: (i) $\PP\bigl(F_{J+1}(\hat q)<1-\alpha\bigr)\le\delta$. (ii) With
+For every world in $\SD(M,\ell)$: (i) $\PP\bigl(F_{J+1}(\hat q)<1-\alpha\bigr)\le\delta$. (ii) If $\Gamma$ reaches $M(1+2\omega_\ell)/\ell$, the most $\widehat\Delta^+$ can be, then with
 probability at least $1-\tfrac32\delta$ the over-coverage $F_{J+1}(\hat q)-(1-\alpha)$ is at most
 $\min\{\alpha,2\mu_0\}$, where $\mu_0=(3\bar\kappa^2\Dbar/b)^{1/3}+\Dbar+\bar\kappa/\sqrt{Jb}$,
 $\Dbar\le\theta\max\{M(\Delta(P)+4\omega_\ell/\ell),\Delta_{\min}\}$, $\Delta_{\min}$ is the smallest grid value
@@ -259,8 +260,7 @@ $h_0=\min\{(3\alpha(1-\alpha)\Delta_0/(4b))^{1/3},\alpha/2\}$.
 (b) \emph{The price of steadiness.} Let $M>1$, $\Delta>0$,
 $m=\min\{J,\lfloor(\alpha/(2b(M-1)^2\Delta^2))^{1/3}\rfloor\}\ge1$, $h=m(M-1)\Delta$, and
 $(J+1)\Delta+h\le\alpha/2$. At the linear-drift world $F_j=F^{j\Delta}$, every rule honest over
-$\SD(M,\ell)$ over-covers by $\tfrac23h$ with probability at least $\tfrac12-\delta$. When $m<J$,
-$h\ge\tfrac12(\alpha(M-1)\Delta/(2b))^{1/3}$.
+$\SD(M,\ell)$ over-covers by $\tfrac23h$ with probability at least $\tfrac12-\delta$.
 \end{theorem}
 
 Part (b) accelerates the drift $M$-fold in the last $m$ periods, undetectably; the rates $(\alpha M\Delta/b)^{1/3}$ match
@@ -282,15 +282,14 @@ Stated & Pays for & Audit\\
 drift $\Delta=3\!\times\!10^{-4}$ & trend, seasons & inside it at 84--196 periods on 9 of 11 series, above it at 28 on 8\\
 dispersion $\phi$, median $2.55$ & shared shocks & exceeded on 19\% of later dates\\
 label gap $d$, median $0.05$ & previous period & exceeded on 33\% of later dates\\
-allowance $\varsigma=0.05$ & other dependence, cycle & cycle at most $0.0014$, inside the $0.004$ paid; other dependence not audited\\
+allowance $\varsigma=0.05$ & other dependence, cycle & cycle inside both allowances (at most 37\% and 48\% of them); other dependence not audited\\
 target: not conditioned on & its own displacement & coverage $0.055$ lower after a bad day (Table~\ref{tab:effect})\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Stated costs: a certificate on a real series.}\label{sec:devices} Real scores meet none of the textbook
-conditions: a period's scores share shocks (on our development series, miss counts are $2.4$ to $14$ times as dispersed
-as for independent scores), one period's errors predict the next's, and cycles and seasons return.
+conditions: a period's scores share shocks, one period's errors predict the next's, and cycles and seasons return.
 Theorem~\ref{thm:main} with its budget filled in (Appendix~\ref{app:dep}) is stated for this. Here a period is a day
 ($b=24$) and a \emph{cycle}, a fixed number $P$ of periods over which the law repeats, is a week ($P=7$). The reference
 $\Fs$ is the law of \emph{a period drawn from the cycle around the target, given a label known when the period starts}
@@ -299,14 +298,15 @@ four parts, each paid on weighted average, as \eqref{eq:avg} asks.
 (i) \emph{Trend and seasons}: the cycle's law moves by at most $\Delta$ per period at the threshold, cost $k\Delta$.
 (ii) \emph{The label}: periods with the other label are displaced by at most $d$, cost $d(1-w_{\min})$, with $w_{\min}$
 the smaller label's share of the weight (Proposition~\ref{prop:label}).
-(iii) \emph{The cycle}: a period lies within $g$ of its cycle, which averages to at most
-$g\sum_p\lvert W_p/W-1/P\rvert$, with $W_p$ the weight on place $p$ of the cycle: computed from the realised weights,
-paid in the level, and negligible for weights that depend on age alone (Lemma~\ref{lem:cycle}).
+(iii) \emph{The cycle}: a period lies within $g$ of its cycle. On weighted average this is small for weights that
+depend on age alone (Lemma~\ref{lem:cycle}), and Runs~L and~S paid no separate term for it (Table~\ref{tab:inputs});
+where weights follow a state it is paid in the level, from the realised weights (Appendix~\ref{app:cert}).
 (iv) \emph{Everything else the past says}: it has mean zero given the label, and its weighted mean is taken to be at
 most $\varsigma\lVert w\rVert_2/\lVert w\rVert_1$ (Proposition~\ref{prop:avg}).
 
 The user states $\Delta$, $\phi$, $d$ and $\varsigma$ (Table~\ref{tab:inputs}). The period $k$ back gets the weight
-$\pos{\mu-k\Delta}$ with $\mu$ the water level of Corollary~\ref{cor:window}(b) ($\bar q=1$ when $\varsigma>0$), and the
+$\pos{\mu-k\Delta}$ with $\mu$ the water level of Corollary~\ref{cor:window}(b) (when $\varsigma>0$, with $\bar q=1$ and the variance
+allowance $e'$ of Proposition~\ref{prop:avg}), and the
 threshold is the weighted quantile at the level
 $1-\alpha+\mu+d(1-w_{\min})+\varsigma\lVert w\rVert_2/\lVert w\rVert_1$; the rule abstains when the raise reaches
 $\alpha/2$. \emph{On the event that the four stated bounds hold for the weights in use, the threshold covers at least

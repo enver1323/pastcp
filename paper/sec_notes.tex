@@ -91,7 +91,7 @@ By Lemma~\ref{lem:family}(d), $d_{2\alpha}(S^g,S^{g'})=\lvert g-g'\rvert$ when $
 (a) Let $(v_0,v)\in\mathcal E$ and let $P_1$ agree with the stationary world except $F_{v_0}=F^{\tau_b}$ and
 $F_\star=F^{(1+M)\tau_b}$. Then $D=\tau_b$ and $D_\star=M\tau_b$, so $P_1\in\RM(M)$; the pasts differ
 only in the $b$ scores of group $v_0$, with divergence at most $\tfrac12$; conclude as in
-Theorem~\ref{thm:count}(b). (b) Let some pair have drift $D_0$ while $F_{v_0}$ is uniform; the world with the
+the first form of the proof of Theorem~\ref{thm:count}(b). (b) Let some pair have drift $D_0$ while $F_{v_0}$ is uniform; the world with the
 same past and $F_\star=F^{MD_0}$ is in $\RM(M)$, and the two pasts are identical.
 \end{proof}
 
@@ -251,6 +251,11 @@ after 10{,}701 days at $\alpha=0.1$ and 4{,}021 at $0.2$; the four series have 3
 certified. With the plug-in dispersion and the label allowance the pipeline certifies 37\% of ELEC2's days at $\alpha=0.2$
 (median level $0.883$, coverage $0.884$) and no other development day. The four series were used to develop every part of
 the pipeline, so these shares confirm nothing.
+
+\paragraph{The guard on the development series.} With days as periods, the guard at $c=1$, which tests exactly the days
+that carry weight, keeps 24\% and 23\% of ELEC2's and ETTm1's days at $\alpha=0.1$ and none of the French days; at $c=4$
+it keeps at most 8\% of any series' days. The rejection of scores as observations (Appendix~\ref{app:guardtest}) is not
+the trace of one old break: restricted to the last 56 days the whole-past guard still fires on 31--98\% of days.
 
 \paragraph{The first two runs.}\label{app:confirm2} Before the third run the pipeline met new data twice, each time once
 and under a protocol written before any score was computed (our own
@@ -470,6 +475,41 @@ as the long window is at level $0.8$. \emph{What the run cannot show.} That the 
 would fail over other pasts. It shows that a certificate whose every input was fixed from the first 180 days of a series,
 on a system the rule was not developed on, kept its level over the year, and that the theory predicted which stated
 drift would not.
+
+\paragraph{The series on which the certificate abstains.} On the 143 series that do not qualify the stated gap is
+$0.10$ in the median, against $0.05$ on the others, and the stated dispersion $2.9$ against $2.55$. Uncertified rules
+behave there as on the qualifying series: over all evaluation days, split conformal and a 28-day window at the fixed
+level $0.889$ are below $0.8$ in $2.7$\% of the quarters and in none ($2.6$\% and one quarter of 1{,}680 on the
+qualifying series). An abstention says that the stated
+bounds of a series cannot be paid for at level $0.8$, not that its scores are harder to cover.
+
+\paragraph{A floor on where certification starts.} Appendix~\ref{app:start} quotes the following floor, which uses
+the device of Theorem~\ref{thm:sdlb}(b).
+
+\begin{proposition}[A start floor that grows with $M$]\label{prop:startlb}
+Let $M\ge2$, $J\ge(M-1)^{2/3}$, $2\ell\le J$, $n=Jb$ and
+$c_M=\tfrac{\sqrt3}{4}\bigl(1+\tfrac14(M-1)^{1/3}\bigr)$. At the stationary world every rule honest over $\SD(M,\ell)$
+over-covers by $\tfrac23\min\{\alpha/2,\,c_M\sqrt{\alpha(1-\alpha)/(n+b)}\}$ with probability at least $\tfrac12-\delta$. In
+particular its over-coverage is at least $\alpha/3$ with that probability unless
+$n+b>\tfrac{3(1-\alpha)}{4\alpha}\bigl(1+\tfrac14(M-1)^{1/3}\bigr)^2$.
+\end{proposition}
+
+\begin{proof}
+Let $x=(M-1)^{-2/3}J\ge1$ and $m=\lfloor x\rfloor$, so $1\le m\le J$ (since $M\ge2$) and $m\ge x/2$. For $\Delta_1>0$ let
+$g_j=j\Delta_1+(M-1)\Delta_1\pos{j-(J+1-m)}$, $j\le J+1$, and let $P_1$ be the world $F_j=F^{g_j}$. Every step
+$g_{j+1}-g_j$ is $\Delta_1$ or $M\Delta_1$, the step into period $J+1$ being $M\Delta_1$. By Lemma~\ref{lem:family}(a) block
+averages are $F^{\bar g}$, so $\ell\rho_\ell=\bar g_2-\bar g_1\ge\ell\Delta_1$ and $\Delta(P_1)=M\Delta_1\le M\rho_\ell$:
+$P_1\in\SD(M,\ell)$, as is the stationary world $P_0$ ($F_j=F^0$). By Lemma~\ref{lem:family}(c), the data laws satisfy
+$\KL(P_0\Vert P_1)=b\sum_{j\le J}\KL(F^0\Vert F^{g_j})\le\frac{2b}{\alpha(1-\alpha)}\sum_{j\le J}g_j^2$. With
+$(u+v)^2\le2u^2+2v^2$, $\sum_{j\le J}j^2\le(J+1)^3/3$, $\sum_{k<m}k^2\le m^3/3$ and $(M-1)^2m^3\le J^3$,
+$\sum_{j\le J}g_j^2\le\tfrac43\Delta_1^2(J+1)^3$, so $\KL\le\tfrac12$ and the total variation is at most $\tfrac12$ (Pinsker)
+when $\Delta_1\le\Delta_\ast=\sqrt{3\alpha(1-\alpha)/(16b(J+1)^3)}$. The target gap is
+$g_{J+1}=(J+1)\Delta_1+(M-1)m\Delta_1$, and $(M-1)m\ge(M-1)^{1/3}J/2\ge(M-1)^{1/3}(J+1)/4$, so at $\Delta_1=\Delta_\ast$,
+$g_{J+1}\ge(1+\tfrac14(M-1)^{1/3})(J+1)\Delta_\ast=c_M\sqrt{\alpha(1-\alpha)/(n+b)}$. If this exceeds $\alpha/2$, lower $\Delta_1$
+until $g_{J+1}=\alpha/2$; the divergence only falls and every $g_j\le\alpha/2$. As in the proof of Theorem~\ref{thm:sdlb},
+honesty at $P_1$ forces $\hat q\ge u_{g_{J+1}}$ with $P_1$-probability $1-\delta$, hence with $P_0$-probability at least
+$\tfrac12-\delta$, and then the coverage under $P_0$ is $F^0(u_{g_{J+1}})\ge p+\tfrac23g_{J+1}$.
+\end{proof}
 
 \paragraph{What shared shocks do (Table~\ref{tab:dispsim}).} On simulated pasts with the size of two series and day shocks
 that persist with autoregression coefficient $\varrho$, SD-WF+ with scores as observations fails in 3.5--9\% of pasts at

@@ -65,9 +65,9 @@ Conformal prediction guarantees coverage on average over all the pasts a forecas
 forecaster has one past, and when the data drifts the threshold computed from it can under-cover with near certainty.
 Existing methods for time series restore coverage on average over time, or estimate the size of the coverage error;
 none certifies, for the past actually observed, a level that the deployed threshold keeps. We give such a certificate against
-a reference law the user states: it bounds how far the pooled past is displaced from that law, which decides how much
-recent past to pool and how far to raise the level, and we prove that no rule can certify with a smaller margin, up to
-constants. What separates this from coverage given the whole past is the next period's own displacement; we show how the
+a reference law that the rule need not know: the user states how far the pooled past may be displaced from it, which
+decides how much recent past to pool and how far to raise the level, and we prove that no rule can certify with a
+smaller margin, up to constants. What separates this from coverage given the whole past is the next period's own displacement; we show how the
 part that an observable state reveals, such as a badly covered previous day, can be measured and then stated or
 certified, and when the drift rate can be learned instead of stated. On simulated drift and on electricity and traffic
 data, including runs fixed in advance, the certified thresholds kept a level announced before the data was seen, at

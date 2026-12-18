@@ -6,14 +6,13 @@
 \vspace{-1.6em}
 \caption{\textbf{The calculus on real scores.} (a) Mean coverage under injected drift (median and range over six series)
 and \eqref{eq:bias}'s prediction (lines). (b) Resampled pasts: the margin a window needs for coverage $0.8$ in 90\% of
-pasts. (c) Share of such pasts below $0.8$ at multiples of the stated drift. (d) Run~S: share of series below $0.8$ by
-quarter, at the stated drift and at a tenth of it. Dashed: $\delta$.}
+pasts. (c) Share of such pasts below $0.8$ at multiples of the stated drift (dashed: $\delta$). (d) Run~S: share of
+series below $0.8$ by quarter, at the stated drift and at a tenth of it.}
 \label{fig:calc}
 \end{figure*}
 
-All rules output a one-sided threshold at $\delta=0.1$. Baselines: split conformal; a sliding window; NexCP
-\citep{barber2023}; ACI \citep{gibbs2021}; a Lepski-type window after \citet{han2024}; and PAC split conformal
-\citep{vovk2012}, on all data or a window. Ours: the certificate with known costs (WF), with the rate learned (SD-WF,
+All rules output a one-sided threshold at $\delta=0.1$. Baselines: split conformal, a sliding window, NexCP, ACI, a
+Lepski-type window after \citet{han2024}, and PAC split conformal on all data or a window. Ours: the certificate with known costs (WF), with the rate learned (SD-WF,
 SD-WF+; $M=2$), and with the drift stated (Appendix~\ref{app:exp}).
 
 \subsection{Real series}\label{sec:real}
@@ -26,9 +25,9 @@ refitted each day (Appendix~\ref{app:real}).
 \begin{table}[t]
 \centering\footnotesize
 \caption{\textbf{Two runs fixed in advance, level $0.8$:} median level and coverage on certified days, and 90-day
-quarters below $0.8$ (\%; Run~L: 216 quarters of nine regional series; Run~S: 1{,}566 of 168 client series).
-$\uparrow$: at the certified level. Pre-specified: Run~S's first two rows; NexCP and ACI (one threshold a day) were
-computed after the runs.}
+quarters below $0.8$ (\%; Run~L: 216 quarters of nine regional series; Run~S: 1{,}566 of 168 client series, 1{,}680
+for drift$/10$). $\uparrow$: at the certified level. Pre-specified: Run~S's first two rows; NexCP and ACI (one
+threshold a day, Run~S only) were computed after the runs.}
 \label{tab:runs}
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}lcccccc@{}}
@@ -56,8 +55,8 @@ mean oscillates and is rising at the target. Grey: marginal guarantees; blue: PA
 \centering\footnotesize
 \caption{\textbf{What a bad day does to the next day's coverage, by rule} (294 and 451 series, 8 zones): its effect on
 the pooled threshold (95\% interval); coverage after a bad and a good day for the pooled rule, whose level is raised,
-and for uncertified rules aimed at $0.8$ that use the state (computed after the runs); what a stated offset left
-unpaid; and the shortfall (Definition~\ref{def:suff}) of good days relative to the weekday.}
+and for uncertified rules aimed at $0.8$ (computed after the runs); what a stated offset left unpaid; and the
+shortfall (Definition~\ref{def:suff}) of good days relative to the weekday.}
 \label{tab:effect}
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
@@ -71,17 +70,17 @@ unpaid; and the shortfall (Definition~\ref{def:suff}) of good days relative to t
 \end{table}
 
 \paragraph{A level promised and kept (Table~\ref{tab:runs}, Figure~\ref{fig:calc}d).} For each of two runs the rule, its
-inputs, three checks on mean coverage and on flagged days, and for
+inputs, three checks on mean coverage and on flagged days (too few scores covered), and for
 Run~S one prediction were written down before any of its days was scored (Appendix~\ref{app:limits}). \emph{Run~L,
 the drift learned.} On twelve regional series SD-WF+ certifies level $0.8$ on 59--80\% of the days of the six longer
 than ten years, 3--29\% of three shorter ones and none of the other three; all checks pass, and no quarter is below its
-level. \emph{Run~S, the drift stated.} On the 311 client series that no earlier run had touched, with the inputs of
+level. Its $\phi$ and $d$ were stated from later days of the same series: a test of transfer, not of deployment. \emph{Run~S, the drift stated.} On the 311 client series that no earlier run had touched, with the inputs of
 Table~\ref{tab:inputs} fixed from the development series and each series' first 180 days (its \emph{burn-in}), the
 certificate ran on the 881 later days. It certifies 168 series and never 142 (one more on too few days), whose
 stated gap or dispersion level $0.8$ cannot pay for. The checks pass: mean
 coverage is above $0.8$ on all 168 series ($0.83$--$0.91$), one series has more than 5\% of its days flagged, and
-$1.5$\% of the quarters are below $0.8$. The prediction held: the certificate that states a tenth of the drift is below
-$0.8$ in $11.9$\% of the same quarters.
+$1.5$\% of the quarters are below $0.8$ (the same on the 78\% of certified days whose window lies after the burn-in).
+The prediction held: the certificate that states a tenth of the drift is below $0.8$ in $12.5$\% of the same quarters ($11.9$\% of its own).
 
 \paragraph{What feedback controls, and at what price (Table~\ref{tab:runs}).} A rule aimed at $0.8$ is centred on it,
 so about half of its quarters are below; the rules differ in how far. Split conformal, which pools all of the past, has
@@ -91,7 +90,7 @@ $0.8$ in $0.3$\% of quarters, the lowest at $0.79$, with thresholds $1.11$ times
 certificate has $1.5$\%, the lowest at $0.52$, at $1.35$ times (Table~\ref{tab:acitargets}). For that purpose feedback
 is the better tool. The certificate promises something else: a level that follows from bounds stated before the data,
 where $0.82$ was found on these quarters, and that holds for the threshold in hand. An average over time says nothing
-of a given kind of day (next paragraph), nor of a past in which the law outruns feedback (Section~\ref{sec:other}). At the certified level the other rules keep $0.8$ as the
+of a given kind of day, nor of a past in which the law outruns feedback (Section~\ref{sec:other}). At the certified level the other rules keep $0.8$ as the
 certificate does, and at the level for a tenth of the drift its own weights do not: the margin is firm and the window
 soft (Corollary~\ref{cor:window}, Table~\ref{tab:windows}).
 
@@ -100,7 +99,7 @@ A day is \emph{bad} if over 20\% of the previous day's scores exceeded the $0.88
 fifth of days); this state was chosen after Run~S, the label of Section~\ref{sec:learn} before it. We measured the terms
 of \eqref{eq:bias} on the client series after Run~S, and then in two runs fixed in advance: on traffic, with every
 constant carried over, and on New England, with checks that can fail (Appendices~\ref{app:run5}, \ref{app:run6}). On the
-pooled threshold a bad day lowers coverage by $0.04$ to $0.055$: the state's effect. It is the price of pooling across
+pooled threshold a bad day lowers coverage by $0.04$ to $0.055$: the state's effect, as the deployed thresholds show it. It is the price of pooling across
 the state, and a rule that uses the state need not pay it. A 28-day window within the target's state covers $0.80$
 after bad and good days alike. ACI uses the state too, since its update is yesterday's misses times a step, and the step
 decides: at the $0.005$ of our runs it covers $0.77$--$0.78$ after bad days, at $0.01$ it is on target, and at $0.02$ it
@@ -139,8 +138,9 @@ oscillation, its phase): it fails in at most 1\% of pasts in all three worlds an
 deviations. SD-WF and SD-WF+ learn
 the rate, pay $0.14$--$0.25$ and $0.10$--$0.21$, and fail in no past where drift persists; over-coverage grows as $\Delta^{0.32}$
 (theory $1/3$), within a factor $2.3$--$4$ of the lower bound (Figure~\ref{fig:rates}). They fail when the drift
-reverses, as under the oscillation, where no rule that can be run holds and the guard of
-Proposition~\ref{prop:guard} abstains (Table~\ref{tab:reversal}).
+reverses, as under the oscillation, where no rule that can be run holds. The guard of Proposition~\ref{prop:guard}
+abstains there, but with days as periods it misses faster reversals: at a peak, 48\% of pasts fail with no diagnostic
+firing (Table~\ref{tab:reversal}).
 
 \section{Discussion}\label{sec:discussion}
 
@@ -148,16 +148,15 @@ Proposition~\ref{prop:guard} abstains (Table~\ref{tab:reversal}).
 
 Coverage given the past is the level, less the past's displacement, plus the next period's own, less noise. A
 certificate bounds the first at a margin no rule can avoid; what a state shows of the second can be measured and paid.
-The past we need is the periods whose cost is below that margin, about $\alpha/\varepsilon^2$ of them: older ones cost
-coverage, and fewer cost margin.
+The past we need is the periods whose cost is below that margin, about $\alpha\log(1/\delta)/\varepsilon^2$ of them:
+older ones cost coverage, and fewer cost margin.
 
 \subsection{Limitations}
 
 Stated bounds can be audited, never verified: two of four were exceeded on a fifth to a third of later dates, learned
 drift costs were too low on three of nine series, and one stated offset was three times too large. The claim is for the
 law given a chosen state, which is not sufficient (the weekday alone leaves up to $0.06$), and certifying a state's
-effect was rarely affordable. Where an average over time is enough, online feedback is the better tool: aimed at $0.82$ it held $0.8$ with
-thresholds a tenth above nominal, where the certificate's are a third above; and a state's effect can be removed on
-average without a certificate. What the certificate adds, a level known in advance, is measured against the truth
+effect was rarely affordable. Where an average over time is enough, online feedback is the better tool, at a third of
+the certificate's extra width, and a state's effect can be removed on average without a certificate. What the certificate adds, a level known in advance, is measured against the truth
 only where laws are known, and its margin is $1.5$ times what resampled pasts need. Our records of runs fixed in advance are our own. Real
-evidence is on electricity and traffic.
+evidence is on electricity and traffic, with one forecaster.

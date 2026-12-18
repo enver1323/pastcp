@@ -103,3 +103,17 @@ def test_bounds_are_ordered():
     assert t["needed"] <= t["enough"]
     assert bounds.price_of_steadiness(0.1, 1000, 1e-4, 2.0, 100)["applies"]
     assert bounds.resolution(0.1, 1000) == pytest.approx(np.sqrt(0.09 / 4000))
+
+
+def test_lower_bound_confidence():
+    # Theorem 3(b) with the binary divergence: the needed count grows with log(1/delta); the Pinsker form does not
+    assert bounds.confidence_factor(0.1) == pytest.approx(np.log(1 / 0.36))
+    assert bounds.confidence_factor(1 / 16) >= np.log(16) / 2
+    costs = np.arange(5000, 0, -1) * 1e-6
+    a = bounds.what_past_is_needed(costs, 0.1, 0.1)
+    b = bounds.what_past_is_needed(costs, 0.1, 0.001)
+    assert a["needed_pinsker"] == pytest.approx(b["needed_pinsker"])
+    assert b["needed"] > a["needed"] >= a["needed_pinsker"]
+    assert b["needed"] <= b["enough"]
+    assert bounds.resolution(0.1, 1) == pytest.approx(0.05)          # the cap alpha / 2 of Theorem 4
+    assert bounds.oracle_rate(0.1, 1e-4, 0.01) > bounds.oracle_rate(0.1, 1e-4)

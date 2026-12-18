@@ -27,7 +27,7 @@ quantile of past scores, and its coverage of the next period, given the past, is
 \text{level}\;-\;\bar D_{\text{past}}\;+\;D_{\text{target}}\;-\;\text{noise},
 \]
 where $\bar D_{\text{past}}$ is the weighted mean displacement of the past scores and $D_{\text{target}}$ that of the next
-period, both at the threshold and against a reference law the user states. Noise can be bounded from the data. The
+period, both at the threshold and against a reference law that the rule need not know. Noise can be bounded from the data. The
 past's displacement cannot be measured, but it enters only as a weighted mean, so a certificate needs a bound on that
 mean: a window, which controls how much displacement and noise are taken on, and a margin by which the level is raised
 to pay for both. The target's displacement is one period's, not yet seen; no amount of past pays for it. What an
@@ -36,13 +36,14 @@ observable state shows about it can be stated or certified; what the state leave
 \paragraph{Contributions.} (1) \emph{A certificate in the form data needs} (Section~\ref{sec:cert}), for periods of
 dependent scores. Its weights are derived, not chosen: the recent periods, fading to zero, at a raised level. The part
 of the target's displacement that a state shows can be ignored, stated or certified. (2) \emph{What no rule can do}
-(Sections~\ref{sec:need}--\ref{sec:learn}): a margin $\varepsilon$ needs about $\alpha/\varepsilon^2$ periods within
-cost $\varepsilon$, so $\varepsilon^\ast\asymp(\alpha\Delta)^{1/3}$ under drift $\Delta$ per period, even where nothing
-drifts; data alone never certifies pooling, and learning the drift rate costs a factor that cannot be removed.
+(Sections~\ref{sec:need}--\ref{sec:learn}): a margin $\varepsilon$ needs about $\alpha\log(1/\delta)/\varepsilon^2$
+periods within cost $\varepsilon$, with matching upper and lower bounds, so
+$\varepsilon^\ast\asymp(\alpha\Delta\log(1/\delta))^{1/3}$ under drift $\Delta$ per period, even where nothing drifts;
+data alone never certifies pooling, and learning the drift rate costs a factor that cannot be removed.
 (3) \emph{Evidence ordered by what each rule controls} (Section~\ref{sec:exp}): runs fixed in advance kept the promised
 level where a certificate a tenth as cautious did not; feedback holds a quarterly average at a quarter of the margin;
-and the effect of a badly covered day, $0.04$ to $0.055$ under a pooled threshold, is removed on average by rules
-that use that state, by feedback at one step size only, while none removes the weekday's.
+and a badly covered day's effect, $0.04$ to $0.055$ under a pooled threshold, is removed on average by rules that use
+that state, by fixed-step feedback at one step size only, while none removes the weekday's.
 
 \section{Related work}\label{sec:related}
 
@@ -65,17 +66,16 @@ weights decay with age and bounds the \emph{marginal} gap by $\sum_kw_k\,d_{\rm 
 present, whatever their age
 \citep{xu2021enbpi,xu2023spci,auer2023hopcpt,lee2025kowcpi,opoku2026,menadjiev2026,gibbs2025conditional}; the figure
 shows what they draw on, not how they cover, which we do not evaluate. Each recipe aims at coverage on average; none says
-how far the threshold computed from the past in hand can fall short, or how much past it takes to say so. This is our starting point. In Section~\ref{sec:cert} the weights are not a recipe but a consequence,
-the ones that certify a level at the smallest margin, and a state enters only where its effect is stated or certified
-(Theorem~\ref{thm:state}).
+how far the threshold computed from the past in hand can fall short, or how much past it takes to say so. In Section~\ref{sec:cert} the weights are not a recipe but a consequence,
+the ones that certify a level at the smallest margin our bound allows.
 
 \paragraph{Coverage given the past.} Split conformal is PAC for i.i.d.\ data
 \citep{vovk2012,bian2023,park2020,duchi2025}, as are risk-controlling sets \citep{bates2021,angelopoulos2025ltt} and
 weighted variants under covariate shift \citep{park2022,pournaderi2024}; under stationarity it keeps marginal and
 empirical-coverage guarantees up to a mixing penalty \citep{oliveira2024,barber2026,zhai2026}. Under drift none of this
 holds (Section~\ref{sec:other}). Theorem~\ref{thm:main} keeps the PAC form for scores that drift and depend, with the
-drift as a stated budget at one threshold, the analogue of the total-variation terms of \citet{barber2023}; it is for
-one target, and uniformity over time would need confidence sequences \citep{howard2021}.
+drift as a stated budget at one threshold, the analogue of the total-variation terms of \citet{barber2023}, for one
+target at a time (Remark~\ref{rem:many}).
 
 \paragraph{Estimating is not certifying.} The closest prior work shows that the \emph{size} of the coverage error under
 drift can be learned: an adaptive window attains the oracle error $O(\Delta^{1/3})$ without knowing $\Delta$

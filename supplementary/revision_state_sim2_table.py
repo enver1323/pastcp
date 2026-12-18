@@ -1,5 +1,7 @@
-"""Table 17 from the simulation's files (revision_state_sim2.py). Failure shares are over all pasts whose target is in the
-state (certified and below the promise); intervals are Wilson 95%.
+"""The simulation's table from its files (revision_state_sim2.py). A failure is a certified target whose coverage is below
+the promise. "fail" is its share of the pasts whose target is in the state; "joint" its share of all pasts of the world,
+which is what Theorem 2 bounds by delta / K = 5 % (given a state read off the scores the bound is 5 % over the state's
+share of targets, also written out); intervals are Wilson 95%.
 Usage: python revision_state_sim2_table.py SIM_DIR OUT
 """
 import glob
@@ -29,6 +31,7 @@ for k in ("state", "pooled_cert", "state_cert", "offset_lo_cert", "offset_hi_cer
     d[k] = d[k].astype(str) == "True"
 lines, tex = [], []
 for w in order:
+    N = int((d.world == w).sum())
     for s in (False, True):
         g = d[(d.world == w) & (d.state == s)]
         if not len(g):
@@ -42,10 +45,10 @@ for w in order:
         f_hi = int((g.offset_hi_cert & (g.offset_hi_cov_state < 0.8)).sum())
         lo, hi = wilson(f_state, n)
         lines.append(f"{w} {'bad' if s else 'good'}: n {n}; certified {g.state_cert.mean():.2f}; promise median {prom[g.state_cert].median():.2f}; "
-                     f"fail given state {f_state / n:.3f} ({lo:.3f}-{hi:.3f}); given past {f_past / n:.3f}; pooled {f_pool / n:.3f}; "
+                     f"share of targets {n / N:.3f}; fail given state {f_state / n:.3f} ({lo:.3f}-{hi:.3f}), bound {0.05 * N / n:.3f}; joint {f_state / N:.4f} (bound 0.05); given past {f_past / n:.3f}; pooled {f_pool / n:.3f}; "
                      f"offset_lo {f_lo / n:.3f}; offset_hi {f_hi / n:.3f} (certified {g.offset_hi_cert.mean():.2f}); P(D0<-0.02) {(g.D0 < -0.02).mean():.3f}")
-        tex.append(f"{label[w]} & {'bad' if s else 'good'} & {100 * g.state_cert.mean():.0f}\\% & {prom[g.state_cert].median():.2f} & "
-                   f"{100 * f_state / n:.1f}\\% & {100 * f_past / n:.1f}\\% & {100 * f_pool / n:.1f}\\% & {100 * f_lo / n:.1f}\\% & {100 * f_hi / n:.1f}\\%\\\\")
+        tex.append(f"{label[w]} & {'bad' if s else 'good'} & {100 * n / N:.0f}\\% & {100 * g.state_cert.mean():.0f}\\% & {prom[g.state_cert].median():.2f} & "
+                   f"{100 * f_state / n:.1f}\\% & {100 * f_state / N:.1f}\\% & {100 * f_past / n:.1f}\\% & {100 * f_pool / n:.1f}\\% & {100 * f_lo / n:.1f}\\% & {100 * f_hi / n:.1f}\\%\\\\")
 open(os.path.join(OUT, "tab_sim_body.tex"), "w").write("\n".join(tex) + "\n")
 open(os.path.join(OUT, "sim2_summary.txt"), "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

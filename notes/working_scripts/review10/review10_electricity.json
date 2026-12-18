@@ -1,0 +1,77 @@
+{
+ "series": 310,
+ "days": 224981,
+ "share_bad": 0.20046581711344513,
+ "rules": {
+  "aci_0.005": {
+   "all": 0.8002273895721566,
+   "after_bad": 0.7751407951043214,
+   "after_good": 0.8065173078348529,
+   "weekday_shortfall_good": 0.02291245593003577,
+   "worst_weekday_good": 0.7836048519048171,
+   "worst_place": 1,
+   "best_weekday_good": 0.8144266712753157,
+   "days_used": 224981
+  },
+  "aci_0.01": {
+   "all": 0.8004570385943702,
+   "after_bad": 0.8066136744935442,
+   "after_good": 0.7989133959676821,
+   "weekday_shortfall_good": 0.024681249199493882,
+   "worst_weekday_good": 0.7742321467681882,
+   "worst_place": 1,
+   "best_weekday_good": 0.8070259725133939,
+   "days_used": 224981
+  },
+  "aci_0.02": {
+   "all": 0.8005548246296353,
+   "after_bad": 0.848208280673747,
+   "after_good": 0.7886067563560891,
+   "weekday_shortfall_good": 0.02743681085305505,
+   "worst_weekday_good": 0.7611699455030341,
+   "worst_place": 1,
+   "best_weekday_good": 0.7972555452027849,
+   "days_used": 224981
+  },
+  "aci_0.05": {
+   "all": 0.8005688998922872,
+   "after_bad": 0.8983863994146472,
+   "after_good": 0.7760432881180045,
+   "weekday_shortfall_good": 0.03298263286606884,
+   "worst_weekday_good": 0.7430606552519357,
+   "worst_place": 1,
+   "best_weekday_good": 0.7886934480374836,
+   "days_used": 224981
+  },
+  "aci_hourly": {
+   "all": 0.8002375756174966,
+   "after_bad": 0.7760470942994612,
+   "after_good": 0.8063028129864354,
+   "weekday_shortfall_good": 0.021923344041975934,
+   "worst_weekday_good": 0.7843794689444594,
+   "worst_place": 1,
+   "best_weekday_good": 0.813925800752746,
+   "days_used": 224981
+  },
+  "within_weekday": {
+   "all": 0.795754419262071,
+   "after_bad": 0.7240905597067323,
+   "after_good": 0.8137225743087986,
+   "weekday_shortfall_good": 0.00424776788253689,
+   "worst_weekday_good": 0.8094748064262617,
+   "worst_place": 1,
+   "best_weekday_good": 0.8193928381854558,
+   "days_used": 224981
+  },
+  "within_weekday_state": {
+   "all": 0.7958946162861161,
+   "after_bad": 0.7939051610089948,
+   "after_good": 0.7963934289526351,
+   "weekday_shortfall_good": 0.002025797445839417,
+   "worst_weekday_good": 0.7943676315067957,
+   "worst_place": 3,
+   "best_weekday_good": 0.7970922068050349,
+   "days_used": 224981
+  }
+ }
+}
