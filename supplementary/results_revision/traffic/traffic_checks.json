@@ -1,0 +1,123 @@
+{
+ "sensors_scored": 848,
+ "qualifying": {
+  "pooled": 848,
+  "offset_lo": 848,
+  "offset_hi": 848,
+  "state": 451
+ },
+ "pooled_good": {
+  "sensors": 848,
+  "share_certified": 0.6915625736507188,
+  "promise_median": 0.8,
+  "coverage": 0.8749999904278704,
+  "below": 0,
+  "significantly_below": 0,
+  "margin_median": 0.0745551041518897,
+  "margin_p5": 0.05611469374999996
+ },
+ "pooled_bad": {
+  "sensors": 848,
+  "share_certified": 0.6781652535463883,
+  "promise_median": 0.8,
+  "coverage": 0.8193745225630006,
+  "below": 127,
+  "significantly_below": 38,
+  "margin_median": 0.026086399727767648,
+  "margin_p5": -0.04233988615763551
+ },
+ "offset_lo_good": {
+  "sensors": 848,
+  "share_certified": 0.6915625736507188,
+  "promise_median": 0.8,
+  "coverage": 0.8749999904278704,
+  "below": 0,
+  "significantly_below": 0,
+  "margin_median": 0.07515070389917852,
+  "margin_p5": 0.056374775043664956
+ },
+ "offset_lo_bad": {
+  "sensors": 848,
+  "share_certified": 0.6781652535463883,
+  "promise_median": 0.74,
+  "coverage": 0.8193745225630006,
+  "below": 20,
+  "significantly_below": 3,
+  "margin_median": 0.07886322472826085,
+  "margin_p5": 0.01965995472089512
+ },
+ "offset_hi_good": {
+  "sensors": 848,
+  "share_certified": 0.6918041480084846,
+  "promise_median": 0.8,
+  "coverage": 0.8755447198095611,
+  "below": 0,
+  "significantly_below": 0,
+  "margin_median": 0.07515070389917852,
+  "margin_p5": 0.056374775043664956
+ },
+ "offset_hi_bad": {
+  "sensors": 585,
+  "share_certified": 0.47744782325126367,
+  "promise_median": 0.8,
+  "coverage": 0.8725080506499328,
+  "below": 9,
+  "significantly_below": 1,
+  "margin_median": 0.07500001388888884,
+  "margin_p5": 0.023645209304775237
+ },
+ "state_good": {
+  "sensors": 450,
+  "share_certified": 0.41132561838424836,
+  "promise_median": 0.8,
+  "coverage": 0.8864871145112472,
+  "below": 0,
+  "significantly_below": 0,
+  "margin_median": 0.10317227144843813,
+  "margin_p5": 0.07238452862607368
+ },
+ "state_bad": {
+  "sensors": 89,
+  "share_certified": 0.08772278013733974,
+  "promise_median": 0.6,
+  "coverage": 0.7709087386877828,
+  "below": 1,
+  "significantly_below": 1,
+  "margin_median": 0.16215275000000004,
+  "margin_p5": 0.0880460248275862
+ },
+ "checks": {
+  "T1": {
+   "value": 0.0,
+   "bar": "<= 0.05",
+   "met": true
+  },
+  "T2": {
+   "value": 0.011235955056179775,
+   "bar": "<= 0.05",
+   "met": true
+  },
+  "T3": {
+   "value": 0.003537735849056604,
+   "bar": "<= 0.05",
+   "met": true
+  }
+ },
+ "predictions": {
+  "P1": {
+   "value": 0.14976415094339623,
+   "bar": ">= 0.10",
+   "met": true
+  },
+  "P2": {
+   "state": 0.08772278013733974,
+   "offset_lo": 0.680248481721113,
+   "met": true
+  },
+  "P3": {
+   "first_good_day": 0.11178292109388605,
+   "days_8_30": 0.11564328069020018,
+   "met": true
+  }
+ }
+}

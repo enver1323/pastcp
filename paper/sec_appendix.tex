@@ -1,0 +1,2088 @@
+\paragraph{A map of the appendix.} The appendix follows the body. Appendix~\ref{app:cert} proves the results of
+Sections~\ref{sec:cert} and~\ref{sec:need}, with the two-sided certificate (Theorem~\ref{thm:cert}). Appendices~\ref{app:sd}
+and~\ref{app:dep} serve Section~\ref{sec:learn}: learned costs, and stated costs for days as observations.
+Appendix~\ref{app:limits} holds the real series: data, Run~L and Run~S with their audits, the state's effect
+(Tables~\ref{tab:state}, \ref{tab:sim}, \ref{tab:suff}), the fifth and sixth runs, and what was computed
+after the runs. Appendix~\ref{app:exp} gives the other experiments and how the rules of Figure~\ref{fig:past} were run;
+Appendix~\ref{app:prior} sets the closest prior work side by side. Throughout, $p=1-\alpha$. Secondary analyses
+are in the supplementary notes (in the supplement, with the code and
+outputs): a second axiom, a class with random walks, the development series and pilot runs, and further audits.
+
+\section{Proofs for Sections~\ref{sec:cert}--\ref{sec:need}}\label{app:cert}
+
+\subsection{Theorem~\ref{thm:main}: the certificate in general form}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Index the past by age. The period $k$ back is period $J+1-k$; the share of its scores at most $\us$ is $X_{J+1-k}(\us)$,
+with predictive value $G_{J-k}(\us)=p+D_k(\us)$, since $\Fs(\us)=p$, and predictable miss probability
+$q_k=1-G_{J-k}(\us)=\alpha-D_k(\us)$. Hence
+\begin{equation}\label{eq:decomp}
+\widehat F_w(\us)=p+\frac{\sum_kw_kD_k(\us)}{W}+\frac\Xi W,\qquad \Xi=\sum_kw_k\bigl(X_{J+1-k}(\us)-G_{J-k}(\us)\bigr),
+\end{equation}
+which is \eqref{eq:bias} at the fixed threshold $\us$, with its noise. Write $Z_k=1-X_{J+1-k}(\us)\in[0,1]$ for the
+miss share of the period $k$ back, so that the $k$-th term of $\Xi$ is $w_k(q_k-Z_k)$ with
+$\EE[Z_k\mid\cF_{J-k}]=q_k$. Taken in time order, these terms are martingale differences with deterministic weights.
+
+\emph{Step 1 (the tail of $\Xi$, nothing assumed within periods).} For $t\ge0$, convexity gives
+$e^{-tz}\le1-z+ze^{-t}$ on $[0,1]$, so
+$\EE[e^{t(q_k-Z_k)}\mid\cF_{J-k}]\le e^{tq_k}(1-q_k+q_ke^{-t})\le\exp\{q_k(e^{-t}-1+t)\}\le\exp(q_kt^2/2)$; and by
+Hoeffding's lemma the same expectation is at most $\exp(t^2/8)$, the variable having range one. With
+$s_k=\min\{q_k,\tfrac14\}$, which is $\cF_{J-k}$-measurable, the process
+$\exp\{\lambda\sum w_k(q_k-Z_k)-\tfrac12\lambda^2\sum w_k^2s_k\}$, summed in time order, is therefore a nonnegative
+supermartingale started at one for every deterministic $\lambda>0$, and by Markov's inequality
+$\lambda\Xi-\tfrac12\lambda^2\sum_kw_k^2s_k<L$ outside an event $E_1$ of probability at most $\delta$. On $\cB_w$,
+\[
+\sum_kw_k^2s_k\le\min\Bigl\{\sum_kw_k^2q_k,\ \tfrac14\sum_kw_k^2\Bigr\}\le S_w,
+\]
+because $\sum_kw_k^2q_k=\sum_kw_k^2(\alpha-D_k(\us))\le\sum_kw_k^2(\alpha+c_k)$ by the second inequality of
+\eqref{eq:avg}. With $\lambda=\sqrt{2L/S_w}$, on $\cB_w\setminus E_1$ we get $\Xi<L/\lambda+\lambda S_w/2=\sqrt{2LS_w}$.
+
+\emph{Step $1'$ (the tail of $\Xi$ under Assumption~\ref{as:disp}).} The terms of $\Xi$ are at most
+$w_kq_k\le\bar q\max_kw_k$, where $\bar q=1$ always serves and $\bar q=\alpha+\max_kc_k$ serves under
+Assumption~\ref{as:budget}, which gives $q_k\le\alpha+c_k$. By Assumption~\ref{as:disp} their conditional variances are
+at most $w_k^2\phi\,q_k(1-q_k)/b\le(\phi/b)\,w_k^2s_k$, which sum to at most $\sigma^2=\phi S_w/b$ on $\cB_w$.
+Freedman's inequality for a martingale with increments at most $c$ and predictable variance $\langle\Xi\rangle$,
+$\PP(\Xi\ge t,\ \langle\Xi\rangle\le\sigma^2)\le\exp\{-t^2/(2(\sigma^2+ct/3))\}$ \citep{freedman1975}, has right-hand
+side $\delta$ at $t=\varpi+\sqrt{\varpi^2+2L\sigma^2}$ with $\varpi=Lc/3$. With $c=\bar q\max_kw_k$ this is the second
+radius of \eqref{eq:radius}, and $\PP(\cB_w,\ \Xi\ge\varpi+\sqrt{\varpi^2+2L\phi S_w/b})\le\delta$.
+
+\emph{Step 2.} Both radii are deterministic, so the rule may use the smaller, $r_w$: by Step~1 or Step~$1'$,
+$\PP(\cB_w,\ \Xi\ge r_w)\le\delta$. On $\cB_w\cap\{\Xi<r_w\}$, \eqref{eq:decomp} and the first inequality of \eqref{eq:avg}
+give $\widehat F_w(\us)<p+\sum_kw_kc_k/W+r_w/W=1-\alpha+m_w$, so $\hat q_w\ge\us$ and
+$\Fs(\hat q_w)\ge\Fs(\us)=1-\alpha$. Under Assumption~\ref{as:budget}, $\cB_w$ always holds. This is (i).
+
+\emph{Step 3 (coverage given the past).} $G_J(u)=\EE[X_{J+1}(u)\mid\cF_J]$ is nondecreasing in $u$, since $X_{J+1}$ is.
+On the same event $\hat q_w\ge\us$, so $G_J(\hat q_w)\ge G_J(\us)=\Fs(\us)+D_0(\us)=1-\alpha+D_0(\us)$. Run with
+$\alpha'=\alpha-c_0$, the rule has, outside an event of probability at most $\delta$, $\hat q\ge u'$ for the reference's
+$(1-\alpha')$-quantile $u'$, so $G_J(\hat q)\ge1-\alpha+c_0+D_0(u')\ge1-\alpha$ when $D_0(u')\ge-c_0$. This is (ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:state}]
+Work given $\cF_{J_0}$, under which every $\alpha_s$, $\mu_s$ and $\kappa_s$ is a constant. Fix a state $s$, write
+$\mu=\mu_s$, $p=1-\alpha_s$, let $u$ be the $p$-quantile of $F^{(s)}$, and let
+$v_k=\pos{\mu-c_k}\ind\{s_{J+1-k}=s,\,J+1-k>J_0\}$, $W=\sum_kv_k$, $V=\sum_kv_k^2$. The state of period $J+1-k$ is known
+when that period starts, so $v_k$ is $\cF_{J-k}$-measurable; only periods after $J_0$ carry weight; and $v_k\le\mu$. As in
+\eqref{eq:decomp}, with $D_k=G_{J-k}(u)-F^{(s)}(u)$ and $\Xi=\sum_kv_k(X_{J+1-k}(u)-G_{J-k}(u))$, the weighted share of
+past scores at most $u$ is $p+\sum_kv_kD_k/W+\Xi/W$. On the periods that carry weight $c_k=\mu-v_k$, so
+$\sum_kv_kD_k\le\sum_kv_kc_k=\mu W-V$ and the share is below $p+\mu$, whence $\hat q\ge u$ and $F^{(s)}(\hat q)\ge p$, as
+soon as $\Xi<V$.
+
+The terms of $\Xi$, taken in time order from $J_0$ on, are martingale differences with predictable weights. Write
+$\sigma^2=\min\{\alpha_s+\mu,\tfrac14\}$, $a=(\phi_s/b)(\alpha_s+\mu)$ and $c=\mu\bar q$, and let $\kappa_s^2$ be $2L\sigma^2$
+or $2L(a+c/3)$, whichever is chosen at $J_0$ (the smaller certifies more; our rule uses the second). \emph{First branch.} As in Step~1 of the proof of
+Theorem~\ref{thm:main}, whose conditional bound holds for each term whatever its predictable weight,
+$\exp\{\lambda\Xi-\tfrac12\lambda^2\sigma^2V\}$ is a nonnegative supermartingale for every $\lambda>0$ fixed at $J_0$.
+With $\lambda=1/\sigma^2$, outside an event of probability $\delta/K$ we have $\Xi<L\sigma^2+V/2$, which is below $V$ when
+$V\ge2L\sigma^2$. \emph{Second branch.} The terms are at most $c$ and their predictable variance is at most $aV$ by
+Assumption~\ref{as:disp} with $\phi_s$, which need hold only on the periods in state $s$, the only ones with weight; for
+$\lambda<3/c$ fixed at $J_0$, $\exp\{\lambda\Xi-\lambda^2\langle\Xi\rangle/(2(1-\lambda c/3))\}$
+is a nonnegative supermartingale \citep{freedman1975}. With $\lambda=1/(a+c/3)$, $\lambda^2/(2(1-\lambda c/3))=\lambda/(2a)$,
+so outside an event of probability $\delta/K$ we have $\Xi<L(a+c/3)+V/2$, below $V$ when $V\ge2L(a+c/3)$. Since
+$L=\log(K/\delta)$, the rule certifies and fails in state $s$ with probability at most $\delta/K$, and a union over the $K$
+states gives $\delta$, given $\cF_{J_0}$ and hence also unconditionally. The decomposition of coverage given the past is the
+definition of $D^{(s)}_0$.
+
+\emph{Allowances.} Dependence that holds only on weighted average enters as in Proposition~\ref{prop:avg}: $e$ in the level
+and $e'$ in $a$. The level's $e=\varsigma\lVert v\rVert_2/\lVert v\rVert_1$ is computed from the realised weights, which is
+allowed since the bound on $\sum_kv_kD_k$ is a deterministic inequality. In $a$, the allowance must be fixed at $J_0$:
+since $v_k\le\mu$, $\lVert v\rVert_1\ge V/\mu$, so $e\le\varsigma\mu/\sqrt V\le\varsigma\mu/\kappa_s$ whenever the rule
+certifies, and $\kappa_s^2$ is taken as the fixed point of $\kappa^2=2L(a+c/3)$ with $a=(\phi_s/b)(\alpha_s+\mu+\varsigma\mu/\kappa)$.
+A cycle of $P$ places whose profile $\psi$ has range at most $2g$ enters $\sum_kv_kD_k/W$ as $\sum_p(W_p/W)\psi_p$, with $W_p$
+the weight on place $p$; since $\sum_p(W_p/W-1/P)=0$, this is $\sum_p(W_p/W-1/P)(\psi_p-m)$ for the profile's midrange $m$
+(the profile's mean belongs to the reference), so it is at most $e_{\rm cyc}=g\sum_p\lvert W_p/W-1/P\rvert$, again a
+deterministic bound from the realised weights, paid in the level like $e$.
+\emph{Choosing the inputs.} Any choice measurable at $J_0$ is allowed; $\phi_s$ is stated for the law given the state,
+from the periods up to $J_0$ in that state. Ours (Appendix~\ref{app:confirm4}) takes, for each
+state, the smallest $\alpha_s$ on a grid whose water level, at the state's share of the periods up to $J_0$, meets
+$V\ge\kappa_s^2$ in Theorem~\ref{thm:count}'s count with $\mu_s+e<\alpha_s/2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:suff}]
+Outside the event of Theorem~\ref{thm:state}, a certified rule has $\hat q\ge u_s$ for the target's state $s$. For a
+refinement $s'\subset s$, $F^{(s')}$ is nondecreasing, so $F^{(s')}(\hat q)\ge F^{(s')}(u_s)\ge F^{(s)}(u_s)-\varepsilon(s;s')
+=1-\alpha_s-\varepsilon(s;s')$, by the definition of the shortfall. With the whole past as the refinement,
+$G_J(\hat q)\ge G_J(u_s)=1-\alpha_s+D^{(s)}_0(u_s)$, which is at least $1-\alpha_s-\varepsilon$ outside the event
+$\{D^{(s)}_0(u_s)<-\varepsilon\}$ of probability at most $\eta$; a union bound gives $\delta+\eta$. For
+Theorem~\ref{thm:main} the same argument with one state, $F^{(s)}=\Fs$ and $u_s=\us$, gives its part (ii) with
+$c_0=\varepsilon(\cdot\,;s')$ for the refinement $s'$ by a state.
+\end{proof}
+
+\begin{remark}[What Theorem~\ref{thm:main} contains]\label{rem:contains}
+The results below are Theorem~\ref{thm:main} with its budget filled in, in more detail than the body gives.
+(i) \emph{Scores as observations} ($b=1$, $\phi=1$) with costs that bound Kolmogorov distances: the first radius; for
+water-filling weights this is Proposition~\ref{prop:onesided}(i). Theorem~\ref{thm:cert} below is the same statement
+with costs and weights that may depend on a regime, and with a larger constant ($4(e-2)$ in place of $2$) that also
+bounds the over-coverage; the rules WF and SD-WF of the synthetic study use it.
+(ii) \emph{Periods with nothing assumed within them}: the first radius with one term per period
+(Remark~\ref{rem:unit}).
+(iii) \emph{Periods with dispersion $\phi$}: the second radius; Proposition~\ref{prop:disp}(i) is the case of a budget
+that holds period by period ($\bar q=\alpha+\mu$), and Proposition~\ref{prop:avg}(i) that of a budget that holds on
+average ($\bar q=1$), where the allowances $e$ and $e'$ are the parts of the two weighted mean costs in \eqref{eq:avg}
+that are stated on average.
+(iv) \emph{A label}: the target law is that of the least favourable label, and a period with another label costs up to
+$d$ more, $d(1-w_{\min})$ on weighted average (Proposition~\ref{prop:label}).
+(v) \emph{A cycle shorter than the window}: Lemma~\ref{lem:cycle} and Corollary~\ref{cor:week}.
+Appendix~\ref{app:dep} counts in scores: its $V=b\sum_jv_j^2$ is $b$ times the $V(\mu)$ of
+Corollary~\ref{cor:window}(b), and its constants $\kappa_\phi^2$, $\kappa_{\phi,e'}^2$ are $b$ times that
+corollary's $\kappa^2(\mu)$.
+\end{remark}
+
+\begin{remark}[Many targets]\label{rem:many}
+The confidence $\delta$ is for one target. If a rule is valid at each of $T$ targets, then by linearity, and with no
+independence between targets, the expected number of targets at which it fails is at most $\delta T$, and so is the
+probability that it fails at any. Run at $\delta/T$, it certifies all $T$ at once; in Corollary~\ref{cor:window} this
+replaces $L$ by $L+\log T$, and under drift the margin grows by the factor $(1+\log T/L)^{1/3}$. For the stated-drift
+certificate of Section~\ref{sec:devices} (periods of 24 scores, $\alpha=0.2$, $\phi=2$, $\delta=0.1$, no allowance) the
+water level at $\Delta=3\times10^{-4}$ per period rises from $0.047$ on 155 days to $0.071$ on 236 days for all days of a 90-day quarter at
+once and to $0.076$ on 254 days for a year; at $\Delta=10^{-4}$, from $0.031$ to $0.050$ for a year. A guarantee uniform
+over an unbounded horizon would need confidence sequences \citep{howard2021}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:window}]
+(a) Raising the level raises the threshold, so a margin above $m_w$ keeps validity. Since
+$S_w\le\min\{\alpha+\max_kc_k,\tfrac14\}\lVert w\rVert_2^2$, the first radius of \eqref{eq:radius} is at most
+$\sqrt{2L\min\{\alpha+\max_kc_k,\tfrac14\}}\,\lVert w\rVert_2$, which is $\kappa\lVert w\rVert_2$ when $\phi=b$ and in
+particular when $b=1$; the second is at most $2\varpi+\sqrt{2L\phi S_w/b}\le2\varpi+\kappa\lVert w\rVert_2$.
+(b) Let $v_k=\pos{\mu-c_k}$, $V=\sum_kv_k^2$ and $W=\sum_kv_k$. Active periods have $c_k=\mu-v_k$, so the mean cost is
+$\mu-V/W$, and it suffices that $r_v\le V$. Since $c_k<\mu$ on active periods,
+$S_v\le\min\{\alpha+\mu,\tfrac14\}V$. If $V\ge2L\min\{\alpha+\mu,\tfrac14\}$, the first radius is at most
+$\sqrt{2L\min\{\alpha+\mu,\tfrac14\}V}\le V$. If $V\ge2L\{\tfrac\phi b(\alpha+\mu)+\tfrac13\mu\bar q\}$, then, as
+$\varpi\le\tfrac13L\bar q\mu$, we have $V^2\ge2L\phi S_v/b+2\varpi V$, that is, $(V-\varpi)^2\ge\varpi^2+2L\phi S_v/b$, and the
+second radius is at most $V$. For the last claim, let $\lVert v\rVert_2=\kappa$ and $\sum_kw_k=1$: by the
+Cauchy--Schwarz inequality $\kappa\lVert w\rVert_2\ge\sum_kw_kv_k$, so
+$\sum_kw_kc_k+\kappa\lVert w\rVert_2\ge\sum_kw_k(c_k+v_k)\ge\mu$, with equality for $w\propto v$.
+(c) The last $K$ periods have costs $\Delta,\dots,K\Delta$, with mean $\Delta(K+1)/2$, and
+$\lVert w\rVert_2/\lVert w\rVert_1=1/\sqrt K$. For the rates, $\sum_{k\ge1}\pos{m-k\Delta}^2\approx m^3/(3\Delta)$, and
+$K\Delta/2+\kappa/\sqrt K$ is smallest at $K^\ast=(\kappa/\Delta)^{2/3}$, where it equals
+$\tfrac32(\kappa^2\Delta)^{1/3}$, $1.04=\tfrac32\,3^{-1/3}$ times the water-filling margin; at $K=xK^\ast$ it equals
+$(\kappa^2\Delta)^{1/3}(x/2+x^{-1/2})$, which is $(x+2x^{-1/2})/3$ times its minimum.
+(d) $2(m-\kappa/\sqrt K)/K$ is largest at $\sqrt K=3\kappa/(2m)$, where it equals $8m^3/(27\kappa^2)$: the pair $(K,m)$
+of (c), read from the margin instead of from the drift.
+\end{proof}
+
+\subsection{The two-sided certificate with regimes (Theorem~\ref{thm:cert})}
+
+Theorem~\ref{thm:main} bounds under-coverage, with weights that depend on age alone. The learned-rate rules and the
+achievability half of Theorem~\ref{thm:count} use a form for scores as observations ($b=1$) that also bounds
+over-coverage and lets costs and weights depend on a \emph{regime}. Scores $R_2,R_3,\dots$ are real valued and adapted
+to $(\cF_t)$, and $G_t(u)=\PP(R_{t+1}\le u\mid\cF_t)$. A regime $A_t\in\{1,\dots,K\}$ is $\cF_t$-measurable: a season,
+an exogenous state, or the leaf that a tree on recent residuals assigns, as in distribution-matching methods
+\citep{menadjiev2026}.
+
+\begin{assumption}[Kernels with a sufficiency gap]\label{as:kernel}
+There are deterministic continuous CDFs $H_t(a,\cdot)$ and $\eta\ge0$ with
+$\norm{G_t-H_t(A_t,\cdot)}\le\eta$ almost surely for all $t$.
+\end{assumption}
+
+\begin{assumption}[Costs]\label{as:cost}
+A pseudo-metric $c$ on (time, regime) pairs satisfies
+$\norm{H_s(a',\cdot)-H_t(a'',\cdot)}\le c\bigl((s,a'),(t,a'')\bigr)$.
+\end{assumption}
+
+The kernel captures what the regime explains and $\eta$ what it leaves out. Fix the target $(n,a)$, put
+$c_i=c\bigl((i,A_i),(n,a)\bigr)$, which is $\cF_i$-measurable, and for $\mu>0$ let
+\begin{align*}
+v_i&=\pos{\mu-c_i},\quad V(\mu)=\textstyle\sum_iv_i^2,\quad W(\mu)=\sum_iv_i,\\
+\widehat F_\mu(u)&=W(\mu)^{-1}\textstyle\sum_iv_i\,\ind\{R_{i+1}\le u\},
+\end{align*}
+$\hat q_\mu=\inf\{u:\widehat F_\mu(u)\ge1-\alpha+\mu+2\eta\}$ and
+$\kappa^2(\mu)=\min\bigl\{\tfrac12,\;4(e-2)(\alpha+\mu)\bigr\}\,L$. In this subsection and in Appendix~\ref{app:sd},
+$\kappa^2(\mu)$ denotes this two-sided constant and $\mu^\ast=\inf\{\mu:V(\mu)\ge\kappa^2(\mu)\}$ the water level it
+gives.
+
+\begin{theorem}[Water-filling certificate, two-sided, with regimes]\label{thm:cert}
+Let Assumptions~\ref{as:kernel}--\ref{as:cost} hold, and fix a regime $a$ and a level $\mu$ with
+$2\mu+4\eta<\alpha$. Then
+\begin{enumerate}[label=(\roman*)]
+\item $\PP\bigl(A_n=a,\ V(\mu)\ge\kappa^2(\mu),\ G_n(\hat q_\mu)<1-\alpha\bigr)\le\delta$;
+\item $\PP\bigl(A_n=a,\ V(\mu)\ge\kappa^2(\mu),\ G_n(\hat q_\mu)>1-\alpha+2\mu+4\eta\bigr)\le\delta$.
+\end{enumerate}
+\end{theorem}
+
+Once the squared weights sum to $\kappa^2$, the threshold covers at least $1-\alpha$ in all but a fraction $\delta$ of
+pasts (i), and over-covers by at most $2\mu+4\eta$ (ii). The rule can check the condition $V\ge\kappa^2$ on its data,
+and returns $+\infty$ when it fails.
+
+\begin{remark}[A certificate in hand]\label{rem:inhand}
+When costs are deterministic, whether the rule certifies does not depend on the data. Otherwise the guarantee is joint
+with the event of certifying. Given $A_n=a$ it bounds the failure probability only by $\delta/\PP(A_n=a)$, which cannot
+be improved for regimes read off the scores (Remark~\ref{rem:endo}); for calendar regimes it holds given the whole
+regime path (Proposition~\ref{prop:cond}, Corollary~\ref{cor:grid}). The rules of Section~\ref{sec:learn} decide from
+the data whether to certify, so given a certificate their failure probability is at most $\delta$ over the probability
+of certifying, and on real series we report the share certified.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cert}]
+Let $s=s(\mu)=\min\{\tfrac18,(e-2)(\alpha+\mu)\}$, so $\kappa^2(\mu)=4sL$, and $\lambda=1/(2s)$.
+Let $u^\ast$ be the $(p+\eta)$-quantile of $H_n(a,\cdot)$, $\xi_i=\ind\{R_{i+1}\le u^\ast\}-G_i(u^\ast)$
+and $M_n=\sum_iv_i\xi_i$.
+
+\emph{Step 1 (exponential bound).} We claim $\EE[\exp(\lambda v_i\xi_i)\mid\cF_i]\le\exp(s\lambda^2v_i^2)$.
+If $s=\tfrac18$ this is Hoeffding's lemma: $\xi_i$ has conditional mean zero and range one. Otherwise
+$s=(e-2)(\alpha+\mu)$. For an active index ($v_i>0$),
+$G_i(u^\ast)\ge H_i(A_i,u^\ast)-\eta\ge H_n(a,u^\ast)-c_i-\eta=p-c_i$, so the conditional variance of
+$\xi_i$ is at most $1-G_i(u^\ast)\le\alpha+c_i\le\alpha+\mu$. Also
+$\lambda v_i\le\mu/(2(e-2)(\alpha+\mu))<1$, so $\lvert\lambda v_i\xi_i\rvert\le1$, and
+$e^x\le1+x+(e-2)x^2$ for $x\le1$ gives the claim. Since $v_i$ is $\cF_i$-measurable,
+$\exp(\lambda\sum_{i\le t}v_i\xi_i-s\lambda^2\sum_{i\le t}v_i^2)$ is a nonnegative supermartingale
+started at one, and Markov's inequality gives, outside an event of probability $\delta$,
+\begin{equation}\label{eq:star}
+M_n<s\lambda V+L/\lambda=\tfrac12V+2sL .
+\end{equation}
+
+\emph{Step 2 (bias).} For active $i$,
+$G_i(u^\ast)\le H_i(A_i,u^\ast)+\eta\le H_n(a,u^\ast)+c_i+\eta=p+2\eta+c_i$. Active indices have
+$c_i=\mu-v_i$, hence $\sum_iv_ic_i=\mu W-V$ and $W^{-1}\sum_iv_iG_i(u^\ast)\le p+2\eta+\mu-V/W$.
+
+\emph{Step 3.} On \eqref{eq:star} and $\{V\ge4sL\}$,
+\[
+\widehat F_\mu(u^\ast)=\frac1W\sum_iv_iG_i(u^\ast)+\frac{M_n}W<p+2\eta+\mu-\frac{V/2-2sL}{W}\le p+\mu+2\eta,
+\]
+so $\hat q_\mu\ge u^\ast$, and on $\{A_n=a\}$,
+$G_n(\hat q_\mu)\ge H_n(a,\hat q_\mu)-\eta\ge H_n(a,u^\ast)-\eta=p$. This is (i).
+
+\emph{Part (ii).} Let $u_+$ be the $(p+2\mu+3\eta)$-quantile of $H_n(a,\cdot)$ (it exists since
+$2\mu+4\eta<\alpha$). For active $i$, $G_i(u_+)\ge p+2\mu+2\eta-c_i$, so the weighted mean of
+$G_i(u_+)$ is at least $p+\mu+2\eta+V/W$, and the conditional variance of the indicator is at most
+$1-G_i(u_+)\le\alpha+\mu$. Step 1 applied to $-\xi_i$ at $u_+$ gives $M_n>-\tfrac12V-2sL$ outside
+probability $\delta$, hence $\widehat F_\mu(u_+)>p+\mu+2\eta$, $\hat q_\mu\le u_+$ and
+$G_n(\hat q_\mu)\le H_n(a,u_+)+\eta=p+2\mu+4\eta$.
+\end{proof}
+
+\begin{proposition}[A sharper constant]\label{prop:onesided}
+Theorem~\ref{thm:cert}(i) holds with $\kappa^2$ replaced by $\kappa_-^2(\mu)=\min\{\tfrac12,2(\alpha+\mu)\}L$, and (ii) then
+holds with over-coverage $2\mu+4\eta+(\kappa^2-V)_+/(2W)\le2.22\mu+4\eta$.
+\end{proposition}
+
+Validity needs only the lower tail of the miss indicators, sub-Gaussian with variance proxy their mean.
+
+\begin{proof}
+(i) Let $X_i=\ind\{R_{i+1}>u^\ast\}$ and $q_i=1-G_i(u^\ast)$, so that $\xi_i=q_i-X_i$. For $t\ge0$,
+$\EE[e^{t\xi_i}\mid\cF_i]=e^{tq_i}(1-q_i+q_ie^{-t})\le\exp\{q_i(e^{-t}-1+t)\}\le\exp(q_it^2/2)$, by $1+x\le e^x$ and
+$e^{-t}-1+t\le t^2/2$ for $t\ge0$; no bound on $t$ is needed. On active indices $q_i\le\alpha+c_i\le\alpha+\mu$ (Step~1 of
+the proof of Theorem~\ref{thm:cert}). With the deterministic $\lambda=1/(\alpha+\mu)$,
+$\exp\{\lambda\sum_{i\le t}v_i\xi_i-\lambda^2(\alpha+\mu)\sum_{i\le t}v_i^2/2\}$ is a nonnegative supermartingale started at
+one, so outside probability $\delta$, $M_n<V/2+(\alpha+\mu)L\le V$ when $V\ge2(\alpha+\mu)L$. In the Hoeffding branch Step~1
+gives $M_n<V/2+L/4\le V$ when $V\ge L/2$. Step~3 needs only $M_n\le V$, since
+$\widehat F_\mu(u^\ast)\le p+2\eta+\mu-V/W+M_n/W$. (ii) Put $\tau=(\kappa^2(\mu)-V)_+/(2W)$ and let $u'_+$ be the
+$(p+2\mu+3\eta+\tau)$-quantile of $H_n(a,\cdot)$. As in part (ii) of Theorem~\ref{thm:cert}, the weighted mean of
+$G_i(u'_+)$ is at least $p+\mu+2\eta+\tau+V/W$, the variance bound holds, and outside probability $\delta$
+$\widehat F_\mu(u'_+)>p+\mu+2\eta+\tau+(V/2-\kappa^2/2)/W\ge p+\mu+2\eta$, so $G_n(\hat q_\mu)\le p+2\mu+4\eta+\tau$. Finally
+$V/W\le\mu$ because every $v_i\le\mu$, and $\kappa^2/\kappa_-^2\le2(e-2)<1.44$, so $\tau\le(\kappa^2/V-1)_+V/(2W)\le0.22\mu$.
+\end{proof}
+
+\begin{proposition}[Fixed weights]\label{prop:fixed}
+Let Assumptions~\ref{as:kernel}--\ref{as:cost} hold with deterministic costs $c_i$ to the target $(n,a)$, and let
+$w_i\ge0$ be deterministic weights, not all zero, with $W=\sum_iw_i$, $V=\sum_iw_i^2$ and $\bar c=\max\{c_i:w_i>0\}$. Let
+$s=\min\{\tfrac18,(e-2)(\alpha+\bar c)\}$ and $\kappa_w^2=4sL$, and when $s<\tfrac18$ suppose $\max_iw_i^2\,L\le sV$. Then
+the weighted quantile $\hat q_w$ at level $1-\alpha+2\eta+m$ with
+\[
+m=\frac{\sum_iw_ic_i}{W}+\kappa_w\frac{\sqrt V}{W}
+\]
+satisfies $\PP\bigl(A_n=a,\ G_n(\hat q_w)<1-\alpha\bigr)\le\delta$. With a constant $\kappa$ in place of $\kappa_w$, the
+smallest such $m$ over all weights is the $\mu$ that solves $\sum_i\pos{\mu-c_i}^2=\kappa^2$, attained by
+$w_i=\pos{\mu-c_i}$.
+\end{proposition}
+
+\begin{proof}
+With $u^\ast$ and $\xi_i$ as in the proof of Theorem~\ref{thm:cert}, its Step~1 gives
+$\EE[\exp(\lambda w_i\xi_i)\mid\cF_i]\le\exp(s\lambda^2w_i^2)$ for every $\lambda>0$ when $s=\tfrac18$, and for
+$\lambda w_i\le1$ otherwise, since the conditional variance of $\xi_i$ is at most $\alpha+c_i\le\alpha+\bar c$ when
+$w_i>0$. Take $\lambda=\sqrt{L/(sV)}$, which is deterministic and has $\lambda w_i\le1$ under the stated condition. Outside
+an event of probability $\delta$, $\sum_iw_i\xi_i<s\lambda V+L/\lambda=2\sqrt{sLV}=\kappa_w\sqrt V$. By Step~2,
+$W^{-1}\sum_iw_iG_i(u^\ast)\le p+2\eta+\sum_iw_ic_i/W$, so the weighted empirical CDF at $u^\ast$ is below $p+2\eta+m$,
+$\hat q_w\ge u^\ast$, and Step~3 concludes. For the last claim let $v_i=\pos{\mu-c_i}$ with $\lVert v\rVert_2=\kappa$ and
+let $\sum_iw_i=1$. By the Cauchy--Schwarz inequality $\kappa\lVert w\rVert_2\ge\sum_iw_iv_i$, so
+$\sum_iw_ic_i+\kappa\lVert w\rVert_2\ge\sum_iw_i(c_i+v_i)\ge\mu$, with equality for $w\propto v$.
+\end{proof}
+
+Proposition~\ref{prop:fixed} is Corollary~\ref{cor:window}(a) under Assumptions~\ref{as:kernel}--\ref{as:cost}, with the
+two-sided constant; its last claim is the optimality of water-filling used in Corollary~\ref{cor:window}(b).
+
+\begin{corollary}[Data-chosen level, all regimes]\label{cor:grid}
+Let $\mu_1<\dots<\mu_Q$ be a grid and $\kappa^2_{KQ}$ be $\kappa^2$ with $L$ replaced by
+$\log(KQ/\delta)$. Let $\hat\mu$ be the smallest $\mu_g$ with $V(\mu_g)\ge\kappa^2_{KQ}(\mu_g)$ for
+the realised regime. Then for each regime $a$,
+$\PP(A_n=a,\ \hat\mu\text{ exists},\ G_n(\hat q_{\hat\mu})<1-\alpha)\le\delta/K$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:cert}(i) to each of the $KQ$ pairs $(a,\mu_g)$ at level $\delta/(KQ)$ and sum
+over $g$.
+\end{proof}
+
+\begin{proposition}[Conditional on the regime path]\label{prop:cond}
+Under Assumptions~\ref{as:kernel}--\ref{as:cost}, suppose that for every $t<n$,
+$\norm{\PP(R_{t+1}\le\cdot\mid\cF_t\vee\sigma(A_{t+1},\dots,A_n))-H_t(A_t,\cdot)}\le\eta$, as for calendar
+regimes or regimes independent of the scores' innovations. Then for every level $\mu$ that is a function of
+$A_1,\dots,A_n$, in particular $\mu^\ast$, Theorem~\ref{thm:cert} holds conditionally on $A_1,\dots,A_n$: on
+$\{2\mu+4\eta<\alpha\}$, $\PP\bigl(V(\mu)\ge\kappa^2(\mu),\ G_n(\hat q_\mu)<1-\alpha\mid A_1,\dots,A_n\bigr)\le\delta$, so
+$\PP(G_n(\hat q_{\mu^\ast})<1-\alpha\mid A_n=a)\le\delta$ for every regime $a$, with no union bound.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal A=\sigma(A_1,\dots,A_n)$, $\cF'_t=\cF_t\vee\mathcal A$ and $G'_t(u)=\PP(R_{t+1}\le u\mid\cF'_t)$.
+Since $A_1,\dots,A_t$ are $\cF_t$-measurable, $\cF'_t=\cF_t\vee\sigma(A_{t+1},\dots,A_n)$, so the hypothesis gives
+$\norm{G'_t-H_t(A_t,\cdot)}\le\eta$ for $t<n$, and $\cF'_n=\cF_n$ gives $G'_n=G_n$. The target regime $A_n$, the
+costs $c_i$, the weights $v_i$, $V$, $W$, the level $\mu$ and the quantile $u^\ast$ of $H_n(A_n,\cdot)$ are
+$\cF'_0$-measurable. Run the proof of Theorem~\ref{thm:cert} with $(\cF'_t)$, $\xi'_i=\ind\{R_{i+1}\le
+u^\ast\}-G'_i(u^\ast)$ and conditional expectations given $\mathcal A$: in Step~1,
+$\exp(\lambda\sum_{i\le t}v_i\xi'_i-s\lambda^2\sum_{i\le t}v_i^2)$ is a nonnegative $(\cF'_t)$-supermartingale whose
+conditional mean given $\mathcal A$ is at most one, so \eqref{eq:star} holds outside an event of conditional probability
+at most $\delta$; Steps~2 and~3 use only the bounds on $G'_i$ and on $G'_n=G_n$. Part (ii) is the same at $u_+$.
+\end{proof}
+
+\begin{remark}[Endogenous regimes]\label{rem:endo}
+Without the hypothesis of Proposition~\ref{prop:cond}, the joint bound is all that holds. Take i.i.d.\ scores with a
+continuous law $F$, one kernel $H_t(1,\cdot)=H_t(2,\cdot)=F$, zero costs and $\eta=0$, and let $A_n=1$ if
+$\hat q_\mu$ is below the $p$-quantile of $F$ and $A_n=2$ otherwise. $A_n$ is $\cF_n$-measurable and
+Assumptions~\ref{as:kernel}--\ref{as:cost} hold, Theorem~\ref{thm:cert} gives $\PP(A_n=1,\text{ failure})\le\delta$,
+and yet $\PP(\text{failure}\mid A_n=1)=1$. Regimes that a tree reads off recent residuals are endogenous in this sense; for them a
+conditional guarantee at level $\delta$ needs the rule to be run at $\delta\,p_{\min}$, where $p_{\min}$ is a
+known lower bound on the regime's probability.
+\end{remark}
+
+\begin{remark}[Period-level costs]\label{rem:period}
+Suppose the weights are constant on blocks of consecutive indices (periods). Then
+Theorem~\ref{thm:cert} needs only period-level versions of its assumptions: the \emph{period average}
+$\bar G_j$ of the conditional laws $G_i$, $i$ in period $j$, is within $\eta$ of a deterministic period
+kernel, and costs bound the distance between period kernels. Step 2 uses the costs only through
+$W^{-1}\sum_iv_iG_i(u^\ast)$. Step 1 needs no variance bound in the Hoeffding branch, and in the
+Bernstein branch only one on period sums: with $\sigma_i^2=G_i(u^\ast)(1-G_i(u^\ast))$ and
+$\lvert\lambda v_i\xi_i\rvert\le1$, $e^x\le1+x+(e-2)x^2$ makes
+$\exp\{\lambda\sum_{i\le t}v_i\xi_i-(e-2)\lambda^2\sum_{i\le t}v_i^2\sigma_i^2\}$ a nonnegative
+supermartingale, and on an active period $j$ of $b$ indices
+$\sum_{i\in j}\sigma_i^2\le\sum_{i\in j}(1-G_i(u^\ast))=b(1-\bar G_j(u^\ast))\le b(\alpha+c_j)\le
+b(\alpha+\mu)$, since $\bar G_j(u^\ast)\ge p-c_j$ as in Step 1. Hence
+$\sum_iv_i^2\sigma_i^2\le(\alpha+\mu)V$ and \eqref{eq:star} follows as before; part (ii) is the same at
+$u_+$. The target is then the average conditional coverage over the next period. We use this form for
+real data, where the law of a score depends on the hour within the day. The one-sided bound of
+Proposition~\ref{prop:onesided} needs the same period sums, since its exponent is $\tfrac12t^2\sum_{i\in j}(1-G_i(u^\ast))$
+on a period of equal weights.
+\end{remark}
+
+\begin{remark}[Periods as observations]\label{rem:unit}
+Theorem~\ref{thm:cert} and Proposition~\ref{prop:onesided} also hold with one observation per period. Let $(\cF_j)$ be the
+filtration at the ends of the periods, $X_j(u)\in[0,1]$ the share of period $j$'s scores that are at most $u$, and
+$G_j(u)=\EE[X_{j+1}(u)\mid\cF_j]$ the predictive law of a score of the next period given the past periods; these replace the
+indicators and the conditional law of the next score. The proofs use the indicators only through their range, through the
+variance bound $1-G_i(u^\ast)$ and, for the one-sided constant, through $\EE[e^{-tZ}\mid\cF_i]\le1-q_i+q_ie^{-t}$ for a miss $Z$
+with mean $q_i$. All three hold for the miss share $Z=1-X_{i+1}(u^\ast)\in[0,1]$: its variance is at most its mean, and the
+last bound follows from convexity. The threshold is the same weighted quantile, each period's scores sharing the period's
+weight, but the count is $V=\sum_jv_j^2$, with one term per period, and Lemmas~\ref{lem:dkw} and~\ref{lem:twosample} hold with
+$m$ the number of periods. Nothing is then assumed within a period: its scores may share a common shock, which the
+predictive law averages over. The target is the coverage of the next period given the past periods, the sample size $n$
+counts periods, and the assumption left is that the past periods move the next period's predictive law by at most $\eta$
+around a deterministic kernel.
+\end{remark}
+
+\subsection{The hard family}
+
+\begin{lemma}\label{lem:family}
+For $g\in[0,\alpha/2]$ let $F^g$ be the law on $[0,1]$ with density $(p-g)/p$ on $[0,p]$ and $(\alpha+g)/\alpha$ on
+$(p,1]$. For $g,g'\in[0,\alpha/2]$:
+\begin{enumerate}[label=(\alph*)]
+\item $F^g(u)=u(p-g)/p$ on $[0,p]$ and $F^g(u)=p-g+(u-p)(\alpha+g)/\alpha$ on $(p,1]$; $F^g$ is
+affine in $g$ and nonincreasing in $g$ at every $u$, and $\norm{F^g-F^{g'}}=\lvert g-g'\rvert$,
+attained at $u=p$.
+\item The $p$-quantile of $F^{g'}$ is $u_{g'}=p+g'\alpha/(\alpha+g')$, and for $g\le g'$,
+$F^g(u_{g'})=p+\alpha(g'-g)/(\alpha+g')\ge p+\tfrac23(g'-g)$.
+\item $\KL(F^0\Vert F^g)\le2g^2/(\alpha(1-\alpha))$ and $\KL(F^g\Vert F^{g'})\le3(g-g')^2/\alpha$.
+\item On $[p,1]$ the survival function is $S^g(u)=(1+g/\alpha)(1-u)$, so
+$d_{2\alpha}(S^g,S^{g'})=\lvert g-g'\rvert$ whenever $\max(g,g')\le\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b) and (d) are direct computations; for (b),
+$F^g(u_{g'})-p=-g+g'(\alpha+g)/(\alpha+g')=\alpha(g'-g)/(\alpha+g')$, and $\alpha+g'\le\tfrac32\alpha$.
+(c) The laws differ only in the mass they put on $[0,p]$, so
+$\KL\le\chi^2(F^g\Vert F^{g'})=(g-g')^2\{1/(p-g')+1/(\alpha+g')\}$. For $g=0$ this equals
+$g'^2/((p-g')(\alpha+g'))\le2g'^2/(\alpha(1-\alpha))$, as $p-g'\ge1-\tfrac32\alpha\ge\tfrac12(1-\alpha)$.
+In general $p-g'\ge\tfrac14$ and $\alpha+g'\ge\alpha$, so the bracket is at most
+$4+1/\alpha\le3/\alpha$.
+\end{proof}
+
+\subsection{Theorem~\ref{thm:count} and Corollary~\ref{cor:rates}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}(b)]
+Write $h=\varepsilon$, so that $\sum_i\pos{h-c_i}^2=V(\varepsilon)\le\alpha(1-\alpha)/4$. Let $P_1$ have target law $F^h$ and $R_i\sim F^{g_i}$ with $g_i=\pos{h-c_i}$. Since
+$x\mapsto\pos{h-x}$ is $1$-Lipschitz and $c$ is a pseudo-metric, $\lvert g_i-g_j\rvert\le c(i,j)$ and
+$\lvert h-g_i\rvert\le c_i$, so $P_1\in\cC_c$ by Lemma~\ref{lem:family}(a). By
+Lemma~\ref{lem:family}(c) the divergence between the two pasts is at most
+$2\sum_ig_i^2/(\alpha(1-\alpha))\le\tfrac12$, so their total variation is at most $\tfrac12$ by
+Pinsker's inequality. Validity in $P_1$ means $\hat q\ge u_h$ on an event of $P_1$-probability
+$1-\delta$; that event has $P_0$-probability at least $\tfrac12-\delta$, and under $P_0$ the coverage
+of $\hat q\ge u_h$ is at least $u_h\ge p+\tfrac23h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}(a), and the count]
+$V(\varepsilon)\ge4(e-2)(\alpha+\varepsilon)L\ge\kappa^2(\varepsilon)$; apply Theorem~\ref{thm:cert}(ii)
+(with $\eta=0$; $2\varepsilon<\alpha$ is implied when the bound is non-vacuous). The count bounds
+$N(\varepsilon/2)\varepsilon^2/4\le V(\varepsilon)\le N(\varepsilon)\varepsilon^2$ hold because every $i$ with $c_i\le\varepsilon/2$
+contributes at least $\varepsilon^2/4$ to $V(\varepsilon)$ and every term is at most $\varepsilon^2$ and vanishes
+when $c_i>\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rates}]
+Solve $N(\varepsilon)\varepsilon^2\asymp\alpha$. (i) $N(\varepsilon)=\lfloor\varepsilon/\Delta\rfloor$.
+(ii) $N(\varepsilon)=0$ for $\varepsilon<c_{\min}$; take $\varepsilon\uparrow\min(c_{\min},\alpha/2)$ in Theorem~\ref{thm:count}(b).
+\end{proof}
+
+\paragraph{Dispersion in the lower bounds.} The lower bounds are stated for independent scores. Periods whose scores
+share shocks carry less information, and the next result says that the loss is exactly the factor $\phi$ that
+Theorem~\ref{thm:main} charges.
+
+\begin{proposition}[Dispersion is priced exactly]\label{prop:displb}
+Let $\phi\in[1,b]$ divide $b$. From a world of the period model of Section~\ref{sec:learn}, form its \emph{repeated}
+world: each period's $b$ scores are $b'=b/\phi$ independent draws from the period's law, each repeated $\phi$ times. It
+has the same period laws and meets Assumption~\ref{as:disp} with dispersion exactly $\phi$ at every threshold. Over any
+class of worlds with dispersion at most $\phi$ that contains the repeated worlds of a class $\cC$: (a)
+Theorems~\ref{thm:res} and~\ref{thm:sdlb} hold for $\cC$ with $b'$ in place of $b$; (b) for periods of $b$ scores with
+cost $c_k$ on the period $k$ back, Theorem~\ref{thm:count}(b) holds when $b'V(\varepsilon)\le\alpha(1-\alpha)/4$.
+\end{proposition}
+
+\begin{proof}
+In the repeated world, $X_{t+1}(u)=b'^{-1}\sum_{g\le b'}\ind\{R_g\le u\}$ for $b'$ independent draws $R_g$ given the
+past, so $\Var(X_{t+1}(u)\mid\cF_t)=G_t(u)(1-G_t(u))/b'=\phi\,G_t(u)(1-G_t(u))/b$. A rule's data is a function of the
+$b'$ draws of each period, and the target's coverage $F_{J+1}(\hat q)$ is the same as in the period model with $b'$
+scores per period. So a rule valid (or honest) over the larger class yields one valid over the period model with $b'$
+scores per period at the same worlds, and the two-point arguments of Theorems~\ref{thm:res} and~\ref{thm:sdlb} apply to
+it verbatim. For (b), a period of $b'$ independent scores tilted by $\pos{h-c_k}$ contributes $b'$ times one score's
+divergence in the proof of Theorem~\ref{thm:count}(b), which gives the stated conditions.
+\end{proof}
+
+The repeated worlds are special: a rule can see the exact repeats, and the bound binds there, not at every world of
+dispersion $\phi$. A shock shared by a period's scores should give a bound of the same order at ordinary worlds; we have
+not proved it. Together with Proposition~\ref{prop:disp}(iii), whose water level is of order $(\alpha\phi M\Delta/b)^{1/3}$ once the
+drift is small enough that the range term $\tfrac13\mu b$ in $\kappa^2_\phi$ is below $\phi$, dispersion costs exactly
+its factor in sample size, from above and from below.
+
+\section{Proofs for Section~\ref{sec:learn}}\label{app:sd}
+
+\begin{proof}[Proof of Theorem~\ref{thm:res}]
+$P_\tau$ and $P_0$ differ only in the $b$ scores of period $J$, with divergence at most
+$2b\tau^2/(\alpha(1-\alpha))\le\tfrac12$ (Lemma~\ref{lem:family}(c)). Honesty in $P_\tau$ forces
+$\hat q\ge u_\tau$ with probability $1-\delta$; conclude as in Theorem~\ref{thm:count}(b).
+\end{proof}
+
+\subsection{Steady drift: Theorems~\ref{thm:sd} and~\ref{thm:sdlb}, SD-WF+, and what the rules tolerate}
+
+\begin{lemma}[Uniform deviation for independent, non-identical draws]\label{lem:dkw}
+Let $X_1,\dots,X_m$ be independent with continuous average CDF $\bar F$ and empirical CDF $\widehat F$.
+For an integer $Q\ge2$ and $t>0$,
+$\PP(\norm{\widehat F-\bar F}>t+1/Q)\le2(Q-1)e^{-2mt^2}$.
+\end{lemma}
+
+\begin{proof}
+Take $t_k$ with $\bar F(t_k)=k/Q$, $k=1,\dots,Q-1$ (deterministic). Hoeffding's inequality applies at
+each $t_k$ to the independent bounded indicators; monotonicity of both functions between grid points
+costs at most $1/Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sd}]
+\emph{Rate estimate.} Apply Lemma~\ref{lem:dkw} to each block ($m=\ell b$) with
+$t=\sqrt{\log(8Q/\delta)/(2\ell b)}$: with probability at least $1-\delta/2$ both block CDFs are within
+$\omega_\ell$ of their averages, so $\lvert\Dhat_\ell-\ell\rho_\ell\rvert\le2\omega_\ell$. On this event $E_D$,
+$\Delta(P)\le M\rho_\ell\le M(\Dhat_\ell+2\omega_\ell)/\ell=\widehat\Delta^+\le\Dbar$.
+
+\emph{Validity.} For each grid value $\Delta'\ge\Delta(P)$, the costs $c_j=(J+1-j)\Delta'$ satisfy
+Assumption~\ref{as:cost} (triangle inequality), with $\eta=0$ and one regime, since in the period model
+$G_t$ is the law of the period containing $t+1$. The level $\mu^\ast(\Delta')$ is deterministic and
+satisfies $V\ge\kappa^2$ by construction, so Theorem~\ref{thm:cert}(i) at confidence
+$\delta/(2\lvert\Gamma\rvert)$ bounds its failure probability. On $E_D$ the selected $\Dbar$ is such a
+value; a union bound over the grid gives
+$\PP(F_{J+1}(\hat q)<1-\alpha)\le\delta/2+\delta/2$. If $2\mu^\ast(\Dbar)\ge\alpha$ the rule returns
+$+\infty$, which is valid.
+
+\emph{Margin.} On $E_D$, $\widehat\Delta^+\le M(\ell\rho_\ell+4\omega_\ell)/\ell\le M(\Delta(P)+4\omega_\ell/\ell)$,
+because $\ell\rho_\ell=\norm{\bar F_2-\bar F_1}\le\ell\Delta(P)$; rounding costs a factor $\theta$. By
+Theorem~\ref{thm:cert}(ii) and a union bound over the grid, with probability $1-\tfrac32\delta$ the
+over-coverage is at most $2\bar\mu$ when the rule is finite, and $\alpha$ otherwise. It remains to show
+$\bar\mu\le\mu_0$ when $\mu_0\le\alpha/2$ (otherwise $\min\{\alpha,2\mu_0\}=\alpha$). For
+$\mu\le\alpha/2$, $\kappa^2(\mu)\le\bar\kappa^2$, so it suffices that $V(\mu_0)\ge\bar\kappa^2$. Let
+$m_0=(3\bar\kappa^2\Dbar/b)^{1/3}$. Period $j$ has lag $k=J+1-j\in\{1,\dots,J\}$ and $b$ scores, and
+$f(x)=\pos{\mu_0-x\Dbar}^2$ is nonincreasing, so $V(\mu_0)=b\sum_{k=1}^Jf(k)\ge b\int_1^{J+1}f$. If
+$m_0\le J\Dbar$, then $\int_1^{J+1}f\ge\int_0^J\pos{m_0-y\Dbar}^2dy=m_0^3/(3\Dbar)$ and
+$V(\mu_0)\ge\bar\kappa^2$. If $m_0>J\Dbar$, every lag has $\mu_0-k\Dbar\ge\bar\kappa/\sqrt n$, so
+$V(\mu_0)\ge Jb\,\bar\kappa^2/n=\bar\kappa^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sdlb}]
+Throughout, honesty over a class containing a world $P_1$ whose target law is $F^{g'}$ forces
+$\hat q\ge u_{g'}$ with $P_1$-probability $1-\delta$; if the data laws of $P_1$ and of a world $P$ with
+target $F^g$, $g\le g'\le\alpha/2$, are within total variation $\tfrac12$, then with $P$-probability at
+least $\tfrac12-\delta$ the coverage under $P$ is at least $F^g(u_{g'})\ge p+\tfrac23(g'-g)$
+(Lemma~\ref{lem:family}(b)).
+
+(a) Apply Theorem~\ref{thm:count}(b) with the pseudo-metric $c(i,j)=\Delta_0\lvert k_i-k_j\rvert$ on lags
+$k_i$ (the alternative has steps at most $\Delta_0$, so it lies in $\Lip(\Delta_0)$):
+$\sum_i\pos{h-c_i}^2=b\sum_{k\ge1}\pos{h-k\Delta_0}^2\le bh^3/(3\Delta_0)\le\alpha(1-\alpha)/4$ at
+$h=h_0$.
+
+(b) Let $g_j=j\Delta$ (the world $P_\Delta$) and $g'_j=g_j+(M-1)\Delta\pos{j-(J+1-m)}$, $j\le J+1$ (the
+world $P_1$). Both paths are increasing with all steps at least $\Delta$. By
+Lemma~\ref{lem:family}(a), $F^g$ is affine in $g$, so block averages are $F^{\bar g}$ and
+$\ell\rho_\ell=\bar g_2-\bar g_1\ge\ell\Delta$ in both worlds; and $\Delta(P_\Delta)=\Delta$,
+$\Delta(P_1)=M\Delta$ (the last step is accelerated since $m\ge1$). Hence both worlds lie in
+$\SD(M,\ell)$. The data laws differ in periods $J+2-m,\dots,J$, where $g'_j-g_j=k(M-1)\Delta$,
+$k=1,\dots,m-1$; by Lemma~\ref{lem:family}(c),
+$\KL\le(3b/\alpha)(M-1)^2\Delta^2\sum_{k<m}k^2\le b(M-1)^2\Delta^2m^3/\alpha\le\tfrac12$, so the total
+variation is at most $\tfrac12$. The targets are $F^{g_{J+1}}$ and $F^{g_{J+1}+h}$ with
+$g_{J+1}+h\le\alpha/2$. If $m<J$, $m\ge\tfrac12(\alpha/(2b(M-1)^2\Delta^2))^{1/3}$ since
+$\lfloor x\rfloor\ge x/2$ for $x\ge1$.
+\end{proof}
+
+\paragraph{SD-WF+.}
+\begin{lemma}[Two-sample uniform deviation]\label{lem:twosample}
+Let two blocks of $m$ independent draws have continuous average CDFs $\bar F_1$, $\bar F_2$ and empirical CDFs
+$\widehat F_1$, $\widehat F_2$, and put $D=\bar F_2-\bar F_1$, $\widehat D=\widehat F_2-\widehat F_1$. For an integer
+$Q\ge1$ and $t>0$, $\PP(\norm{\widehat D-D}>t+2/Q)\le4Qe^{-mt^2}$. The same holds when the draws are adapted, in time order,
+and $\bar F_k$ is the average of their conditional CDFs, provided these averages are deterministic; if they are only within
+$\eta$ of deterministic $\bar F_k$, add $2\eta$ to the radius.
+\end{lemma}
+
+\begin{proof}
+Let $u_0=-\infty<u_1<\dots<u_K=+\infty$ be the union of the points $\bar F_1^{-1}(i/Q)$ and $\bar F_2^{-1}(i/Q)$,
+$i=1,\dots,Q-1$, so $K\le2Q-1$ and both $\bar F_k$ increase by at most $1/Q$ on each cell. Write $E_k=\widehat F_k-\bar F_k$.
+For $u\in[u_i,u_{i+1}]$, monotonicity of $\widehat F_2$ and $\widehat F_1$ gives
+$\widehat D(u)-D(u)\le E_2(u_{i+1})-E_1(u_i)+2/Q$ and $\widehat D(u)-D(u)\ge E_2(u_i)-E_1(u_{i+1})-2/Q$. Each of the
+$2K\le4Q$ variables $\pm(E_2(u')-E_1(u''))$ is a sum of $2m$ independent terms with ranges $1/m$, so Hoeffding's
+inequality bounds its upper tail at $t$ by $\exp\{-2t^2/(2m\cdot m^{-2})\}=e^{-mt^2}$. For adapted draws the same sum, in
+time order, has martingale differences with conditional ranges $1/m$, and the Azuma--Hoeffding inequality gives the same
+bound; the bias of the compensators adds at most $\eta$ per block.
+\end{proof}
+
+At $t=\sqrt{\log(8Q/\delta)/m}$ the probability is $\delta/2$. The sum of two one-block radii of Lemma~\ref{lem:dkw} at the
+same confidence is $\sqrt{2\log(8Q/\delta)/m}+2/Q$, larger by a factor near $\sqrt2$ in its first term.
+
+\paragraph{SD-WF+: the grid and the radius.} The grid is $\Gamma_k=\tfrac32\Delta_\flat\theta^k$, $k\ge0$, used at
+confidence $\delta\beta_k/2$ with shares $\beta_0=\tfrac12$ and $\beta_k=3/(\pi^2k^2)$, and the drift bound is
+$\widehat\Delta^+=M(\Dhat_\ell+r_\ell)/\ell$ with the two-sample radius
+$r_\ell=\min_Q\{\sqrt{\log(8Q/\delta)/(\ell b)}+2/Q\}$ of Lemma~\ref{lem:twosample}.
+
+\begin{corollary}[SD-WF+]\label{cor:sdplus}
+SD-WF+ is honest over $\SD(M,\ell)$, and over every world whose largest step is at most $\Gamma_0=\tfrac32\Delta_\flat$,
+whatever its observable rate. Theorem~\ref{thm:sd}(ii) holds for it with $2.22\mu_0$ in place of $2\mu_0$,
+$\log(2/(\delta\beta_k))$ in place of $\log(2\lvert\Gamma\rvert/\delta)$ at the selected grid value, $2r_\ell$ in place of
+$4\omega_\ell$ and $3M\omega_\ell/(\theta\ell)$ in place of $\Delta_{\min}$, where $r_\ell\le2\omega_\ell$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sdplus}]
+The radius $r_\ell$ is the minimum over a fixed set of grid sizes, so it is deterministic and Lemma~\ref{lem:twosample}
+applies at the minimising $Q$ with $m=\ell b$: the rate event $E_D=\{\norm{\widehat D-D}\le r_\ell\}$ has probability at least
+$1-\delta/2$, and on it $\ell\rho_\ell(P)=\norm{D}\le\Dhat_\ell+r_\ell$, so $\Delta(P)\le M\rho_\ell(P)\le\widehat\Delta^+$, and
+$\widehat\Delta^+\le M(\rho_\ell(P)+2r_\ell/\ell)\le M(\Delta(P)+2r_\ell/\ell)$. The floor $\Delta_\flat=2M\omega_\ell/\ell$ and the grid $\Gamma_k=\tfrac32\Delta_\flat\theta^k$ are
+deterministic. For each $k$ with $\Gamma_k\ge\Delta(P)$, the costs
+$c_j=(J+1-j)\Gamma_k$ are valid and the level $\mu^\ast(\Gamma_k)$ is deterministic, so Proposition~\ref{prop:onesided}(i) at
+confidence $\delta\beta_k/2$ bounds the failure probability of that grid value. Since $\sum_k\beta_k\le1$, a union bound over the
+grid and $E_D$ gives validity at level $\delta$. The margin follows as in Theorem~\ref{thm:sd}, with
+Proposition~\ref{prop:onesided}(ii) in place of Theorem~\ref{thm:cert}(ii), $\log(2\lvert\Gamma\rvert/\delta)$ replaced by $\log(2/(\delta\beta_k))$, and
+$\Dbar\le\max\{\theta\widehat\Delta^+,\tfrac32\Delta_\flat\}\le \theta\max\{M(\Delta(P)+2r_\ell/\ell),3M\omega_\ell/(\theta\ell)\}$.
+Since $r_\ell<2\omega_\ell$, $\widehat\Delta^+$ is below the one-block bound $M(\Dhat_\ell+2\omega_\ell)/\ell$ on every sample, so
+the selected grid value and its $\log(2/(\delta\beta_k))$ never exceed those of the one-block version. Anchoring the grid at
+the smaller floor $Mr_\ell/\ell$ instead would certify a stationary stream about 20\% sooner but is not monotone in this
+sense: a moderate drift can move $\widehat\Delta^+$ to a higher grid index.
+For the last claim, if $\Delta(P)\le\Gamma_0$ the costs of every grid value are valid, so the union bound over the grid
+gives validity without the rate event.
+\end{proof}
+
+\paragraph{Local steadiness.} The proof above bounds the costs only of the periods that carry weight, so the axiom is
+needed only for the steps between those periods and the target.
+
+\begin{proposition}[Local steadiness]\label{prop:local}
+For $w\ge1$ let $\Delta_w(P)=\max_{J-w<j\le J}\norm{F_{j+1}-F_j}$ be the largest of the last $w$ steps, the step into the
+target included. For a grid value $\Gamma$ let $a(\Gamma)$ be the number of periods with positive weight when the rule runs
+at $\Gamma$, a deterministic number, and for a world $P$ let $w_P$ be the largest $a(\Gamma)$ over the grid values
+$\Gamma\ge M\rho_\ell(P)$. Put
+\[
+\SD_{\mathrm{loc}}(M,\ell)=\{P:\Delta_{w_P}(P)\le M\rho_\ell(P)\}\ \supseteq\ \SD(M,\ell).
+\]
+Theorem~\ref{thm:sd}(i) and the validity of SD-WF+ (Corollary~\ref{cor:sdplus}) hold over $\SD_{\mathrm{loc}}(M,\ell)$, and
+their margins hold there with $\rho_\ell(P)$ in place of $\Delta(P)$.
+\end{proposition}
+
+\begin{proof}
+The rate event $E_D$ and the bound $M\rho_\ell(P)\le\widehat\Delta^+$ on it use no axiom. On $E_D$ the selected grid value
+$\widehat\Gamma\ge\widehat\Delta^+\ge M\rho_\ell(P)$, so $a(\widehat\Gamma)\le w_P$, and for a period $j$ with positive
+weight $\norm{F_j-F_{J+1}}\le(J+1-j)\Delta_{w_P}(P)\le(J+1-j)M\rho_\ell(P)\le(J+1-j)\widehat\Gamma$. Steps~1 and~2 of the
+proof of Theorem~\ref{thm:cert} use the costs at active indices only, so Theorem~\ref{thm:cert} applies at every grid value
+$\Gamma\ge M\rho_\ell(P)$, and the union bound over these values is the one of Theorem~\ref{thm:sd}. In the margin,
+$\widehat\Delta^+\le M(\rho_\ell(P)+4\omega_\ell/\ell)$ on $E_D$, and the inequality $\rho_\ell\le\Delta(P)$ is not used.
+\end{proof}
+
+Steps older than the weighted periods are unrestricted: an old break inside the diagnostic blocks changes $\rho_\ell(P)$,
+and with it what the axiom asks of the recent steps, but not the rule's honesty. Since $\SD\subseteq\SD_{\mathrm{loc}}$,
+the lower bounds of Theorem~\ref{thm:sdlb} hold for rules honest over the larger class. In every configuration we use,
+$a(\Gamma)$ is nonincreasing in $\Gamma$, so $w_P$ is the window at the smallest grid value above $M\rho_\ell(P)$. The class
+refers to the rule only through this window: with $w_0=\max_\Gamma a(\Gamma)$, the worlds whose last $w_0$ steps are at most
+$M\rho_\ell(P)$ form a subclass of $\SD_{\mathrm{loc}}(M,\ell)$ that is stated without it.
+
+\paragraph{A reversal guard.} Steadiness has an observable implication: no two adjacent blocks among the periods it covers
+may differ by more than the rule's own rate bound allows. A rule can check it and abstain when the past contradicts the axiom.
+
+\begin{proposition}[Reversal guard]\label{prop:guard}
+Fix $c\ge1$. For each grid value $\Gamma_k$ let $\mathcal P_k$ be a set, fixed in advance, of pairs of adjacent blocks of $h$
+periods each among the last $\min\{c\,a(\Gamma_k),J\}$ periods, and let $r_{h,k}$ be the two-sample radius of
+Lemma~\ref{lem:twosample} for blocks of $hb$ scores at confidence $\delta_g\beta_k/\lvert\mathcal P_k\rvert$, where $\beta_k$ is the
+confidence share of $\Gamma_k$ ($1/\lvert\Gamma\rvert$ for SD-WF). Let $\Dhat_{h,i}$ be the KS distance between the empirical
+CDFs of the two blocks of a pair. The \emph{guarded} rule returns $+\infty$ if
+$\Dhat_{h,i}>h\widehat\Delta^++r_{h,\hat k}$ for some pair of $\mathcal P_{\hat k}$, where
+$\widehat\Delta^+=M(\Dhat_\ell+r_\ell)/\ell$ is the rule's rate bound and $\Gamma_{\hat k}$ the selected grid value, and the
+rule's threshold otherwise. (i) It is honest over every
+class over which the rule is. (ii) If $\Delta_{cw_P}(P)\le M\rho_\ell(P)$, in particular in $\SD(M,\ell)$, the guard fires with
+probability at most $\delta/2+\delta_g$; for $c=1$ this is every world of $\SD_{\mathrm{loc}}(M,\ell)$. (iii) The same holds in
+$\SD(M,\ell)$ for a fixed set $\mathcal P$ of pairs among all $J$ periods, with radius at confidence
+$\delta_g/\lvert\mathcal P\rvert$.
+\end{proposition}
+
+\begin{proof}
+(i) The guarded rule fails only where the rule fails. (ii) On $E_D$, $\widehat\Gamma\ge M\rho_\ell(P)$, so the pairs of
+$\mathcal P_{\hat k}$ lie among the last $cw_P$ periods. The average laws of two adjacent blocks of $h$ periods differ by at
+most $h$ times the largest step between them, since each period of the later block lies $h$ steps after its counterpart in the
+earlier one; here that is at most $hM\rho_\ell(P)\le h\widehat\Delta^+$. By Lemma~\ref{lem:twosample} and a union bound over
+$k$ and over the pairs of $\mathcal P_k$, with probability at least $1-\delta_g\sum_k\beta_k\ge1-\delta_g$ every $\Dhat_{h,i}$ of
+every $\mathcal P_k$ is within $r_{h,k}$ of that distance. (iii) is the same with one set of pairs and $\Delta(P)$.
+\end{proof}
+
+The guard cannot protect against a break that has not happened yet (Theorem~\ref{thm:res}); it turns reversals that the past
+already shows from silent failures into abstentions. Its horizon trades assumption against power. With $c=1$ it tests exactly
+what the certificate uses, on few scores; a longer horizon tests steadiness over a longer recent past, which the theorem does
+not need, and sees smaller reversals. We use $c=4$, with $\mathcal P_k$ the adjacent blocks of $h$ periods tiled backward from the present for every
+$h=1,2,4,\dots$ up to half the horizon, and $\delta_g=0.05$ (Appendix~\ref{app:exp} says how $c$ was chosen).
+
+\subsection{When the axiom fails}\label{app:diffusion}
+
+\paragraph{What the certificate keeps.} The proofs use the costs only on the periods that carry weight, and only through an
+upper bound on their distance to the target. When the bound fails, the certificate degrades by the amount it fails by.
+
+\begin{corollary}[Misspecified costs]\label{cor:misspec}
+For SD-WF+ and each grid value $\Gamma_k$, let $\mu_k=\mu^\ast(\Gamma_k)$, $v_j(k)=\pos{\mu_k-(J+1-j)\Gamma_k}$,
+\[
+e^\ast_k=\max\bigl\{\pos{\norm{F_j-F_{J+1}}-(J+1-j)\Gamma_k}:\ v_j(k)>0\bigr\},\qquad
+\zeta_k=\frac{\alpha+\mu_k}{\alpha+\mu_k+2e^\ast_k},
+\]
+so that $e^\ast_k$ is the largest amount by which the costs of $\Gamma_k$ understate a weighted period's distance to the target,
+and let $\Gamma_{\hat k}$ be the selected grid value. In every world of the period model, with no assumption on the drift:
+\begin{enumerate}[label=(\roman*)]
+\item for every set $\mathcal K$ of grid indices with $2\mu_k+e^\ast_k<\alpha$,
+$\PP\bigl(\hat k\in\mathcal K,\ F_{J+1}(\hat q)<1-\alpha-e^\ast_{\hat k}\bigr)\le\sum_{k\in\mathcal K}(\delta\beta_k/2)^{\zeta_k}$;
+\item if $k_P$ is the smallest index with $\Gamma_k\ge M\rho_\ell(P)$, $\mathcal K_P=\{k\ge k_P:2\mu_k<\alpha\}$ and
+$2\mu_k+e^\ast_k<\alpha$ on $\mathcal K_P$, then
+$\PP\bigl(F_{J+1}(\hat q)<1-\alpha-\max_{k\in\mathcal K_P}e^\ast_k\bigr)\le\delta/2+\sum_{k\in\mathcal K_P}(\delta\beta_k/2)^{\zeta_k}$;
+\item (jitter) if some $P^\circ\in\SD(M,\ell)$ has laws with $\norm{F_j-F^\circ_j}\le\nu$ for every $j\le J+1$, then
+$e^\ast_k\le2\nu(1+Ma_k/\ell)$ for every $k\ge k_P$, where $a_k$ is the largest lag $J+1-j$ of a period that $\Gamma_k$ weights.
+\end{enumerate}
+At $\delta=0.1$ and on a grid of 40 values, the sum in (i) over all indices is $0.05$ when every $e^\ast_k=0$, at most $0.07$
+when every $e^\ast_k\le\alpha/30$, and at most $0.11$ when every $e^\ast_k\le\alpha/10$.
+\end{corollary}
+
+\begin{proof}
+(i) Fix $k\in\mathcal K$ and let $\hat q_k$ be the threshold the rule returns when it selects $\Gamma_k$. The costs
+$c'_j=(J+1-j)\Gamma_k+e^\ast_k$ bound the distances to the target on every weighted period, which is all the
+proof of Theorem~\ref{thm:cert} uses. Apply Proposition~\ref{prop:onesided}(i) with these costs, miscoverage $\alpha'=\alpha+e^\ast_k$
+and level $\mu'=\mu_k+e^\ast_k$: the weights $\pos{\mu'-c'_j}=v_j(k)$ and $V$ are those of the rule, the quantile at level
+$1-\alpha'+\mu'=1-\alpha+\mu_k$ is $\hat q_k$, and $2\mu'<\alpha'$ is $2\mu_k+e^\ast_k<\alpha$ (the proof of
+Theorem~\ref{thm:cert}(i) does not use $\alpha\le\tfrac12$, so $\alpha'$ may exceed it). The constant required is
+$\min\{\tfrac12,2(\alpha'+\mu')\}L$; the rule guarantees $V\ge\min\{\tfrac12,2(\alpha+\mu_k)\}L_k$ with
+$L_k=\log(2/(\delta\beta_k))$, which is at least the required constant at $L=\zeta_kL_k$ (with equality when neither minimum is
+$\tfrac12$). So $\hat q_k$ fails at $1-\alpha-e^\ast_k$ with probability at most $e^{-\zeta_kL_k}$, and
+$\{\hat k=k,\ F_{J+1}(\hat q)<1-\alpha-e^\ast_k\}$ lies in that event; sum over $\mathcal K$. No rate event is used.
+(ii) The rate event $E_D$ of Corollary~\ref{cor:sdplus} has probability at least $1-\delta/2$ in every world, and on it
+$\Gamma_{\hat k}\ge\widehat\Delta^+\ge M\rho_\ell(P)$, so $\hat k\ge k_P$. If $2\mu_{\hat k}\ge\alpha$ the rule returns $+\infty$;
+otherwise $\hat k\in\mathcal K_P$ and (i) applies.
+(iii) Block averages of the laws of $P$ and $P^\circ$ differ by at most $\nu$, so $\rho_\ell(P)\ge\rho_\ell(P^\circ)-2\nu/\ell$
+and, for $k\ge k_P$, $\Gamma_k\ge M\rho_\ell(P)\ge\Delta(P^\circ)-2M\nu/\ell$. A period at lag $m\le a_k$ has
+$\norm{F_j-F_{J+1}}\le\norm{F^\circ_j-F^\circ_{J+1}}+2\nu\le m\Delta(P^\circ)+2\nu\le m\Gamma_k+2\nu(1+Mm/\ell)$.
+\end{proof}
+
+Part (iii) prices the jitter that Definition~\ref{def:sd} excludes: a steady drift whose laws are each disturbed by at most
+$\nu$, by a weekday or a shock that does not accumulate, costs at most $2\nu(1+Ma/\ell)$ of level, at the confidence of (ii).
+With $\ell=\lfloor J/2\rfloor$ and $M=2$ this is between $2\nu$, when the rule weights few periods, and $10\nu$, when it
+weights all.
+
+A random walk is not in $\SD(M,\ell)$: none of the 500 random-walk pasts of Table~\ref{tab:syn} is, the largest step being a
+median 35 times the observable rate. In each of these worlds part (ii) applies: the largest
+understatement over $\mathcal K_P$ has median $0.005$ and maximum $0.038$, and the bound on the failure probability has
+median $0.11$ and maximum $0.25$, so the corollary guarantees coverage $0.895$ with probability $0.89$ in the median world.
+Conditional coverage is at least $0.9$ in every past, and in 1{,}000 further walks with steps up to ten times larger
+SD-WF+ fails at most $3.5\%$ of the time.
+
+\subsection{Where certification starts}\label{app:start}
+
+Both rules abstain when $2\bar\mu\ge\alpha$. At a stationary world $\Delta(P)=0$, so on the rate event of
+Theorem~\ref{thm:sd} $\Dbar\le4\theta M\omega_\ell/\ell$ (when this exceeds the smallest grid value), and with $\ell=J/2$ and $\omega_\ell\asymp(\ell b)^{-1/2}$ up to
+logarithms, part (ii) of the theorem gives $\mu_0\lesssim(\bar\kappa^2M)^{1/3}n^{-1/2}+M/(J\sqrt n)+\bar\kappa/\sqrt n$. In the
+Bernstein branch $\bar\kappa^2\asymp\alpha$, so for $J\gtrsim M^{2/3}\alpha^{-1/3}$ SD-WF is finite once
+$n\gtrsim M^{2/3}\alpha^{-4/3}$; in the Hoeffding branch, which applies for $\alpha$ above about $0.12$, once
+$n\gtrsim M^{2/3}\alpha^{-2}$. The floor is lower, and grows with $M$ by the device of Theorem~\ref{thm:sdlb}(b):
+
+\begin{proposition}[A start floor that grows with $M$]\label{prop:startlb}
+Let $M\ge2$, $J\ge(M-1)^{2/3}$, $2\ell\le J$, $n=Jb$ and
+$c_M=\tfrac{\sqrt3}{4}\bigl(1+\tfrac14(M-1)^{1/3}\bigr)$. At the stationary world every rule honest over $\SD(M,\ell)$
+over-covers by $\tfrac23\min\{\alpha/2,\,c_M\sqrt{\alpha(1-\alpha)/(n+b)}\}$ with probability at least $\tfrac12-\delta$. In
+particular its over-coverage is at least $\alpha/3$ with that probability unless
+$n+b>\tfrac{3(1-\alpha)}{4\alpha}\bigl(1+\tfrac14(M-1)^{1/3}\bigr)^2$.
+\end{proposition}
+
+\begin{proof}
+Let $x=(M-1)^{-2/3}J\ge1$ and $m=\lfloor x\rfloor$, so $1\le m\le J$ (since $M\ge2$) and $m\ge x/2$. For $\Delta_1>0$ let
+$g_j=j\Delta_1+(M-1)\Delta_1\pos{j-(J+1-m)}$, $j\le J+1$, and let $P_1$ be the world $F_j=F^{g_j}$. Every step
+$g_{j+1}-g_j$ is $\Delta_1$ or $M\Delta_1$, the step into period $J+1$ being $M\Delta_1$. By Lemma~\ref{lem:family}(a) block
+averages are $F^{\bar g}$, so $\ell\rho_\ell=\bar g_2-\bar g_1\ge\ell\Delta_1$ and $\Delta(P_1)=M\Delta_1\le M\rho_\ell$:
+$P_1\in\SD(M,\ell)$, as is the stationary world $P_0$ ($F_j=F^0$). By Lemma~\ref{lem:family}(c), the data laws satisfy
+$\KL(P_0\Vert P_1)=b\sum_{j\le J}\KL(F^0\Vert F^{g_j})\le\frac{2b}{\alpha(1-\alpha)}\sum_{j\le J}g_j^2$. With
+$(u+v)^2\le2u^2+2v^2$, $\sum_{j\le J}j^2\le(J+1)^3/3$, $\sum_{k<m}k^2\le m^3/3$ and $(M-1)^2m^3\le J^3$,
+$\sum_{j\le J}g_j^2\le\tfrac43\Delta_1^2(J+1)^3$, so $\KL\le\tfrac12$ and the total variation is at most $\tfrac12$ (Pinsker)
+when $\Delta_1\le\Delta_\ast=\sqrt{3\alpha(1-\alpha)/(16b(J+1)^3)}$. The target gap is
+$g_{J+1}=(J+1)\Delta_1+(M-1)m\Delta_1$, and $(M-1)m\ge(M-1)^{1/3}J/2\ge(M-1)^{1/3}(J+1)/4$, so at $\Delta_1=\Delta_\ast$,
+$g_{J+1}\ge(1+\tfrac14(M-1)^{1/3})(J+1)\Delta_\ast=c_M\sqrt{\alpha(1-\alpha)/(n+b)}$. If this exceeds $\alpha/2$, lower $\Delta_1$
+until $g_{J+1}=\alpha/2$; the divergence only falls and every $g_j\le\alpha/2$. As in the proof of Theorem~\ref{thm:sdlb},
+honesty at $P_1$ forces $\hat q\ge u_{g_{J+1}}$ with $P_1$-probability $1-\delta$, hence with $P_0$-probability at least
+$\tfrac12-\delta$, and then the coverage under $P_0$ is $F^0(u_{g_{J+1}})\ge p+\tfrac23g_{J+1}$.
+\end{proof}
+
+So no honest rule certifies within $\alpha/3$ of the target before $n\asymp M^{2/3}/\alpha$, and SD-WF starts later by a
+factor $\alpha^{-1/3}$ in order; whether a rule can close this gap is open. The constants are further apart than the orders:
+at $\alpha=0.1$ and $M=2$ the floor forces an over-coverage of $\alpha/3$ only below $11$ scores, while SD-WF+ first certifies
+at about $11{,}800$ (Table~\ref{tab:start}: i.i.d.\ exponential scores in periods of $b=24$, every rule on the same draws,
+history lengths on a grid of ratio $1.15$, $\delta=0.1$, $M=2$). Most of that factor is in the union bounds, in the radius of
+the rate estimate, and in the two-point argument. Of the changes that turn SD-WF into SD-WF+, the one-sided constant cuts the
+history by about a quarter and the anchored grid by a further 34--43\%. A smaller $\delta$ moves the start little: 11{,}808,
+13{,}584 and 17{,}976 scores at $\delta=0.1$, $0.05$ and $0.01$ for $\alpha=0.1$.
+
+\begin{table}[h]
+\centering\small
+\caption{History (scores) at which each rule first certifies a stationary stream, every rule on the same draws, median over
+20 seeds, and the fitted exponent of $1/\alpha$ between $\alpha=0.15$ and $0.05$ (median, and range over seeds where it varies)
+against the order of Appendix~\ref{app:start}. The indented rows
+add the changes of Corollary~\ref{cor:sdplus} to SD-WF (Bernstein branch) in turn.}
+\label{tab:start}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rule & $\alpha=0.15$ & $\alpha=0.1$ & $\alpha=0.05$ & exponent & theory\\
+\midrule
+\tabinput{tab_start_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dependent scores and days as observations}\label{app:dep}
+
+This appendix fills the displacement budget of Theorem~\ref{thm:main} for a real series, one source of displacement at
+a time, and carries each over to the rule that learns its rate. It keeps the notation in which the results were first
+proved: $j$ indexes periods in time order, $v_j=\pos{\mu-c_j}$ is the weight of the period whose predictive law is
+$G_j$, counts are in scores ($V=b\sum_jv_j^2$, $W=b\sum_jv_j$), and $F_{J+1}$ or $F^{(a)}_{J+1}$ is the target law
+$\Fs$. The map to the body is as follows.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source of displacement & Result here & Enters Theorem~\ref{thm:main} as\\
+\midrule
+shocks shared within a period & Proposition~\ref{prop:disp} & the dispersion $\phi$ of Assumption~\ref{as:disp}\\
+a label known when the period starts & Proposition~\ref{prop:label} & a cost $d$ on periods with another label\\
+what else the past says, mean zero & Proposition~\ref{prop:avg} & costs that hold only in the weighted means
+\eqref{eq:avg}\\
+a cycle shorter than the window & Lemma~\ref{lem:cycle}, Corollary~\ref{cor:week} & the same, with the cycle's law as
+target\\
+trend and seasons & stated $\Delta$, or Corollary~\ref{cor:sddep} & the costs $k\Delta$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We begin with the learned-rate rule for adapted scores, where a uniform gap $\eta$ plays the part that the weighted
+means play later.
+
+Theorem~\ref{thm:sd} and Corollary~\ref{cor:sdplus} extend to adapted scores. In the period model of
+Section~\ref{sec:learn}, let the scores be adapted, let $\bar G_j$ be the average over period $j$ of the conditional CDFs of
+its scores, and let the periods have deterministic kernels $F_j$ with $\norm{\bar G_j-F_j}\le\eta$ and
+$(F_j)\in\SD(M,\ell)$. Dependence within a period is restricted only through $\bar G_j$: serial dependence that averages
+out over the period leaves it near $F_j$, but a shock common to the period's scores moves it by the size of the shock, and
+$\eta$ must then be that large.
+
+\begin{corollary}[Steady drift with dependent scores]\label{cor:sddep}
+Run SD-WF with $\omega_\ell+\eta$ in place of $\omega_\ell$, or SD-WF+ with $r_\ell+2\eta$ in place of $r_\ell$, at the
+threshold level $1-\alpha+\bar\mu+2\eta$ and requiring $2\bar\mu+4\eta<\alpha$. Then
+$\PP\bigl(\bar G_{J+1}(\hat q)<1-\alpha\bigr)\le\delta$, and Theorem~\ref{thm:sd}(ii), or Corollary~\ref{cor:sdplus}, holds
+with $4\eta$ added to the over-coverage and $\omega_\ell$, or $r_\ell$, enlarged as above.
+\end{corollary}
+
+\begin{proof}
+The rate step uses the data only through the deviation of the block CDFs from the block averages of the period kernels.
+By Lemma~\ref{lem:dkw} with Azuma--Hoeffding in place of Hoeffding (each indicator minus its conditional probability is a
+martingale difference with conditional range one) and the compensator's bias, each block is within $\omega_\ell+\eta$
+with the same probability; Lemma~\ref{lem:twosample} gives $r_\ell+2\eta$ for the difference. On that event
+$\Delta(P)\le\widehat\Delta^+$ as before. The water-filling step is Theorem~\ref{thm:cert}, or
+Proposition~\ref{prop:onesided}, in its period-level form (Remark~\ref{rem:period}), whose kernel assumption is exactly
+$\norm{\bar G_j-F_j}\le\eta$; its level carries $2\eta$ and its margin $4\eta$.
+\end{proof}
+
+The corollary makes $\eta$ a sensitivity parameter like $M$: on a day that is certified, the largest $\eta$ at which it stays
+certified is its \emph{breakdown gap} $\eta^\star$, the further dependence on the past that the certificate tolerates.
+
+\paragraph{Periods as observations, with bounded dispersion.} Corollary~\ref{cor:sddep} keeps the scores as observations, so
+$\eta$ must absorb whatever the scores of a period share: a common shock moves the conditional laws of all later scores of
+the period, and the period average $\bar G_j$ with them. Remark~\ref{rem:unit} assumes nothing within a period and pays
+with the sample size. Between the two, a bound on the variance of a period's count gives an effective sample size.
+
+\begin{proposition}[Bounded dispersion]\label{prop:disp}
+Let periods of $b$ scores be the observations, as in Remark~\ref{rem:unit}: $X_j(u)$ is the share of period $j$'s scores that
+are at most $u$, $G_j(u)=\EE[X_{j+1}(u)\mid\cF_j]$, and $\norm{G_j-F_{j+1}}\le\eta$ for deterministic period kernels $F_j$.
+Write
+\begin{equation}\label{eq:disp}
+\phi_j(u)=\frac{b\,\Var\bigl(X_{j+1}(u)\mid\cF_j\bigr)}{G_j(u)\bigl(1-G_j(u)\bigr)}
+\end{equation}
+for the dispersion of period $j+1$ at $u$ (one when the denominator vanishes): it is one for independent scores and at
+most $b$. Suppose that for some $\phi\in[1,b]$, almost surely and for every $u$, (a) the average of $\phi_j(u)$ over the
+periods of each diagnostic block is at most $\phi$, and (b) $\sum_jv_j^2\phi_j(u)\le\phi\sum_jv_j^2$ for the weights of every
+grid value. Both hold when $\phi_j(u)\le\phi$ for every period.
+(i) For weights constant on periods, with $V=b\sum_jv_j^2$ and $W=b\sum_jv_j$, Theorem~\ref{thm:cert}(i) holds with
+$\kappa^2$ replaced by
+\[
+\kappa_\phi^2(\mu)=\min\bigl\{b\,\kappa_-^2(\mu),\ 2(\alpha+\mu)\bigl(\phi+\mu b/3\bigr)L\bigr\},
+\]
+and outside probability $\delta$ the over-coverage is at most $2\mu+4\eta+\pos{\kappa_{\phi,+}^2-V}/(2W)$, where
+$\kappa_{\phi,+}^2=2\phi(\alpha+\mu)L+\tfrac43\mu bL$.
+(ii) For two blocks of $m$ periods, over each of which the average of $\phi_j(u)$ is at most $\phi$, let $\widehat D$ and $D$
+be as in Lemma~\ref{lem:twosample}, with $\bar F_k$ the block averages of the period kernels. If $\eta=0$, then for every
+integer $Q\ge1$ and $x>0$,
+$\PP\bigl(\norm{\widehat D-D}>\sqrt{\phi x/(mb)}+2x/(3m)+2/Q\bigr)\le4Qe^{-x}$; for $\eta>0$ add $2\eta$ to the radius.
+(iii) Hence SD-WF+, run with the radius of (ii) at $x=\log(8Q/\delta)$ in its rate bound, its grid anchored at the floor of
+$\phi=1$, and $\kappa_\phi^2$ in its water level, is honest over $\SD_{\mathrm{loc}}(M,\ell)$ for the period kernels, with
+$2\eta$ added to the radius and to the level as in Corollary~\ref{cor:sddep}; its target is the coverage of the next period
+given the past periods. A past that it certifies at $\phi$ it certifies at every smaller dispersion.
+\end{proposition}
+
+\begin{proof}
+(i) With $Z_j=1-X_{j+1}(u^\ast)$ and $q_j=1-G_j(u^\ast)$, $M_n=\sum_jD_j$ for the martingale differences $D_j=v_jb(q_j-Z_j)$.
+On active periods $q_j\le\alpha+\mu$ (Step~1 of the proof of Theorem~\ref{thm:cert}), so $D_j\le v_jbq_j\le\mu b(\alpha+\mu)$,
+and by~\eqref{eq:disp} $\Var(D_j\mid\cF_j)=v_j^2b\,\phi_j(u^\ast)G_j(u^\ast)q_j\le v_j^2b\,\phi_j(u^\ast)(\alpha+\mu)$; by (b)
+these variances sum to at most $\phi(\alpha+\mu)V$. Freedman's inequality for a martingale with increments at most $c$ and
+predictable variance at most $\sigma^2$, $\PP(M_n\ge t)\le\exp\{-t^2/(2(\sigma^2+ct/3))\}$ \citep{freedman1975}, gives at $t=V$
+\[
+\PP(M_n\ge V)\le\exp\Bigl\{-\frac{V}{2(\alpha+\mu)(\phi+\mu b/3)}\Bigr\}\le\delta\qquad\text{when }V\ge2(\alpha+\mu)(\phi+\mu b/3)L,
+\]
+and Step~3 needs only $M_n\le V$ (proof of Proposition~\ref{prop:onesided}). The other term of the minimum is
+Remark~\ref{rem:unit} with Proposition~\ref{prop:onesided}, in units of scores; it needs no variance bound. For the
+over-coverage, at the quantile $u'_+$ of the proof of Proposition~\ref{prop:onesided}(ii) with
+$\tau=\pos{\kappa_{\phi,+}^2-V}/(2W)$, the differences $-D_j$ are at most $\mu b$ and have the same variance bound, so outside
+probability $\delta$, $-M_n<\sqrt{2\phi(\alpha+\mu)VL}+\tfrac23\mu bL\le V/2+\kappa_{\phi,+}^2/2$, and the argument given there
+concludes. (ii) In the proof of Lemma~\ref{lem:twosample} each of the $4Q$ variables is a sum over the $2m$ periods of
+martingale differences $\pm(X_j(u)-G_{j-1}(u))/m$, at most $1/m$, with conditional variances
+$\phi_{j-1}(u)G_{j-1}(u)(1-G_{j-1}(u))/(bm^2)\le\phi_{j-1}(u)/(4bm^2)$, which sum to at most $\phi/(2bm)$. Freedman's inequality
+with $\sigma^2=\phi/(2bm)$ and $c=1/m$ bounds each upper tail at $\sqrt{2\sigma^2x}+2cx/3$ by $e^{-x}$. (iii) is the proof of
+Corollary~\ref{cor:sdplus} with (i) and (ii), over the class of Proposition~\ref{prop:local}; any deterministic grid serves.
+On the grid of $\phi=1$ the rate bound and $\kappa_\phi^2$ are nondecreasing in $\phi$, hence so are the selected grid value,
+its confidence factor and the level.
+\end{proof}
+
+The count that matters is $V/(\phi+\mu b/3)$: $\phi$ is the design effect of a period's miss count, and $\mu b/3$ is what
+it costs that one period may be far from the others. The assumption is on averages, over the periods the rule pools, so a
+turbulent stretch is allowed if calmer ones balance it. $\phi=b$ always holds, and the first term of the minimum is then
+Remark~\ref{rem:unit}. At $\phi=1$, however, the proposition does not return the certificate with scores as observations: a
+variance bound leaves room for a rare period far from the others, which costs $\mu b/3$ in the constant and $2x/(3m)$ in the
+radius, where independent scores pay neither. A tail condition on the periods' counts, such as a sub-Gaussian one with $\phi$
+times the binomial proxy, would remove both terms and divide the count by exactly $\phi$; we do not assume one, because data
+that estimate a variance say little about tails.
+
+Like $M$ and $\eta$, $\phi$ is a sensitivity parameter: the next periods can always be more dispersed than the earlier ones,
+so the data cannot verify it. They can estimate it. On a set of periods and at a fixed threshold with average miss share $q$,
+$b$ times half the mean squared difference of the miss shares of successive periods, over $q(1-q)$, estimates the average
+dispersion plus a drift term. The \emph{plug-in dispersion} is the largest such estimate over eleven thresholds (the pooled
+quantiles at levels $0.05$, $0.1$, $0.2,\dots,0.9$ and $0.95$), since the radius of (ii) needs the bound at every threshold,
+and over two sets of periods, the whole past, for (a), and the last 112 periods, for (b).
+
+The guard of Proposition~\ref{prop:guard} applies with the radius of (ii). Its term $2x/(3m)$, with $x\approx10$ after the
+union bound, exceeds one half for blocks shorter than about two weeks: a variance bound allows a rare period to be anywhere,
+so short blocks cannot contradict it, and the guard cannot see drift that reverses within a few months
+(Table~\ref{tab:reversal}). As a diagnostic outside every certificate's assumptions we also run an \emph{alarm}: the guard at
+$c=4$ with the radius that sub-Gaussian period counts with $\phi$ times the binomial proxy would give,
+$\sqrt{\phi x/(mb)}+2/Q$. Its firing contradicts no certificate's assumption, which allows such blocks, and its silence
+proves nothing; in simulations it catches the reversals that the guard misses and never fires without drift or under steady
+drift (Table~\ref{tab:reversal}).
+
+\paragraph{When the period before moves a period's law.} Proposition~\ref{prop:disp} lets a period's scores share a shock,
+but earlier periods may move the next period's predictive law only by $\eta$. A label known when the period starts can carry
+such dependence, in three ways that differ in what they cost. \emph{Selection} calibrates on the past periods that have the
+target's label, and divides the data by the number of labels. \emph{Conditioning} (Proposition~\ref{prop:cond}) holds given the whole path of labels and needs no union
+over them, but only for labels that the scores do not drive, such as the calendar. \emph{Pooling} keeps every period and
+pays for the distance between the labels' laws, and only where the threshold lies:
+
+\begin{proposition}[Pooling across a label]\label{prop:label}
+In the setting of Proposition~\ref{prop:disp}, let $A_j\in\{1,\dots,K\}$ be $\cF_j$-measurable, the label of period $j+1$,
+and let deterministic continuous CDFs $F^{(a)}_j$ satisfy $\norm{G_j-F^{(A_j)}_{j+1}}\le\eta$: the past moves the next
+period's law only through its label, up to $\eta$. Let $u^\circ$ be the largest of the $(p+\eta)$-quantiles of
+$F^{(1)}_{J+1},\dots,F^{(K)}_{J+1}$, and let $d\ge0$ satisfy $\lvert F^{(a)}_{J+1}(u)-F^{(a')}_{J+1}(u)\rvert\le d$ for all
+labels and all $u\ge u^\circ$: beyond the threshold that the least favourable label needs, the labels' laws lie at most $d$
+apart. Let the weights $v_j=\pos{\mu-c_j}$ be constant on periods and ignore the labels, where, as in
+Proposition~\ref{prop:disp}, $v_j$ weights the period whose predictive law is $G_j$, and
+$\norm{F^{(a)}_{j+1}-F^{(a)}_{J+1}}\le c_j$ for every label whenever $v_j>0$. Let $\hat w_a$ be the share of the weight $W$
+on the periods with $A_j=a$, and put $\hat\tau=d\,(1-\min_a\hat w_a)$.
+(i) Under assumption (b) of Proposition~\ref{prop:disp}, if $V\ge\kappa_\phi^2(\mu)$, the weighted quantile $\hat q$ at level
+$1-\alpha+\mu+2\eta+\hat\tau$ satisfies $\PP\bigl(G_J(\hat q)<1-\alpha\bigr)\le\delta$ whatever the label of the target, with
+no union over labels, and outside probability $\delta$ its over-coverage is at most
+$2\mu+4\eta+2d+\pos{\kappa_{\phi,+}^2-V}/(2W)$.
+(ii) Let $\Phi_1,\Phi_2$ be the averages over the two diagnostic blocks of the kernels $F^{(A_{j-1})}_j$ along the realised
+labels, $\tilde\rho_\ell=\norm{\Phi_2-\Phi_1}/\ell$, and $E$ the event that no label's kernel has a step
+$\norm{F^{(a)}_{j+1}-F^{(a)}_j}$, $j\le J$, above $M\tilde\rho_\ell$. Run SD-WF+ as in Proposition~\ref{prop:disp}(iii), with
+$2K^2/Q$ in place of $2/Q$ in the radius of Proposition~\ref{prop:disp}(ii), at the level of (i) for the selected grid value,
+returning $+\infty$ unless $2\bar\mu+4\eta+2\hat\tau<\alpha$. Then $\PP\bigl(E,\ G_J(\hat q)<1-\alpha\bigr)\le\delta$.
+\end{proposition}
+
+\begin{proof}
+(i) Since $u^\circ$ is at least every label's $(p+\eta)$-quantile, $F^{(a)}_{J+1}(u^\circ)\ge p+\eta$ for every $a$, with
+equality for a least favourable label $a^\circ$, so $F^{(a)}_{J+1}(u^\circ)\le p+\eta+d\,\ind\{a\ne a^\circ\}$. Run the proof
+of Proposition~\ref{prop:disp}(i) at $u^\circ$. When $v_j>0$,
+$q_j=1-G_j(u^\circ)\le1-F^{(A_j)}_{j+1}(u^\circ)+\eta\le1-F^{(A_j)}_{J+1}(u^\circ)+c_j+\eta\le\alpha+c_j\le\alpha+\mu$
+whatever the label, so the increments and the variance are bounded as there and $M_n<V$ outside probability $\delta$. In the bias step,
+$G_j(u^\circ)\le F^{(A_j)}_{j+1}(u^\circ)+\eta\le F^{(A_j)}_{J+1}(u^\circ)+c_j+\eta\le p+2\eta+d\,\ind\{A_j\ne a^\circ\}+c_j$, so the weighted mean of the
+$G_j(u^\circ)$ is at most $p+2\eta+d(1-\hat w_{a^\circ})+\mu-V/W\le p+2\eta+\hat\tau+\mu-V/W$. Hence the weighted empirical
+CDF at $u^\circ$ is below the level, which may depend on the labels since the inequality holds pointwise, and
+$\hat q\ge u^\circ$. Then $G_J(\hat q)\ge F^{(A_J)}_{J+1}(u^\circ)-\eta\ge p$ for every value of $A_J$. For the over-coverage
+let $\tau'=\pos{\kappa_{\phi,+}^2-V}/(2W)$ and $u_+$ be the largest of the labels' $(p+2\mu+3\eta+d+\tau')$-quantiles; the
+weighted mean of the $G_j(u_+)$ is at least $p+\mu+2\eta+d+\tau'+V/W$, which exceeds the level by $\tau'+V/W$, so
+$\hat q\le u_+$ outside probability $\delta$ as in Proposition~\ref{prop:disp}(i), and
+$G_J(\hat q)\le F^{(A_J)}_{J+1}(u_+)+\eta\le p+2\mu+4\eta+2d+\tau'$, because at $u_+\ge u^\circ$ the labels' laws are within $d$.
+(ii) In the proof of Proposition~\ref{prop:disp}(ii) the block CDFs are centred at the block averages of the $G_{j-1}$,
+which lie within $\eta$ of $\Phi_1,\Phi_2$; these depend on the labels' path. Take as grid the $i/Q$-quantiles of the $2K$
+deterministic averages $\ell^{-1}\sum_{j\in\text{block}}F^{(a)}_j$. On a grid cell each of them increases by at most $1/Q$,
+so $\Phi_1$ and $\Phi_2$ by at most $K/Q$, and there are at most $2KQ$ grid points: the radius holds with $2K/Q$ in place of
+$2/Q$ and $4KQ$ in place of $4Q$, which is $2K^2/Q$ after renaming $KQ$ as $Q$. On that event, of probability at least
+$1-\delta/2$, $M\tilde\rho_\ell\le\widehat\Delta^+$, so on $E$ the costs $(J+1-j)\Gamma_k$ bound every label's drift for
+every grid value $\Gamma_k$ at or above the selected one, and (i) applies at each grid value that is at least the largest
+step of the labels' kernels, a deterministic set, with the union bound of Corollary~\ref{cor:sdplus}.
+\end{proof}
+
+The shift is about $d/2$ for two labels of equal weight, half of what treating the dependence as a sufficiency gap would
+cost, and it needs $d$ only in the tail. No union over labels is paid, because one threshold $u^\circ$ serves them all.
+Like $\phi$, $d$ is a sensitivity parameter: the data estimates it and cannot bound the next period's. For two labels the
+\emph{plug-in gap} is the larger, over the pooled thresholds with tail levels $\alpha$ and $\alpha/2$, of the absolute
+difference between the mean miss shares of the past periods with each label; the proposition needs $d$ at every threshold
+beyond $u^\circ$, so two thresholds are a heuristic. The event $E$ asks that each label's law drift steadily relative to
+the drift that the pooled blocks show; it holds in every world without drift.
+
+\paragraph{When the label does not carry all the dependence.} Proposition~\ref{prop:label} lets the past move a period's
+law beyond its label by at most $\eta$ on \emph{every} period, and pays $2\eta$ in the rate bound and in the level. A single
+day can depart from its label's law by far more than any $\eta$ the certificate affords (Appendix~\ref{app:confirm3}). The
+proof needs less: what the label leaves out must be small \emph{on average} over the periods that are pooled.
+
+\begin{proposition}[Dependence paid on average]\label{prop:avg}
+In the setting of Proposition~\ref{prop:label}, drop the bound $\norm{G_j-F^{(A_j)}_{j+1}}\le\eta$ and write
+$\xi_j=G_j-F^{(A_j)}_{j+1}$ for what the past says about period $j+1$ beyond its label. Let $u^\circ$ be the largest of the
+$p$-quantiles of $F^{(1)}_{J+1},\dots,F^{(K)}_{J+1}$, with $d$ and $\hat\tau$ as before, let $q_j=1-G_j(u^\circ)$, and let
+$\bar q\le1$ bound $q_j$ on the periods with $v_j>0$. Suppose the dispersion bound in the form
+$\sum_jv_j^2\phi_j(u^\circ)q_j\le\phi\sum_jv_j^2q_j$, and for allowances $e,e'\ge0$ let $A_{e,e'}$ be the event that
+\[
+\sum_jv_j\,\xi_j(u^\circ)\le e\sum_jv_j\qquad\text{and}\qquad\sum_jv_j^2\,\xi_j(u^\circ)\ge-e'\sum_jv_j^2 .
+\]
+(i) If $V\ge\kappa_{\phi,e'}^2(\mu)=2\bigl(\phi(\alpha+\mu+e')+\mu b\bar q/3\bigr)L$, the weighted quantile $\hat q$ at level
+$1-\alpha+\mu+\hat\tau+e$ satisfies
+\[
+\PP\bigl(A_{e,e'},\ \min_aF^{(a)}_{J+1}(\hat q)<1-\alpha\bigr)\le\delta .
+\]
+(ii) Let $A'$ be the event that $A_{e,e'}$ holds for the weights of every grid value, with allowances that may depend on
+the grid value, and that the averages of $\xi_j$ over each diagnostic block are at most $e''$ in sup norm. SD-WF+ run as
+in Proposition~\ref{prop:label}(ii) with $\eta=0$, $2e''$ added to the radius, $\kappa_{\phi,e'}^2$ in its water level and
+the level of (i), returning $+\infty$ unless $2\bar\mu+2\hat\tau+2e<\alpha$, satisfies
+$\PP\bigl(E\cap A',\ \min_aF^{(a)}_{J+1}(\hat q)<1-\alpha\bigr)\le\delta$.
+\end{proposition}
+
+\begin{proof}
+(i) $F^{(a)}_{J+1}(u^\circ)\ge p$ for every label, with equality for a least favourable $a^\circ$, so
+$F^{(a)}_{J+1}(u^\circ)\le p+d\,\ind\{a\ne a^\circ\}$. Let $Z_j=1-X_{j+1}(u^\circ)$ and $D_j=v_jb(q_j-Z_j)$, martingale
+differences with $D_j\le\mu b\bar q$ and, by~\eqref{eq:disp}, $\Var(D_j\mid\cF_j)\le v_j^2b\,\phi_j(u^\circ)q_j$. When
+$v_j>0$, $q_j=1-F^{(A_j)}_{j+1}(u^\circ)-\xi_j(u^\circ)\le\alpha+c_j-\xi_j(u^\circ)\le\alpha+\mu-\xi_j(u^\circ)$, so by the
+dispersion bound the predictable variance is at most $\phi b\sum_jv_j^2(\alpha+\mu-\xi_j(u^\circ))\le\phi(\alpha+\mu+e')V$ on
+$A_{e,e'}$. Freedman's inequality bounds the probability that $M_n=\sum_jD_j\ge V$ while the predictable variance is at most
+$\sigma^2$ by $\exp\{-V^2/(2(\sigma^2+\mu b\bar qV/3))\}$ \citep{freedman1975}, hence $\PP(A_{e,e'},\ M_n\ge V)\le\delta$. The
+weighted empirical CDF at $u^\circ$ is $M_n/W$ plus the weighted mean of the $G_j(u^\circ)$, and
+$G_j(u^\circ)=F^{(A_j)}_{j+1}(u^\circ)+\xi_j(u^\circ)\le p+d\,\ind\{A_j\ne a^\circ\}+c_j+\xi_j(u^\circ)$. The weighted mean of
+the $c_j$ is $\mu-V/W$, so on $A_{e,e'}\cap\{M_n<V\}$ the weighted empirical CDF at $u^\circ$ is below
+$p+d(1-\hat w_{a^\circ})+\mu+e\le p+\hat\tau+\mu+e$, the level. Then $\hat q\ge u^\circ$ and $F^{(a)}_{J+1}(\hat q)\ge p$ for
+every label. (ii) In the proof of Proposition~\ref{prop:disp}(ii) the block CDFs are centred at the block averages of the
+$G_{j-1}$, which on $A'$ lie within $e''$ of $\Phi_1$ and $\Phi_2$; the proof of Proposition~\ref{prop:label}(ii) then
+applies with (i) at each grid value.
+\end{proof}
+
+Three remarks. \emph{The target.} What is certified is the coverage of the next period \emph{given its label},
+$F^{(A_J)}_{J+1}(\hat q)$. Given the whole past it is $G_J(\hat q)=F^{(A_J)}_{J+1}(\hat q)+\xi_J(\hat q)$: the target period's
+own deviation is one period's, and no pooling pays for it. If $F^{(a)}_{j+1}$ is the law of period $j+1$ given its label
+alone, $\xi_j$ has mean zero given the label, so it moves single days and not their average; this is why coverage
+averaged over the certified days is what a run can check, while the share of flagged days also counts $\xi_J$.
+\emph{The uniform bound as a special case.} If $\lvert\xi_j\rvert\le\eta$, then $A_{\eta,\eta}$ always holds and
+$\bar q\le\alpha+\mu+\eta$: (i) gives the label's law at a level raised by $\eta$, and the second $\eta$ of
+Proposition~\ref{prop:label} buys the law given the whole past. \emph{The price.} For a mean-zero sequence with summable
+correlations, an average with weights $w$ is of order $\varsigma\lVert w\rVert_2$, with $\varsigma$ a few long-run standard
+deviations of $\xi_j$. Our implementations therefore allow each average $\varsigma$ times the norm of its own weights:
+$e=\varsigma\lVert v\rVert_2/\lVert v\rVert_1$ in the level, $e'=\varsigma\lVert v^2\rVert_2/\lVert v\rVert_2^2$ in the
+variance and $e''=\varsigma/\sqrt\ell$ for a block. The weights of $n$ periods have
+$\lVert v\rVert_2/\lVert v\rVert_1\approx\sqrt{4/(3n)}$, so $e\approx0.06\,\varsigma$ for a year of days, against an
+$\eta$ that must bound the worst day. No statement here bounds $\PP(A_{e,e'})$; like $\phi$ and $d$, $\varsigma$ is
+stated, and the data can speak to it (Appendix~\ref{app:confirm3}).
+
+\paragraph{A cycle shorter than the window.} The costs of Proposition~\ref{prop:label} ask that the law of a period
+given its label move by at most $c_j$ between period $j+1$ and the target. When the law repeats over a cycle of $P$
+periods, no small cost has this property at short lags: with days as periods and the week as cycle, a Monday's scores
+are not a Sunday's, and on our series the law of a day of the week lies $0.03$--$0.08$ from its week's at the threshold
+(Appendix~\ref{app:after}), a hundred times a drift bound of $3\times10^{-4}$ per day. Such a bound is a statement about
+the law of a \emph{cycle}. For CDFs $(F_j)$ and $h=\lfloor(P-1)/2\rfloor$ write
+$\bar F_j=\tfrac1P\sum_{s=-h}^{P-1-h}F_{j+s}$ for the law of a period drawn at random from the cycle around period $j$,
+and $\psi_j=F_j-\bar F_j$ for the period's place in its cycle. Let $C_P=\lfloor P^2/4\rfloor$. A rule that weights periods
+by their age alone certifies the coverage of $\bar F$, as the coverage of a period is the mean over its scores:
+
+\begin{lemma}[A cycle averages out]\label{lem:cycle}
+Let $P\ge2$, let the weights $v_k=\pos{\mu-k\Delta}$, $k\ge1$, have $K\ge3P$ positive terms, and let numbers
+$\psi_1,\dots,\psi_K$ satisfy $\lvert\psi_k\rvert\le g$ for all $k$ and $\lvert\psi_k+\dots+\psi_{k+P-1}\rvert\le C_P\Delta$
+for all $k\le K-P+1$. Then
+\[
+\Bigl\lvert\sum_kv_k\psi_k\Bigr\rvert\le\Bigl(\frac{C_P\Delta}P+\frac{\gamma_1g}{K}\Bigr)\sum_kv_k\qquad\text{and}\qquad
+\Bigl\lvert\sum_kv_k^2\psi_k\Bigr\rvert\le\Bigl(\frac{C_P\Delta}P+\frac{\gamma_2g}{K}\Bigr)\sum_kv_k^2 ,
+\]
+with $\gamma_1=2\bigl(C_PK/P+P(P-1)/2\bigr)/(K-1)\le P$ and $\gamma_2\le2P$ as in the proof. For a week, $P=7$ and $K\ge30$:
+$C_P/P=12/7\le2$, $\gamma_1\le5$ and $\gamma_2\le7$, the constants $2\Delta+5g/K$ and $2\Delta+7g/K$ used in the paper. If
+$\norm{\bar F_i-\bar F_j}\le\lvert i-j\rvert\Delta$ for all $i,j$, the numbers $\psi_k=\psi_{t-k}(u)$ satisfy the second
+condition for every period $t$ and threshold $u$.
+\end{lemma}
+
+\begin{proof}
+Write $v_k=(K+\theta-k)\Delta$ with $\theta\in(0,1]$, and split $1,\dots,K$ into $\lfloor K/P\rfloor$ blocks of $P$
+consecutive indices from $k=1$ and at most $P-1$ oldest indices. For $P$ consecutive integers with mean $\bar k$,
+$\sum\lvert k-\bar k\rvert=C_P$. In a block with mean weight $\bar v$, $v_k=\bar v+(\bar k-k)\Delta$, so
+$\lvert\sum_{\rm block}v_k\psi_k\rvert\le C_P\Delta\bar v+g\Delta\sum\lvert\bar k-k\rvert=C_P\Delta(\bar v+g)$. The mean
+weights sum to at most $\sum_kv_k/P$ and the oldest indices have weights at most $\Delta,\dots,(P-1)\Delta$, so
+$\lvert\sum_kv_k\psi_k\rvert\le\tfrac{C_P}P\Delta\sum_kv_k+g\Delta\bigl(\tfrac{C_P}PK+\tfrac{P(P-1)}2\bigr)$. Since
+$\sum_kv_k\ge\Delta K(K-1)/2$, the first bound follows with the stated $\gamma_1$; $\gamma_1\le P$ when $K\ge2P$, as $C_P\le P^2/4$.
+For the squares, $v_k^2=\bar v^2+2\bar v(\bar k-k)\Delta+(\bar k-k)^2\Delta^2$, with block mean $\bar v^2+(P^2-1)\Delta^2/12$.
+With $D_P=\sum_{\rm block}\lvert(\bar k-k)^2-(P^2-1)/12\rvert$ ($D_7=20$),
+$\lvert\sum_{\rm block}v_k^2\psi_k\rvert\le C_P\Delta(\bar v^2+(P^2-1)\Delta^2/12)+g(2C_P\bar v\Delta+D_P\Delta^2)$. The first
+terms sum to at most $\tfrac{C_P}P\Delta\sum_kv_k^2$; the others, with the oldest indices' $g\Delta^2P(P-1)(2P-1)/6$ and
+$\sum\bar v\le\Delta K(K+1)/(2P)$, to at most $g\Delta^2\bigl(\tfrac{C_P}PK(K+1)+\tfrac{D_P}PK+\tfrac{P(P-1)(2P-1)}6\bigr)$.
+Dividing by $\sum_kv_k^2\ge\Delta^2(K-1)K(2K-1)/6$ gives $(\gamma_2g/K)\sum_kv_k^2$ with
+$\gamma_2=6\bigl(\tfrac{C_P}PK(K+1)+\tfrac{D_P}PK+\tfrac{P(P-1)(2P-1)}6\bigr)/((K-1)(2K-1))$, which is at most $2P$ for
+$K\ge3P$ (checked for $P\le400$; it tends to $3C_P/P\le3P/4$) and at most $6.21$ for $P=7$, $K\ge30$. For the last
+claim, $\sum_{s=-h}^{P-1-h}F_{j+s}=P\bar F_j$, so the sum of $\psi$ over the cycle around $j$ is
+$\sum_s(\bar F_j-\bar F_{j+s})$, at most $\sum_s\lvert s\rvert\Delta=C_P\Delta$ in norm.
+\end{proof}
+
+\begin{corollary}[The cycle on average]\label{cor:week}
+In the setting of Proposition~\ref{prop:avg}, let the period $k$ back cost $k\Delta$, and let $K\ge3P$ periods carry
+weight. Suppose that for each label the cycle averages of the label kernels satisfy
+$\norm{\bar F^{(a)}_i-\bar F^{(a)}_j}\le\lvert i-j\rvert\Delta$, and that a period's place in its cycle is the same for
+every label, $F^{(a)}_j-\bar F^{(a)}_j=\psi_j$, with $\lvert\psi_j\rvert\le g$. Define $u^\circ$ and $d$ from the cycle
+averages $\bar F^{(a)}_{J+1}$. Then the weighted quantile at level $1-\alpha+\mu+\hat\tau+e+C_P\Delta/P+\gamma_1g/K$, with
+$e'+C_P\Delta/P+\gamma_2g/K$ in place of $e'$ in $\kappa^2_{\phi,e'}$, satisfies
+\[
+\PP\bigl(A_{e,e'},\ \min_a\bar F^{(a)}_{J+1}(\hat q)<1-\alpha\bigr)\le\delta ,
+\]
+where $A_{e,e'}$ is the event of Proposition~\ref{prop:avg} for the dependence $\xi_j=G_j-F^{(A_j)}_{j+1}$ alone. Where
+the cycle is covered, a target period with label $a$ has $F^{(a)}_{J+1}(\hat q)\ge1-\alpha+\psi_{J+1}(\hat q)$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:avg}(i) to the kernels $\bar F^{(a)}$. Their costs hold by assumption, and their label gap
+is that of the $F^{(a)}$, since $\psi$ is common to the labels. What the label leaves out is now
+$G_j-\bar F^{(A_j)}_{j+1}=\xi_j+\psi_{j+1}$, and the period $k$ back contributes $\psi_{J+1-k}(u^\circ)$. By
+Lemma~\ref{lem:cycle} the averages of these numbers with weights $v$ and $v^2$ are at most $C_P\Delta/P+\gamma_1g/K$ and
+$C_P\Delta/P+\gamma_2g/K$ in size, so on $A_{e,e'}$ the event of Proposition~\ref{prop:avg} holds with the enlarged allowances. The
+last claim is $F^{(a)}=\bar F^{(a)}+\psi$.
+\end{proof}
+
+Three remarks. \emph{Time scales.} A claim lives at the scale at which its drift is stated. Hours within a day are
+averaged by taking days as observations, and paid for through $\phi$; days within a week are averaged by the weights,
+and paid for through $g/K$; what is slower than the window, the seasons, is drift, and is paid for through $\Delta$. The
+profile of Figure~\ref{fig:checks}a is of 28-day blocks, so it measures the drift of weeks, which is what the corollary
+asks of $\Delta$. Seven is not special: Lemma~\ref{lem:cycle} holds for any cycle length. \emph{What the runs paid.} Neither
+pre-specified rule names the week. In the corollary's terms the calendar is part of what the label leaves out; the fourth
+run's allowance $e\approx0.004$ was stated for the dependence between days alone. Measured after the run on its 168
+series, the day types lie within $g=0.031$ of their week at the week's $0.8$-quantile in the median series ($0.061$ at
+the 90th percentile, $0.17$ at most); the lemma then gives $0.0014$ in the median and $0.0046$ at most, and the weighted
+average of the measured weekly pattern under the certificate's weights is $0.0003$ in the median and $0.0014$ at most
+(the same computation checks the lemma's constants by linear programming: the largest
+attainable averages are 70--83\% of its bounds). The third run has no allowance; its level omits a calendar term of at
+most $0.002$ ($g\le0.07$ and 190--480 weighted days). \emph{Each day type.} The week's coverage is what the checks of
+both runs test, since they are means over days and quarters; the least covered day of the week is covered $1-\alpha$
+less its deficit against the week, which at the certified level is $0.025$ in the median client series and $0.047$ at
+the 90th percentile. To promise $1-\alpha$ on each day type, either the deficit is added to the margin, or the days are
+pooled by type, as calendar regimes (Proposition~\ref{prop:cond}): with $n$ of every seven days pooled, the margin for
+the same drift grows by the factor $(7/n)^{1/3}$, which is $1.12$ for the five working days, $1.52$ for the weekend
+and $1.91$ for one day of the week alone. Neither was run as a certificate (Appendix~\ref{app:after} reports the
+coverage by day of the week).
+
+\paragraph{When the data chooses the bounds.} Propositions~\ref{prop:disp} and~\ref{prop:label} take $\phi$ and $d$ as given. A
+rule that sets them from the past it calibrates on is covered only if every candidate is paid for.
+
+\begin{proposition}[Data-chosen bounds]\label{prop:grid}
+Let $\mathcal Z$ be a deterministic set of $N$ pairs $(\phi,d)$, let $(\bar\phi,\bar d)\in\mathcal Z$ be chosen from the data
+in any way, and let $\hat q$ be the threshold of the rule of Proposition~\ref{prop:label}(ii) run with $(\bar\phi,\bar d)$ at
+confidence $\delta/N$. Let $B$ be the event that the hypotheses of Propositions~\ref{prop:disp} and~\ref{prop:label} hold with
+$\bar\phi$ and $\bar d$. Then $\PP\bigl(E\cap B,\ G_J(\hat q)<1-\alpha\bigr)\le\delta$, with $E$ as in
+Proposition~\ref{prop:label}(ii).
+\end{proposition}
+
+\begin{proof}
+Whether a pair satisfies the hypotheses is a property of the world, so the set $\mathcal Z_0\subseteq\mathcal Z$ of pairs
+that do is deterministic. For each pair of $\mathcal Z_0$, the rule run with it at confidence $\delta/N$ fails on $E$ with
+probability at most $\delta/N$ (Proposition~\ref{prop:label}(ii)). On $B$ the selected pair lies in $\mathcal Z_0$, so the
+event in question lies in the union of at most $N$ such failures.
+\end{proof}
+
+A user who states $\phi$ and $d$ in advance pays nothing ($N=1$). The pipeline of Appendix~\ref{app:pipeline} does neither: it
+runs at confidence $\delta$ with plug-in estimates, which no result here covers. Appendix~\ref{app:pipeline} reports what the
+rule of Proposition~\ref{prop:grid} certifies on the development series, and the third run (Appendix~\ref{app:confirm3})
+states both bounds in advance.
+
+\section{The real series}\label{app:limits}
+
+This appendix gives the data and the forecaster, the two runs fixed in advance that Section~\ref{sec:real} reports, the
+measurement of the state's effect with its two further runs, and what was computed after the runs. The body's
+\emph{Run~L} (drift learned) is the supplement's \emph{third run} (Appendix~\ref{app:confirm3}) and its \emph{Run~S}
+(drift stated) the \emph{fourth run} (Appendix~\ref{app:confirm4}); the supplement's files use the same numbers. All
+protocols are our own dated records, written before the days they concern were scored and in the later cases minutes
+before launch; none is a public registration, and we call the runs pre-specified, not registered.
+
+\subsection{Data, forecaster, and the unit of observation}\label{app:real}
+
+\paragraph{Data, forecaster and flags.} The runs use hourly series with days as periods: twelve regional load series of
+the PJM system, the client series of the UCI electricity file and the road-traffic sensors of \citet{lai2018}, and eight
+load zones of New England \citep{hong2019}; each run's subsection says which series it used and which had been read
+before. Scores are the absolute residuals of a ridge regression ($\lambda=1$, standardised features) refitted each day on
+the last 28 days. The forecaster and every part of the pipeline were developed on four other public series: ELEC2 \citep{harries1999}, French
+electricity spot prices \citep{zaffran2022}, ETTm1 \citep{zhou2021informer} and the Atlanta series released by
+\citet{xu2021enbpi}. Nothing in the paper's results is computed on them; the supplementary notes give theirs.
+
+A day is flagged if $\PP(\mathrm{Bin}(b,1-\alpha)\le k)<0.05$ for its number $k$ of covered scores. Misses are positively
+correlated within a day, which inflates the false-alarm rate of that test, so the adjusted flag replaces $b$ by
+$b_{\rm eff}=b(1-\varrho)/(1+\varrho)$ and $k$ by $k\,b_{\rm eff}/b$, with $\varrho$ the lag-one correlation of the rule's
+misses within days, pooled over days. The correction is a heuristic, exact for an AR(1) sequence: on simulated days with
+exact coverage and misses as correlated as split conformal's on the French prices ($\varrho=0.74$), the raw flag's
+false-alarm rate is 16--23\% and the adjusted flag's $1.8$--$4.6\%$. A rule certified at
+$\delta=0.1$ may fail on up to 10\% of days, so its adjusted flag rate can reach about 15\%.
+
+\paragraph{Why days are the observations.}\label{app:guardtest} A steady-drift certificate needs a unit of observation:
+the scores up to a gap $\eta$ (Corollary~\ref{cor:sddep}), or the periods with a bounded dispersion
+(Proposition~\ref{prop:disp}). The development series reject the first.
+With days as periods, the guard at $c=1$, which tests exactly the days that carry weight, keeps
+24\% and 23\% of ELEC2's and ETTm1's days at $\alpha=0.1$ and none of the French days; at $c=4$ it keeps at most 8\% of any
+series' days. The rejection is not the trace of one old break (restricted to the last 56 days the whole-past guard still
+fires on 31--98\% of days): 17--49\% of adjacent pairs of days are further apart than the 95\% point for two samples of one
+law. Daily miss counts are 2.8, 14, 8.9 and 2.4 times as dispersed as independent scores
+would make them, and split conformal's daily miss shares are correlated from one day to the next ($+0.09$ to $+0.32$).
+
+\paragraph{The pipeline of Run~L.}\label{app:pipeline} Days are the observations (Remark~\ref{rem:unit}). The dispersion bound is the plug-in of
+Proposition~\ref{prop:disp}, computed each day from its past. SD-WF+ runs with $M=2$, $\delta=0.1$ and
+$\ell=\lfloor J/2\rfloor$, its grid anchored at the floor of $\phi=1$. The label of a day is whether the previous day's mean
+score is above the median of the 28 days before it, and the level is raised by the plug-in gap between the two labels times
+the larger label's weight (Proposition~\ref{prop:label}). A day is \emph{plug-in certified} when the rule returns a finite
+threshold at these bounds; the guard of Proposition~\ref{prop:guard}, with the radius of Proposition~\ref{prop:disp}(ii) at
+$c=4$ and $\delta_g=0.05$, is reported beside it. $M=2$ is the value of the synthetic study, kept for every real series and
+fixed in every protocol before any score was computed.
+
+
+\paragraph{Two pilot runs.} Before the runs reported here the pipeline met new data twice, each time once and under a
+protocol written in advance (supplementary notes). Their checks passed, but the previous day predicted more of a day's
+miss share than the certificates tolerate, which led to the label allowance and to the third run.
+
+\subsection{The third run: bounds stated in advance}\label{app:confirm3}
+
+\paragraph{Protocol.} We wrote a third protocol before any of its days was scored:
+the same twelve PJM files; every complete day before the 1{,}096 of the second run, so that the two runs share no day, as
+evaluation or as history; the same forecaster and rule; and, in place of the plug-ins, one pair of constants per series and
+level: the largest daily plug-in of that series in the second run, rounded up ($\phi$ to $0.1$, $d$ to $0.01$). This gives
+$\phi$ between $1.7$ and $3.7$ and $d$ between $0.06$ and $0.09$ at $\alpha=0.2$ and between $0.03$ and $0.06$ at
+$\alpha=0.1$. We chose this rule knowing the second run's plug-ins and a simulation of the history that bounds of this size
+need, and nothing of the run's own days. No selection is involved ($N=1$ in Proposition~\ref{prop:grid}): a certified day is
+certified by Propositions~\ref{prop:disp} and~\ref{prop:label} under the two stated bounds and steady drift. The checks are
+those of the first two runs. Announced as reported: coverage by calendar year; every fifth day, the plug-ins of the day's
+past; and, at the nominal level on the certified days, split conformal, a 28-day window, and our implementations of ACI,
+DtACI and the quantile tracker, updated every hour. The first launch was stopped by the
+compute service seconds after it started, before any output existed; the run was started again with the same code and
+completed once. Its record is in the supplement.
+
+\paragraph{Results (Table~\ref{tab:confirm3}).} Thirteen series and levels have at least 30
+certified days, and all pass the three checks. At $\alpha=0.2$ the six files that keep more than ten years (AEP, Dayton,
+Dominion, Duquesne, PJM East and West; 3{,}651--4{,}867 evaluation days) certify 59--80\% of their days, the first after
+870--1{,}380 days of scores; ComEd and FirstEnergy, with about four years, certify 24\% and 29\%, Duke OH/KY 36 days, and
+East Kentucky, Northern Illinois and the PJM total, with 180--1{,}245 evaluation days, none. At $\alpha=0.1$ AEP, Dayton
+and Duquesne certify 14--15\% of their days and PJM West 61\%, the first after 1{,}796--3{,}210 days; Dominion and PJM
+East, whose stated gap is $0.06$, certify none. The mean coverage has standard error $0.001$--$0.009$ over days.
+
+\begin{table*}[h]
+\centering\footnotesize
+\caption{\textbf{Third run: bounds stated in advance.} Series and levels with at least 30 certified days (twelve PJM
+hourly load series, $\delta=0.1$, $M=2$). $\phi,d$: the stated bounds. Share of days certified (\%); on those days, median
+level of the threshold, coverage, days flagged as below $1-\alpha$ by a test adjusted for dependence within the day (\%),
+width relative to split conformal at $1-\alpha$, lowest yearly coverage. At level $1-\alpha$ on the same days: split
+conformal and a 28-day window (one threshold a day), ACI and the quantile tracker (updated every hour). Holds: certified
+days whose plug-ins (computed every fifth day) stay within the bounds (\%). Above the line $\alpha=0.2$, below it $0.1$.}
+\label{tab:confirm3}
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lcccccccccccccccc@{}}
+\toprule
+& & \multicolumn{6}{c}{SD-WF+, days as observations} & \multicolumn{2}{c}{split} & \multicolumn{2}{c}{28-day window} & \multicolumn{2}{c}{ACI} & \multicolumn{2}{c}{tracker} & \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}\cmidrule(lr){15-16}
+Series & $\phi,d$ & cert. & level & cov. & flag & width & year & cov. & flag & flag & width & flag & width & flag & width & holds\\
+\midrule
+\tabinput{tab_confirm3_body}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{An audit of the learned costs (Table~\ref{tab:rates}; computed for this revision).} The run's checks
+say nothing about the axiom itself, so we compared the costs that SD-WF+ learned with the profile measured on the same
+series (Figure~\ref{fig:checks}a). On each certified day the rule's weights reach back a number of days and its water
+level is $\bar\mu$, so the rate it selected is their ratio. Its median is $0.7$--$3.1\times10^{-4}$ a day across the
+nine series: a quarter to all of the $3\times10^{-4}$ that the fourth run states, over 190 to 480 weighted days, which
+span the seasons. At a lag of 28 days these rates price the past below the measured excess distance on eight of the
+nine series; taken at face value, the pointwise form of the axiom (each step at most $M$ times the observable rate)
+fails there. What
+\eqref{eq:bias} charges is the weighted mean, and in the weighted mean the learned costs cover the measured excess on
+six series and fall short on Dominion, PJM East and PJM West, by $0.021$, $0.016$ and $0.009$. Those three series paid
+a label allowance of $0.047$, $0.042$ and $0.036$, which is where the missing margin came from. So on three of nine
+series the run's pass rests on slack in another term and not on the drift bound; and the general lesson is that of
+Section~\ref{sec:devices}: for a series with seasons, a rule that learns one rate from the two halves of its history
+sees little net drift and prices a season too cheaply. The measured profile is a distance between empirical laws less
+its value at one year, which overstates the displacement at a threshold, and the comparison uses each series' median
+certificate and the profile's lags of 28 days; it is an audit, not a test.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Third run: the costs SD-WF+ learned, against the measured profile} (level $0.8$; computed for this
+revision). Median over certified days of the days weighted and of the rate selected ($10^{-4}$ a day); the cost that
+rate gives a day 28 days back, and the measured excess distance at that lag; the weighted mean of the costs and of the
+measured excess under the series' median certificate; and the median label allowance. Bold: measured above cost.}
+\label{tab:rates}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & & \multicolumn{2}{c}{at 28 days} & \multicolumn{2}{c}{weighted mean} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Series & days & rate & cost & measured & cost & measured & label\\
+\midrule
+\tabinput{tab_rates_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The stated-drift certificate and the fourth run}\label{app:confirm4}
+
+\paragraph{The rule and its menu (Table~\ref{tab:menu}).} Days are the observations and the user states four numbers: a
+bound $\Delta$ on how far the law of the scores given the label moves in a day, and $\phi$, $d$ and $\varsigma$ as in
+Appendix~\ref{app:dep}. Read day by day the bound is false, since the days of a week differ; it is a bound on the law
+of a week, and the coverage certified is the week's (Corollary~\ref{cor:week}). The day $k$ back costs $k\Delta$ and gets the weight
+$v_k=\pos{\mu-k\Delta}$; $\mu$ is the smallest level with $b\sum_kv_k^2\ge\kappa^2_{\phi,e'}(\mu)$,
+$e'=\varsigma\lVert v^2\rVert_2/\lVert v\rVert_2^2$ and $\bar q=1$; the threshold is the weighted quantile at the level
+$1-\alpha+\mu+d(1-\hat w_{\min})+e$, $e=\varsigma\lVert v\rVert_2/\lVert v\rVert_1$, and the rule returns $+\infty$
+unless $2(\mu+\hat\tau+e)<\alpha$. This is Proposition~\ref{prop:avg}(i) with stated costs, at confidence $\delta$ since
+nothing is selected. Given the history length, $\mu$ is a constant; only the label allowance
+depends on the data. Table~\ref{tab:menu} is what a stated drift buys. A uniform window of $n$ days is the same rule
+with zero costs on a history of $n$ days: it states that the law does not move within the window.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{What a stated drift buys} (days of 24 scores, $\delta=0.1$, labels left out). For a stated daily drift
+$\Delta$: the margin $\mu$, the window in days, and the margin $\mu+e$ with the allowance $\varsigma=0.05$ for dependence
+between days. Below the line: uniform windows that state no drift. --: no level is certified. Last two columns: the same
+calculus with the noise term of a normal approximation for independent days, which certifies nothing (see the text).}
+\label{tab:menu}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+& \multicolumn{9}{c}{certified} & \multicolumn{2}{c}{normal}\\
+\cmidrule(lr){2-10}\cmidrule(l){11-12}
+& \multicolumn{3}{c}{$\alpha=0.2$, $\phi=2$} & \multicolumn{3}{c}{$\alpha=0.2$, $\phi=3$} & \multicolumn{3}{c}{$\alpha=0.1$, $\phi=2$} & \multicolumn{2}{c}{$\alpha=0.2$, $\phi=2$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-12}
+Stated & $\mu$ & days & $\mu+e$ & $\mu$ & days & $\mu+e$ & $\mu$ & days & $\mu+e$ & $\mu$ & days\\
+\midrule
+\tabinput{tab_menu_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The noise constant.} A window and a margin follow from the stated drift and from $\kappa^2$, the constant of
+the noise term, and $\kappa^2$ depends on what is assumed about the days. At $\alpha=0.2$, $\phi=2$ and
+$\Delta=3\times10^{-4}$ the certified constant is $\kappa_\phi^2(\mu)=2(\alpha+\mu)(\phi+\mu b/3)L=2.7$, where a normal
+approximation with independent days, under which the weighted miss count has variance $\phi\alpha(1-\alpha)V$, needs
+$z_{1-\delta}^2\,\phi\,\alpha(1-\alpha)=0.53$. The factor $5.1$ has three sources: an exponential inequality in place of a
+normal quantile, $2L/z_{1-\delta}^2=2.8$ at $\delta=0.1$ ($1.7$ at $\delta=0.01$); the variance proxy $\alpha+\mu$ in place
+of $\alpha(1-\alpha)$, $1.5$; and the term $\mu b/3$, which lets one day lie far from the others, $1.2$, or $1.8$ with
+$\bar q=1$ as in Proposition~\ref{prop:avg} and in the fourth run ($\kappa^2=4.0$). The first is common to exponential
+inequalities; the other two are what a bound on a variance, with nothing assumed about tails, leaves open. By
+Corollary~\ref{cor:window} the margin and the window at a stated drift grow as $\kappa^{2/3}$, so the certified pair is
+$1.7$ times the normal one, 155 days and $0.047$ against 90 days and $0.027$; and at a given margin the most
+drift-tolerant window grows as $\kappa^2$: at the margin $0.047$ it is 23 days under the normal reading, tolerating
+$4.4$ times the stated drift, where under the certified reading only uniform windows of about 110 days hold that margin
+at all. The window is thus the part of the answer that depends most on the noise model. Pasts built from real weeks need a margin of $0.031$
+on about eleven weeks, between the two readings (Appendix~\ref{app:after}).
+
+\paragraph{The measured profile (Figure~\ref{fig:checks}a; development series).} For each series we cut the scored days
+into blocks of 28 and averaged, over all pairs of blocks $k$ blocks apart, the Kolmogorov distance between the two
+blocks' scores. Two blocks of one law are not at distance zero, so the value at a lag
+of 364 days, where the season is the same, serves as the floor: $0.05$--$0.07$ on the eleven regional series with two
+years of days. Over it the distance is $0.013$ in the median series at a lag of 28 days, peaks at $0.023$ at 140 days,
+and is largest on Dominion ($0.052$ at 140 days); only Dominion and PJM East exceed $3\times10^{-4}$ times the lag at
+any lag from 84 to 196 days. At short lags the line through the origin is exceeded: at 28 days on eight of the eleven
+series, by $0.005$ in the median, and at 56 days on four. What \eqref{eq:bias} charges is the weighted mean: under the
+weights of the $3\times10^{-4}$ certificate the measured excess averages $0.012$ in the median series, against the
+$0.016$ that the stated costs average, and exceeds it on four series, by at most $0.006$. The five client series used by
+the first two runs show the same wave. A distance between empirical laws overstates the distance between laws, and the
+floor removes only part of that; the profile was used to choose $\Delta$, not to certify it.
+
+\paragraph{Injected drift and breaks (Figures~\ref{fig:calc}a and~\ref{fig:checks}b; Table~\ref{tab:inject}; series read before).} The scores
+of the six long regional series are multiplied by $e^{gt/365}$ for $g$ of 0, 2, 5, 10, 20, 50 and 100\% a year, and
+seven rules run on every fourth day from day 400 on at $\alpha=0.2$ with the third run's stated $\phi$ and $d$ and
+$\varsigma=0$: stated-drift certificates for three values of $\Delta$, uniform windows of 28 and 91 days and all history
+at the margin for noise alone, and split conformal;
+Figure~\ref{fig:calc}a shows the certificates with windows of two years and five months, the windows of 28 days and all
+history, and split conformal (no margin), and Figure~\ref{fig:checks}b the five-month certificate, 28 days and all history. A
+drift of $g$ a year in the scale moves the law by at most $c\,g/365$ a day in Kolmogorov distance, with $c$ the largest
+value of $u f(u)$ over the density $f$ of the scores, $0.40$--$0.44$ on these series; so $\Delta=3\times10^{-5}$,
+$10^{-4}$ and $3\times10^{-4}$ state about $2.6$, $8.7$ and $26$\% a year. The prediction takes the pooled undrifted
+scores as the target law, shrinks them by $e^{-gk/365}$ for the day $k$ back, and reads the target's coverage at the
+level-quantile of the weighted mixture, which is \eqref{eq:bias}. Over the 294 cells of rule, rate and series the
+absolute difference between observed and predicted mean coverage has median $0.002$, 90th percentile $0.008$ and maximum
+$0.021$. The five-month certificate is scored on the days it certifies: 83--100\% of each series' days up to 20\% a
+year, 74--100\% at 50\% and 55--100\% at 100\%, the label allowance being what varies. The 28-day window's level,
+$0.906$, is above the $1-\alpha/2$ at which our rules stop, and with $\varsigma=0.05$ Table~\ref{tab:menu} certifies no
+level for it: we show it as a comparator. For the break, the scores are multiplied by $1.2$ from day $t_0$ on, for $t_0$
+every 200 days from day 1{,}200, and the rules run on every day from 30 before to 420 after. In the ten days after the
+break the coverage of all history falls from $0.85$ to $0.79$, of the five-month certificate from $0.88$ to $0.83$ and
+of the 28-day window from $0.91$ to $0.87$; the last two are back within $0.01$ of their earlier values after about 70
+and 20 days, and all history is not after 420. Predicted and observed coverage by ten-day bin differ by a median $0.005$ and at most
+$0.022$.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Windows and margins under injected drift} (six regional series, target $0.8$, computed on series read
+before). Window in days; median level and median threshold relative to split conformal's without injected drift; range
+over the series of the mean coverage when the scores drift by $g$ a year. Ordered by level.}
+\label{tab:inject}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & & & \multicolumn{5}{c}{coverage at injected drift $g$ (\% a year)}\\
+\cmidrule(l){5-9}
+Rule & window & level & width & 0 & 5 & 20 & 50 & 100\\
+\midrule
+\tabinput{tab_inject_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Protocol of the fourth run.} Written and hashed with the code before any of its series was scored. Data: the 316 client columns of the UCI electricity file that no earlier run
+used; their values had entered earlier runs only inside an average over 320 columns, a covariate of other columns'
+forecasts. A column is excluded if more than 5\% of its hourly loads are zero before its first evaluation day (five
+columns). Forecaster, scores and label as in the second run; the first 180 scored days are a burn-in and the 881 after
+it are evaluated. Stated in advance: $\delta=0.1$; $\Delta=3\times10^{-4}$ a day, chosen from the profile of the
+development series; $\varsigma=0.05$, which covers the 99th percentile of the third run's diagnostic on twelve of its
+thirteen series and levels; and, per column, $\phi$ and $d$ as $1.25$ times the plug-ins of its own burn-in, rounded
+up. Three further arms run on the same days: $\varsigma=0$; $\Delta=3\times10^{-5}$, a tenth of the drift, which gives
+a window of two years and a margin smaller by about $0.04$ (the long window); and level $0.9$
+with $\Delta=10^{-4}$ and $\varsigma=0$, reported and not tested, since $\Delta=3\times10^{-4}$ certifies no level at
+$\alpha=0.1$ with bounds of this size. A column qualifies with at least 90 certified days; a quarter is a block of 90
+evaluation days with at least 45 certified. Checks: (D1) mean coverage on certified days at least $0.8$ on at least
+95\% of the qualifying columns; (D2) at most 5\% of certified days flagged on at least 90\% of them; (D3) at most 5\% of
+all quarters below $0.8$. Prediction (E1): on the columns that qualify under both, the long window has a larger share
+of quarters below $0.8$ than the primary arm. The code was tried on the five columns of the earlier runs, and the run
+was made once.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Fourth run} (311 client series, 881 evaluation days each, $\delta=0.1$). Series that qualify and, of
+those, series certified on every day; median level; coverage on certified days (lowest series, 5th percentile, median)
+and number of series below the level; median threshold relative to split conformal's; quarters, and the share of them
+below the level (\%) for the certificate and, at the nominal level on the same quarters, for split conformal and a
+28-day window.}
+\label{tab:run4}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{series} & & \multicolumn{4}{c}{coverage} & & & \multicolumn{3}{c}{quarters below (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-8}\cmidrule(l){11-13}
+Arm & qual. & all days & level & min & 5\% & med. & below & width & quarters & cert. & split & window\\
+\midrule
+\tabinput{tab_run4_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:run4}).} The three checks are met: D1 on all 168 qualifying series, D2 on 167 (one
+series has 10\% of its days flagged; the median is 2\%), D3 with 24 of 1{,}566 quarters below $0.8$ ($1.5$\%; 147
+series have none, eight one and eight two). The prediction is met: on the 168 series the long window is below $0.8$ in
+200 of 1{,}680 quarters ($11.9$\%). The shortfalls are seasonal (Figure~\ref{fig:calc}d): in the three quarters that
+begin in late October or November, 23\%, 30\% and 16\% of the series are below $0.8$ under the long window and 3--4\%
+under the primary arm; in the others 4--11\% and 0--4\%. The two arms differ in window and in level ($0.851$ against
+$0.889$ in the median of these series): the prediction is about the pair that a stated drift buys, and
+Appendix~\ref{app:after} separates the two. Of the 143 series that do not qualify, 142 are never certified:
+98\% of the series with a stated gap of at most $0.06$ qualify and 17\% of those above it, and the stated dispersion
+runs up to $18.8$. Without the allowance 238 series qualify and $2.2$\% of their quarters are below $0.8$.
+
+\paragraph{How many independent quarters? (computed for this revision).} The 168 series share a calendar and the
+weather, so 1{,}566 quarters are far fewer than 1{,}566 tests. The 24 low quarters of the primary arm lie in 16 of the
+168 series, and 23 of them in the five quarters that begin in November or May. Two readings respect this. Resampling
+whole series (20{,}000 draws) gives 95\% intervals of $0.8$--$2.3$\% for the primary arm, $9.9$--$14.0$\% for the arm
+that states a tenth of the drift and $8.6$--$12.3$ points for their difference. And within one calendar quarter the
+share of series below $0.8$ estimates, for that quarter, the probability that the claim bounds by $\delta=10$\%: it is
+at most $3.8$\% in each of the ten quarters for the primary arm, and above 10\% in five of them, up to $29.8$\%, for
+the other (Figure~\ref{fig:calc}d). The third run's twelve series are regional loads of
+one system, some of them aggregates of others; its quarters are no more independent, and we give no interval for them.
+
+\paragraph{The state's effect: ignored, stated or certified (Tables~\ref{tab:state}--\ref{tab:suff}; computed for this
+revision).} We recovered the 321 client series from the public release of the file \citep{lai2018}; with Run~S's
+forecaster they reproduce the stored daily coverage of split conformal and the 28-day window to rounding
+($3\times10^{-6}$ on the days checked). A day is \emph{bad} if more than 20\% of the previous day's scores exceeded the
+$0.88$-quantile of the 28 days before it; about a fifth of days are. Four rules run from one set of inputs, each stated from a series' 180-day burn-in, which then carries no weight. \emph{Pooled}
+ignores the state's effect: weights by age, level $0.8$, a claim about the pooled law. Two rules \emph{state} it, with an
+offset $c_0(s)$: how much lower a 28-day window at the pooled level covered on the burn-in's days in state $s$ than on all
+its days, times $1.25$, rounded up to $0.01$ (median $0.07$ after a bad day, $0$ after a good one). One lowers the pooled
+promise to $0.8-c_0(s)$; the other raises the pooled level by $c_0(s)$ and promises $0.8$ (Theorem~\ref{thm:main}(ii)).
+\emph{Given the state} certifies it (Theorem~\ref{thm:state}): for each state, the smallest $\alpha_s$ in
+$\{0.20,0.25,\dots,0.40\}$ that the state's share of the burn-in pays for, by Theorem~\ref{thm:count}'s count. Each input is
+stated for the law it bounds: $\phi$ for the pooled law, and for the law given a state $\phi_s$, the same plug-in on the
+burn-in's days in that state, times $1.25$, rounded up, and at least $\phi$ (median $3.0$ after a good day and $3.7$ after a
+bad one, against $2.7$). Every rule pays the weekly cycle in its level (Section~\ref{sec:devices}): $g$, half the range of the
+burn-in's coverage by weekday at its $0.88$-quantile, times $1.25$ (median $0.045$), times the realised imbalance of the
+rule's weights over the week. The rest is Run~S's: $\Delta=3\times10^{-4}$, $\varsigma=0.05$, $\delta=0.1$.
+
+\emph{How the evidence is counted.} A count of series below a promise mixes the state's effect with slack that has nothing
+to do with the state, and its standard errors would take a series' days as independent. We measure the terms of
+\eqref{eq:bias} instead. For each series, on the pooled threshold, the \emph{state's effect} of a bad day is
+its mean coverage over all certified days less its mean coverage over certified bad days: a paired contrast within the
+series, in which the certificate's slack, common to both means, cancels. A rule's \emph{margin} in a state is a series'
+mean coverage less its promise over the state's certified days. \emph{Parity} is the margin after bad days less half the
+margin after good days: a rule that treats the state keeps at least half its protection after a bad day, and a rule that
+spends its margin on the state's effect does not. The \emph{unpaid part} of a stated offset is the state's effect less the
+offset. All are means over series, with 95\% intervals from a bootstrap that resamples 28-day calendar blocks jointly for
+all series, which keeps the dependence between a series' days and between series on the same days, and also resamples
+series (calendar blocks alone give nearly the same intervals). The share of series \emph{truly} below a promise
+is model-based and labelled so: true margins are taken as normal across series, their variance estimated by the
+covariance between two halves of the calendar (odd and even blocks), whose noise is independent.
+
+\emph{The account (Table~\ref{tab:state}).} On the pooled threshold a bad day lowers coverage by $0.055$ $(0.045,0.065)$,
+on every one of the 293 series with at least 20 certified bad days: the target's displacement of \eqref{eq:bias},
+measured. The pooled certificate raises its
+level by a margin of $0.064$, budgeted for drift and noise. On these days they left it unspent (overall coverage $0.865$
+at a level of $0.864$), so after bad days the promise of $0.8$ kept a margin of $+0.010$ $(-0.009,+0.029)$, against
+$+0.079$ after good days. The promise was kept on average, by slack that the certificate does not guarantee: in a past
+where drift and noise spend the margin, which the certificate permits, coverage after a bad day is $0.8-0.055$, and in the
+simulation below that is what happens. The rule fails parity, $-0.030$ $(-0.045,-0.013)$, and the model puts 27\%
+(16--35\%) of series truly below $0.8$ after bad days. Single series cannot be named, since one series' interval is as wide
+as the mean margin. Stated, the
+offset (mean $0.078$) covers the effect, with an unpaid part of $-0.023$ $(-0.034,-0.012)$: the promise of $0.73$ after bad
+days keeps a margin of $+0.088$ and passes parity, and raising the level instead keeps $0.8$ on 46\% of bad days with
+$+0.070$. Certified, the promise after a bad day is a median $0.60$ on 19\% of bad days, with $+0.145$. Run~S, which
+conditions on a label of the previous day's mean, sits between ignoring and stating, with $+0.041$ after bad days and a
+parity of $-0.008$ $(-0.022,+0.006)$; without its label 310 series qualify instead of 168. What conditioning changes is the
+claim, not the threshold: on the 9{,}795 bad days that both the pooled and the state rule certify, the two thresholds
+cover $0.794$ and $0.773$.
+
+\emph{The price of stating.} The stated offset is the burn-in's drop times $1.25$. Even so the later effect exceeds it on
+31\% and 35\% of the electricity and traffic series, those whose burn-in showed little or no drop, and on the New England
+zones the burn-in overstated it threefold (Appendix~\ref{app:run6}; other factors are in the supplementary notes). A
+stated offset is a bound that later data can exceed in either direction, like $\phi$ and $d$
+(Table~\ref{tab:inputs}); a certificate given the state is what remains when the effect may move
+(Table~\ref{tab:sim}, world ``grow'').
+
+\emph{Where the truth is known (Table~\ref{tab:sim}).} The state is computed from the scores as on the data and the shocks
+persist, so the state is informative but not sufficient ($D^{(s)}_0(u_s)<-0.02$ in about a third of pasts). Ignoring the
+state fails after bad periods in 70--99\% of pasts in every world. With the drift as stated or up to twice it, the
+certificate given the state fails given its state in at most $1.0$\% of pasts (bound 5\%); at four times the stated drift it
+fails in 20\% of good-state pasts, the point at which the certificate also fails on resampled real pasts (Section~\ref{sec:real}). A stated offset holds while the state's effect stays where the burn-in saw it (at most $2.0$\% at the
+stated drift) and fails when that effect grows after the burn-in ($31$\% and $24$\%), where the certificate given the state
+fails in none. Coverage given the past, which no rule claims, falls short after bad periods in at most $1.4$\% of pasts up to
+twice the stated drift, and after good periods in $2.9$\% at the stated drift and $6.4$\% at twice it: the margin absorbs
+much of what the state leaves out, but not all, as Corollary~\ref{cor:suff} allows.
+
+\emph{The inputs within states.} Each state states its own dispersion $\phi_s$, because the law after a bad day is more
+dispersed; $\phi_s$ is exceeded by the later plug-in in 32\% of series, and the allowance paid for the weekly cycle was
+never below the cycle term measured (supplementary notes).
+
+\emph{The ladder of shortfalls (Table~\ref{tab:suff}).} Definition~\ref{def:suff} turns sufficiency into a number for each
+refinement, estimated as the state's mean margin less the mean margin in the worst cell, pooled over series-days, with
+calendar-block intervals (the largest of several cells is biased upward). With no state, the shortfall relative to the
+previous day's state is the state's effect ($0.056$, $0.042$ and $0.054$ on the three data sets), and relative to a second
+bad day in a row it is $0.080$, $0.053$ and $0.064$. With the one-day state it falls to $0.015$, $0.017$ and $0.007$
+relative to the days since the last bad day, and to $0.019$ and $0.002$ relative to a run of bad days: the state removes
+most of what recent bad days show. The weekday is another matter. Its shortfall is $0.014$ on electricity but $0.056$ on
+traffic and $0.048$ on New England, as large there as the state's effect. The certificates claim coverage of a day drawn
+from the week (Section~\ref{sec:devices}), so this is a part of the target's displacement that they ignore by design, and
+the ladder says where the next refinement would pay. The margins absorb it here (the worst weekday keeps $+0.05$ on
+traffic). By Corollary~\ref{cor:suff}, each shortfall is the amount by which a promise must be lowered to hold given the
+refinement.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The account of the state's effect on three data sets.} For each rule: what it sets aside for a bad day's
+effect (the stated offset is its mean over series); the share of bad days it certifies and its promise there (median);
+its margin, the mean over series of coverage less promise, after good and after bad days; parity, the margin after bad days
+less half the margin after good days; and the model-based share of series truly below their promise after bad days. In
+brackets: 95\% intervals from resampling 28-day calendar blocks and series (calendar blocks only for the eight zones).
+Series are those where all four rules qualify (at least 90 certified days), Run~S on the 156 of them where it qualifies; a
+series enters a state's mean with at least 20 certified days there (for the raised level after bad days: 163 series, 325
+sensors and 1 zone; for the certificate given the state: 118, 89 and none).}
+\label{tab:state}
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& set & \multicolumn{2}{c}{after a bad day} & \multicolumn{2}{c}{margin} & & truly below\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+rule & aside & certified & promise & after good days & after bad days & parity & (model)\\
+\midrule
+\tabinput{tab_account3_body}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Theorem~\ref{thm:state} where the truth is known and the state comes from the scores}
+(3{,}000 pasts per world). Periods of 24 scores $\lvert Z\rvert e^{\gamma t+\eta_t}$ with
+persistent shocks $\eta_t=0.7\eta_{t-1}+\sqrt{0.51}\,0.25\,\varepsilon_t$; the state is computed from the scores as on the data,
+so it is informative but not sufficient (about a fifth of periods are bad; a recent window covers about $0.07$ less after
+one). Coverage given the state and given the past are exact (a grid filter for $\eta$). Every rule is the data's, with
+inputs stated from the first 180 periods. Drift: $\gamma$ moves coverage at the $0.8$-quantile by the multiple shown of the
+stated $\Delta$ per period. ``Grow'': drift as stated, persistence $0.3$ during the burn-in and $0.85$ after, so the state's
+effect grows after the offset was stated. Fail: certified and coverage given the state below the promise, as a share of all
+pasts with a target in that state; the certificate given the state may fail on at most 5\% per state.}
+\label{tab:sim}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+& & \multicolumn{4}{c}{Certify (given the state)} & Ignore & \multicolumn{2}{c}{State the offset}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-7}\cmidrule(l){8-9}
+world & state & certified & promise & fail & fail given past & fail & lower & raise\\
+\midrule
+\tabinput{tab_sim_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The ladder of shortfalls} (Definition~\ref{def:suff}): how much lower the margin is in the worst cell of a
+refinement than in the state it refines, pooled over series-days, with 95\% calendar-block intervals. The first two rows are
+on the pooled threshold; the others on the certificate given the state, which certified no bad day on the New England zones.}
+\label{tab:suff}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+state & refined by & electricity clients & road traffic & New England zones\\
+\midrule
+\tabinput{tab_ladder_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The fifth run: the state's effect on traffic, fixed in advance}\label{app:run5}
+
+\paragraph{Protocol.} Before any day of this data was scored we wrote down the run and
+recorded the SHA-256 hashes of the protocol, the rule file and the checks, with the time (15 December 2026, 07:31 UTC);
+the run checked the hashes before it started. The data is the hourly road occupancy of 862 freeway sensors over 2015--2016
+in the same public release as the electricity file \citep{lai2018}; only their shape, missingness, range and the number of
+sensors the exclusion rule removes (14) had been looked at. Everything else is carried over from electricity unchanged:
+Run~S's exclusion rule and forecaster, the state, the four rules of Appendix~\ref{app:confirm4} with $\Delta=3\times10^{-4}$,
+$\varsigma=0.05$, $\delta=0.1$, inputs from each sensor's first 180 scored days, which then carry no weight, and evaluation on
+the 516 later days by each sensor's mean coverage over a state's certified days (at least 20), a sensor qualifying with at
+least 90 certified days. Three checks and three predictions, with their bars, were fixed in the protocol
+(listed with their outcomes in the supplementary notes). The record is our own, held by no third party, and the rule file was last changed four minutes
+before the hashes were taken.
+
+\paragraph{Results, and what the checks could show.} All three checks and all three predictions were met (the run's own
+tables are in the supplementary notes). A review then pointed out that the checks could not have failed. They
+count sensors more than two standard errors below a promise, with standard errors that take a sensor's days as independent;
+by the same count the rule that ignores the state has 38 of 848 sensors ($4.5$\%) below after bad days and would have met
+the bar of 5\% too, and P1's bar of 10 points is within reach of noise. We report the run as it was fixed and do not lean on
+those checks. What the run does establish is that the rules, their inputs and the data were fixed before scoring. Read
+through the account of Appendix~\ref{app:confirm4} (Table~\ref{tab:state}, on the 451 sensors where all four rules qualify;
+the analysis is post hoc), traffic repeats electricity. The state's effect is $0.041$ $(0.034,0.047)$, positive on 99\% of
+sensors. Ignoring it leaves a margin of $+0.024$ $(0.015,0.035)$ after bad days against $+0.076$ after good ones and fails
+parity, $-0.014$ $(-0.022,-0.005)$. The stated offset covers the effect (unpaid part $-0.016$ $(-0.024,-0.009)$) and keeps
+$+0.081$ at a promise of $0.75$. The certificate given the state keeps $+0.155$ at a median promise of $0.60$, on 9\% of bad
+days. The third prediction, that the state is not sufficient, held narrowly as fixed ($0.112$ against $0.116$);
+Table~\ref{tab:suff} gives the size, and shows that on traffic the weekday matters more than the previous day. There were
+no deviations from the protocol.
+
+
+\subsection{The sixth run: checks that can fail, on New England load zones}\label{app:run6}
+
+\paragraph{Protocol.} Because the fifth run's checks could not fail, we fixed new ones on the account's quantities and ran
+them on data no run had used: the hourly demand of the eight bottom-level zones of ISO New England from March 2003 to April
+2017, as used in GEFCom2017 \citep{hong2019} (R package \texttt{gefcom2017data}; the two aggregate zones are left out).
+Before scoring we had seen the file's shape and time span, that no demand is missing or zero, and that 29 days a zone lack an
+hour, which is filled by interpolation; and we knew the account's results on electricity and traffic, against which the bars
+were set. The rule file is byte for byte the fifth run's (the same hash), so every constant is unchanged; each zone's first
+180 scored days state its inputs for the 4{,}960 days that follow. The protocol, the
+preparation, rule, account and checks scripts and the prepared data were hashed at 08:13 UTC on 15 December 2026, again in our own record. Four checks and three predictions were fixed
+(Table~\ref{tab:run6checks}). A check asks that the lower end of a 95\% interval be above its bar, so noise alone cannot
+meet it, and the first prediction is that the rule which ignores the state \emph{fails} the parity check that the others
+must pass. With eight zones, intervals resample calendar blocks only.
+
+\paragraph{One deviation.} The first launch scored the zones and then stopped with an error before any result was printed
+or saved: one rule had certified no bad day, and the account script could not take the percentiles of an empty list. We
+changed the script to return an empty interval in that case (three guards; the difference and the hashed original are in
+the supplement), verified that it reproduces the electricity and traffic accounts exactly, and
+ran it. The protocol already counts a quantity that cannot be computed as a check not met.
+
+\paragraph{Results (Tables~\ref{tab:state} and~\ref{tab:run6checks}; zone by zone in the supplementary notes).} Five of the seven were met.
+\emph{Met.} The state matters (C1): a bad day lowers coverage on the pooled threshold by $0.054$ $(0.046,0.062)$, and by
+$0.039$ to $0.065$ in each of the eight zones, every interval's lower end at least $0.029$. Ignoring it fails parity as
+predicted (P1), $-0.024$ $(-0.034,-0.015)$: the margin after bad days is $+0.015$ $(0.005,0.024)$ against $+0.078$ after
+good days, and in three zones its interval includes zero. The stated offset keeps its promise with protection in both
+variants (C2, C3) and covers the effect on average (P2), but crudely. Six months of burn-in put the offset at a mean of
+$0.153$, three times the effect that the next thirteen years showed, so the lower promise was a median $0.63$ where about
+$0.75$ would have held, and the raised level left 13\% of bad days certified, with one zone having enough of them to enter
+C3. \emph{Not met.} The certificate given the state certified 48\% of good days, with a margin of $+0.095$ $(0.091,0.099)$,
+and no bad day in any zone (C4): with bad days 13--15\% of days and a stated dispersion of $3.3$ to $7.4$ on them, the
+state's own past pays for no level down to $0.6$. P3 compares the one-day state's shortfalls with that of no state. After
+good days it is $0.007$ against $0.054$, but after bad days there is nothing to compare, so by the protocol's rule we count
+it as not met (the checks script, which skipped the missing number, printed it as met). \emph{Reading.} The effect of a bad
+day is the same size on three data sets ($0.055$, $0.041$, $0.054$), and a pooled margin does not budget it. Certifying it
+was affordable on 19\%, 9\% and 0\% of bad days. Stating it works, with a bound that can be wrong in either direction.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The sixth run's checks and predictions}, as fixed in the protocol, and what happened (eight New England
+zones, 4{,}960 evaluation days each; 95\% intervals from 28-day calendar blocks). Parity: the margin after bad days less
+half the margin after good days. $^\ast$After bad days there is nothing to compare, so by the protocol's rule P3 counts as
+not met; on the part that can be computed it holds.}
+\label{tab:run6checks}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+& quantity and bar & result & \\
+\midrule
+\tabinput{tab_isone_checks_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{After the runs: the week, the window, and the probability in the claim}\label{app:after}
+
+Everything in this subsection was computed after the third and fourth runs, on series already scored, and is no part of
+a protocol. On the resampled pasts of
+Section~\ref{sec:real}, at the certificate's margin a 28-period window fails in 4\% of pasts at the stated drift
+and 12\% at four times it, as Corollary~\ref{cor:window}(d) predicts: the most tolerant window grows as $\kappa^2$, and
+the certificate's $\kappa^2$ is $5.1$ times a normal approximation's.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_readings.pdf}
+\vspace{-1.6em}
+\caption{\textbf{Further readings on the real sequences.} (a) What the past costs: Kolmogorov distance between the scores
+of two 28-day blocks by their lag, less its value at one year (eleven regional series: median and range), an upper bound
+for the displacement at a threshold, and what two stated drifts allow. (b) Scores multiplied by $1.2$ from a break
+date on: coverage by days since the jump (markers) and the prediction of \eqref{eq:bias} (lines). (c) Coverage on
+certified days by day of the week at level $0.8$ (Run~L: median and range over nine series; Run~S: median, 10th to 90th
+percentile). (d) Run~S at the certificate's level: share of quarters below $0.8$ and below $0.85$ by the window in
+use; dot: the certificate's weights; triangle: those for a tenth of the drift. (a), (b): series read before; (c), (d):
+computed after the runs.}
+\label{fig:checks}
+\end{figure*}
+
+\paragraph{Coverage by day of the week (Figure~\ref{fig:checks}c).} On the regional series a day of the week lies up to
+$0.05$--$0.08$ from its week's law in Kolmogorov distance, and the third run's certified days show it: at level $0.8$
+coverage is $0.84$--$0.89$ from Monday to Thursday and $0.91$--$0.94$ at weekends on the eight series with more than a
+year of certified days. On the fourth run's 168 client series
+the range over the days of the week is $0.046$ in the median series, and of the 1{,}151 cells of series and weekday with
+at least 30 certified days one is below $0.8$ ($0.76$). The certificates state the week's coverage
+(Corollary~\ref{cor:week}); the days of the week stayed above the level because the margins for the label and for noise
+exceed their deficits (more in the supplementary notes).
+
+\paragraph{Pasts with a known target (Figure~\ref{fig:calc}b,c; Table~\ref{tab:pasts}).} A real series has one past, so
+the probability in the claim cannot be read from it. We built pasts from real days. For each of the six long regional
+series, each day's scores are divided by the mean score of the 28 days before, which removes seasons and trends. A
+past is two years of weeks drawn at random, with replacement, from the series' real weeks and laid end to end, which
+keeps the weekly cycle and the dependence between the days of a week; and the day $k$ back is rescaled so that, at the
+$0.8$-quantile $u$ of a day drawn at random, its law is displaced by exactly $mk\Delta$, with $\Delta=3\times10^{-4}$ and
+$m$ from 0 to 8. The target is one more such day. The coverage of the week at any threshold is then known, and a rule
+with weights $w$ and level $\lambda$ falls below $0.8$ exactly when the weighted share of its pool's scores below $u$ is
+at least $\lambda$. The margin that weights \emph{need} for coverage $0.8$ in 90\% of pasts is therefore a quantile over
+pasts, and no rule has to be run (4{,}000 pasts per series and $m$; a second world draws single days, which makes the
+days independent).
+
+At the stated drift the needed margin of a uniform window falls from $0.057$ at one week to a flat minimum of $0.031$
+at eight to thirteen weeks, and rises to $0.036$ at 22 weeks and $0.062$ at a year (Figure~\ref{fig:calc}b; the six
+series agree within $0.005$ from four weeks on). This is the U of Corollary~\ref{cor:window}(c), with its flat optimum.
+A normal approximation with the measured standard deviation of the window's share reproduces it within $0.002$; with
+independent days it gives $0.027$, as does the world of independent days, so the dependence within the week costs
+$0.004$. The certified margin has the same shape and its minimum, $0.045$, at eleven to sixteen weeks: $1.5$ times what
+is needed. Without drift the needed margin falls with the window throughout: it is drift that makes less past better.
+
+Table~\ref{tab:pasts} gives the probability that a rule's threshold covers less than $0.8$ of the week. The certificate,
+run with each world's own dispersion and with neither label nor allowance (150 days, margin $0.045$), fails in $0.5$\%
+of pasts at the stated drift ($1.0$\% in the least favourable series), in 10\% at twice that drift and in 91\% at four
+times: the claim holds with room to spare at what was stated, holds to about twice that, and fails beyond. The same
+rule with the noise term of the normal approximation for independent days (86 days, margin $0.026$) fails in 14\%, more
+than $\delta$, because the days of a week are not independent; in the world of independent days it fails in 9\%. A 28-day window at the
+certificate's margin fails more often than the certificate at the stated drift (4\%) and far less often beyond it (12\%
+at four times, 21\% at six): at a given margin the short window is the drift-tolerant one, as
+Corollary~\ref{cor:window}(d) says. A 14-day window at that margin is at $\delta$ already. For the least covered day of
+the week, whose own $0.8$-quantile lies $0.03$--$0.05$ above the week's in coverage, every rule at these margins fails
+in a fifth of the pasts or more, and the certificate in 69\%: the week's coverage is certified, a day type's is not.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Pasts built from real weeks} (six regional series, 4{,}000 pasts each, target $0.8$, $\delta=0.1$;
+computed after the runs). Share of pasts (\%, mean over series) in which the threshold covers less than $0.8$ of the
+week, by the true drift as a multiple of the stated $3\times10^{-4}$ a day; the same at the stated drift for the least
+covered day of the week, and for pasts of independent days.}
+\label{tab:pasts}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & & \multicolumn{4}{c}{true drift / stated drift} & least covered & independent\\
+\cmidrule(lr){4-7}
+Rule & days & margin & 0 & 1 & 2 & 4 & day, at 1 & days, at 1\\
+\midrule
+\tabinput{tab_pasts_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The fourth run's series at the certificate's level (Figure~\ref{fig:checks}d; Table~\ref{tab:windows}).} On
+each certified day of the 168 qualifying series we recomputed the threshold at the certificate's own level with other
+weights, so that only the window differs. The share of quarters below $0.8$ grows with the window: none with 7 or 14
+days, one quarter of 1{,}566 with 28, $1.3$\% with 91 days, $3.8$\% with 182 and $3.2$\% with all history. The
+certificate's weights, a median 194 days long, give $1.5$\%, and the weights of the arm that states a tenth of the
+drift $2.2$\% ($3.2$\% and $4.9$\% of the winter quarters). Two readings follow. First, of the pre-specified difference between the two arms ($1.5$\% against
+$11.9$\%), the window accounts for $0.7$ points and the level for the rest: what the prediction tested is the pair of
+window and margin that a stated drift buys, not the window alone. Second, at this level the shortest windows have the
+fewest low quarters. A quarter's mean averages the noise of ninety thresholds, so it shows the bias of a long window in
+a season and hides the noise of a short one; the pasts above show both, and there a window of two weeks at the
+certificate's margin is at $\delta$ and one of four weeks well inside it. At the certificate's level, windows from four weeks to the certificate's own
+hold the claim at the stated drift; its window is the longest that its level pays for, not the best at that level.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The fourth run's series at the certificate's level} (168 series, 1{,}566 quarters; computed after the
+run). The threshold of each certified day recomputed at the certificate's level with other weights: share of quarters
+below $0.8$ and below $0.85$, and below $0.8$ among the quarters that begin in late October or November (\%); lowest
+quarter; share of days with fewer than 80\% of the scores covered (\%); and, in the median series, the coverage of the
+least covered day of the week and the range over the days of the week.}
+\label{tab:windows}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{quarters below (\%)} & lowest & days under & \multicolumn{2}{c}{day of the week}\\
+\cmidrule(lr){2-4}\cmidrule(l){7-8}
+Weights & $0.8$ & $0.85$ & winter, $0.8$ & quarter & 80\% (\%) & lowest & range\\
+\midrule
+\tabinput{tab_windows_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What online feedback controls (Tables~\ref{tab:acitargets} and~\ref{tab:rules}; computed after the runs).}
+NexCP and ACI were scored on Run~S's 168 qualifying series, on the same certified days and quarters. NexCP weighs each
+score by $0.99^{\rm age}$ over 20 days, with one threshold a day. ACI is as in Run~L (step $0.005$, the quantile of the 28
+days of scores before), updated every hour, and in a day-ahead form, the certificate's setting: one threshold a day, the
+day's 24 updates applied together at its end. At the certified level, the day's target is the certificate's level of that
+day.
+
+\emph{The spread of quarters.} As a benchmark we put each series' certified days in random order 200 times, which keeps
+every day's coverage and removes only the order in time. Split conformal's quarters have a standard deviation of $0.059$,
+against $0.034$ in random order, and $16.7$\% are below $0.75$, against $3.6$\%. ACI's have $0.007$ (hourly) and $0.008$
+(day ahead), against $0.012$ and $0.013$ in random order: feedback bounds the running total of misses. At the nominal
+level $50.1$\% (hourly) and $50.6$\% (day ahead) of ACI's quarters are below $0.8$ and none below $0.75$; at the certified
+level none is below $0.8$. NexCP, whose point mass at infinity raises its coverage to $0.811$, has $11.3$\% of quarters
+below $0.8$. The certificate has $0.2$\% of quarters below $0.75$.
+
+\emph{The price of a floor (Table~\ref{tab:acitargets}).} Aimed at $0.82$, day-ahead ACI is below $0.8$ in $0.3$\% of
+quarters, with thresholds $1.11$ times split conformal's at level $0.8$ in the mean ($1.05$ in the median); the certificate
+is below in $1.5$\%, at $1.35$ times ($1.32$), and its lowest quarter is $0.52$ against ACI's $0.79$. On quarterly averages
+the online rule does better at less cost. Its margin of $0.02$ was found by scanning targets on these same quarters;
+whether a margin fixed on a burn-in would do as well we did not test. A larger step makes the quarters steadier still
+(standard deviation $0.005$ at $0.01$, $0.002$ at $0.05$) and the threshold less so: it is unbounded on $0.2$\%, $1.2$\%
+and $8.6$\% of days at steps $0.01$, $0.02$ and $0.05$.
+
+\emph{A state that feedback sees (Table~\ref{tab:rules}).} In the account of Table~\ref{tab:state} we replaced the pooled
+certificate's daily coverage by another rule's, on the same series and days, and ran the account unchanged. ACI's update
+raises the next day's level by the step times yesterday's excess misses, so it is an offset for the bad-day state that is
+linear in those misses, with the step as its slope. At the step of our runs, $0.005$, the slope is too flat: ACI averages
+$0.800$ and covers $0.775$, $0.779$ and $0.768$ after bad days. At $0.01$ it is about right ($0.807$, $0.803$, $0.804$,
+and $0.799$ to $0.800$ after good days). At $0.02$ and $0.05$ it is too steep, and the days after good days pay: $0.79$
+and $0.78$ there, $0.84$ to $0.85$ and $0.90$ after bad days. The lag-one autocorrelation of ACI's daily coverage on Run~S tells
+the same story, $+0.15$, $+0.03$, $-0.13$ and $-0.46$ at the four steps (split conformal's is $+0.37$, the certificate's
+$+0.34$): one step cancels the persistence of misses, and ACI's guarantee, which holds at each, does not say which. A
+28-day window calibrated on the most recent days in the target's state needs no step and covers $0.795$ to $0.800$ in
+both states. So the state's effect is the price of pooling across the state; using the state removes it on average.
+
+\emph{A state that it does not see.} The weekday is known in advance and none of these rules uses it. After good days,
+the worst weekday lies below their mean by $0.02$, $0.07$ and $0.06$ under the window within the state and by $0.02$,
+$0.08$ and $0.06$ under ACI at step $0.005$; the shortfall grows with the step, to $0.12$ on traffic at $0.02$, because
+a faster step chases the week one day late. At the step that cancels the bad-day effect, ACI covers $0.78$, $0.71$ and
+$0.73$ on its worst weekday after good days. The pooled certificate's shortfall is $0.02$, $0.05$ and $0.05$, and its margin kept the
+worst weekday at $0.86$, $0.82$ and $0.83$ after good days but not after bad ones ($0.79$, $0.73$, $0.76$). A rule
+calibrated within weekdays would move the question to the next refinement (Corollary~\ref{cor:suff}): no rule here covers
+the day in hand, and ours does not claim to. What differs is the promise. The rules of this paragraph are centred on
+their target for the states they use; a stated offset or Theorem~\ref{thm:state} puts the state's effect in a level that
+is known in advance.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The price of a floor on a quarterly average} (Run~S: 168 series, 1{,}566 quarters; computed after the
+run). ACI with one threshold a day, by target and by step, beside the certificate. Threshold: mean ratio to split
+conformal's at level $0.8$ on the same day, over the days on which it is bounded.}
+\label{tab:acitargets}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+rule & level & step & quarters below $0.8$ & lowest quarter & s.d.\ of quarters & threshold & unbounded\\
+\midrule
+\tabinput{tab_aci_targets_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Rules that use the bad-day state, and the weekday they do not use} (computed after the runs; the account
+of Table~\ref{tab:state} with each rule's coverage in place of the pooled certificate's). Coverage after a bad day, with
+its 95\% interval, and after a good day; and the shortfall of good days relative to the weekday, with its interval. ACI and
+the window are aimed at $0.8$; the pooled certificate's level is raised.}
+\label{tab:rules}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Electricity clients} & \multicolumn{3}{c}{Road traffic} & \multicolumn{3}{c}{New England zones}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+& bad & good & weekday & bad & good & weekday & bad & good & weekday\\
+\midrule
+\tabinput{tab_feedback_rules_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The series on which the certificate abstains.} On the 143 series that do not qualify the stated gap is
+$0.10$ in the median, against $0.05$ on the others, and the stated dispersion $2.9$ against $2.55$. Uncertified rules
+behave there as on the qualifying series: over all evaluation days, split conformal and a 28-day window at the fixed
+level $0.889$ are below $0.8$ in $2.7$\% of the quarters and in none ($2.6$\% and one quarter of 1{,}680 on the
+qualifying series). An abstention says that the stated
+bounds of a series cannot be paid for at level $0.8$, not that its scores are harder to cover.
+
+\subsection{What the checks can and cannot see}\label{app:checks}
+
+The pre-specified checks pool the certified days, and a mean over days cannot see a certificate that fails on a minority of
+them while the others over-cover. On simulated series in which the previous day's level moves a day's law, 15\% of the certified days are invalid on
+average and the three checks still pass on 24 of 25 series, because the calm days over-cover (supplementary notes).
+The daily flag is weak too. With 24 scores a day and target $0.8$ a day is flagged when at most 15 scores are covered:
+with probability $0.036$ when its coverage is $0.8$, and $0.12$, $0.27$, $0.47$ and $0.67$ when it is $0.75$, $0.70$,
+$0.65$ and $0.60$. Nor do the flags measure $\delta$. If the claim holds, a certified day is flagged with probability at most
+$\delta+0.05(1-\delta)=14.5$\%: in at most $\delta$ of the pasts is the day's law under-covered, and a covered day is
+flagged with probability at most $0.05$. The share observed in the fourth run is 2\% in the median series and 10\% at
+most, which is consistent with $\delta=0.1$ and would be as consistent with a hundredth of it. Direct evidence on the
+probability in the claim exists only where the laws are known: on simulated series (Tables~\ref{tab:syn}
+and~\ref{tab:reversal}) and on pasts built from real weeks (Table~\ref{tab:pasts}); the third and fourth runs add
+coverage by calendar year and by quarter, units of several thousand scores.
+
+\section{Other experiments}\label{app:exp}
+
+In every table a width relative to split conformal is the mean over days of the rule's width over split conformal's on the
+same day.
+
+\paragraph{Rules.} All thresholds are one-sided upper thresholds on scores. \emph{Split conformal}
+takes the $\lceil(n+1)(1-\alpha)\rceil$-th smallest score. \emph{PAC} rules take the $k$-th smallest
+score with $k-1$ the $(1-\delta)$-quantile of $\mathrm{Bin}(n,1-\alpha)$, which is
+training-conditionally valid for i.i.d.\ data \citep{vovk2012}. \emph{NexCP} uses weights $0.9^{\rm
+lag}$ per period in the synthetic study and $0.99^{\rm age}$ per observation (last 20 days) on real
+data, with a unit-weight point at $+\infty$ \citep{barber2023}. \emph{ACI} \citep{gibbs2021} updates
+the level once per period, $\alpha_{t+1}=\alpha_t+\gamma(\alpha-\mathrm{err}_t)$, where
+$\mathrm{err}_t$ is the period's miscoverage and the base rule is a window of 5 periods (synthetic, $\gamma=0.05$)
+or 28 days (real, $\gamma=0.005b$). The \emph{Lepski window} (our implementation, in the spirit of \citealp{han2024})
+chooses among windows of $1,2,4,\dots$ periods and the whole past by a Goldenshluger--Lepski comparison of the KS distances
+between windows, and runs split conformal on the chosen one. \emph{WF} solves the water-filling equation by
+bisection with the two-sided constant of Theorem~\ref{thm:cert} (Bernstein branch) and period-level weights;
+the supplementary notes repeat it with the constant of Theorem~\ref{thm:main} and with costs at the threshold.
+\emph{SD-WF} uses $\ell=\lfloor J/2\rfloor$, so that the horizon of Definition~\ref{def:sd} is half the history,
+the grid $\Gamma=\{10^{-6}\cdot2^{k/2}:k=0,\dots,40\}$, $\delta/2$ for the rate estimate and
+$\delta/(2\lvert\Gamma\rvert)$ per grid value (Section~\ref{sec:sd}); on real data it uses the
+Hoeffding branch with period-level costs (Remark~\ref{rem:period}). \emph{SD-WF+} uses $\kappa_-^2$ of
+Proposition~\ref{prop:onesided}, the anchored grid of Corollary~\ref{cor:sdplus} (ratio $\sqrt2$, 40 values) and the
+two-sample radius $r_\ell$, with the grid sizes $Q$ in $r_\ell$ and $\omega_\ell$ chosen on a fixed logarithmic grid to
+minimise each.
+
+\paragraph{Synthetic study.} Scores are $N(m_j,1)$, i.i.d.\ within a period, with $J=100$ periods of
+$b=1000$ and the target period $101$; conditional coverage is $\Phi(\hat q-m_{101})$. Each scenario
+has 500 independent pasts. WF with known costs uses
+$c_j=2\Phi(\lvert m_j-m_{101}\rvert/2)-1$, the exact KS distance.
+
+\begin{table*}[h]
+\centering\footnotesize
+\caption{\textbf{Synthetic drift.} Failure rate (\%; share of 500 pasts whose threshold has conditional coverage below
+$0.9$, then below $0.89$) and median excess of the threshold over the true $0.9$-quantile (standard deviations); Gaussian
+scores, $J=100$ periods of $b=1000$. Bold: the first rate exceeds 15\%, over three standard errors above $\delta=0.1$:
+not valid. Steady: mean $0.005j$. Oscillating: $0.25\sin(2\pi j/20)$. Random walk: steps $N(0,0.01^2)$. Late break: a
+shift of $0.3$ in the target period only. $\infty$: vacuous, correctly. 5 periods: calibrated on the last five.}
+\label{tab:syn}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{No drift} & \multicolumn{2}{c}{Steady} & \multicolumn{2}{c}{Oscillating}
+& \multicolumn{2}{c}{Random walk} & \multicolumn{2}{c}{Late break}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Rule & fail & excess & fail & excess & fail & excess & fail & excess & fail & excess\\
+\midrule
+\tabinput{tab_syn_body}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Costs at the threshold.} Theorem~\ref{thm:main} asks for the displacement at the target's quantile, not for the
+distance between whole laws. Rerun with that cost and with the theorem's own constant, on 500 new pasts per scenario and
+in an independent implementation, WF's margin under steady drift falls from $0.018$ to $0.011$ and the rule stays
+valid (it fails in at most $1.4$\% of pasts); the supplementary notes have the table, and a break in the target period
+that a user states.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\textwidth]{fig_rates.pdf}
+\vspace{-0.6em}
+\caption{\textbf{Certification adapts to the drift rate only under steady drift, at a price $M^{1/3}$.} Mean
+over-coverage against the per-period KS drift rate (Gaussian location drift, $J=200$ periods of $b=5000$, 60 pasts per
+point); no plotted rule failed in any past. Open marker: vacuous. Dashed: the two-point lower bound at the same known
+rate (Theorem~\ref{thm:count}(b)). PAC split, not shown, failed in 58\% of pasts at the smallest rate and in all once
+$\Delta\ge5\cdot10^{-5}$.}
+\label{fig:rates}
+\end{figure}
+
+\paragraph{Worst-case family.} With laws $F^{g_j}$, $g_j=j\Delta$, $J=100$, $b=1000$ and 150 pasts
+per rate, the over-coverage of WF with the known rate has fitted log--log slope $0.323$ over
+$\Delta\in[1.6\cdot10^{-5},2.6\cdot10^{-4}]$ (theory $1/3$). On the least-favourable pair of Theorem~\ref{thm:sdlb}(b), the
+linear world and its $M$-fold acceleration over the last $m$ periods, SD-WF and SD-WF+ failed in none of 300 pasts in
+either world, for $M\in\{2,4\}$ and two rates.
+
+\paragraph{The guard and its horizon.} On the pasts of Table~\ref{tab:syn} no guard fires without drift, under steady drift
+or under a random walk, and none can see a break in the target period alone. Under the oscillation, where SD-WF+ alone fails
+in every past, the guard on the periods that carry weight ($c=1$, a median of nine periods) abstains in only 18\% of pasts,
+because over nine periods the oscillation looks like a drift in one direction; at $c=4$ it abstains in all 500. We chose
+$c=4$ for that reason, so its success on this scenario is not an independent test.
+
+\paragraph{Drift that reverses (Table~\ref{tab:reversal}).} Steady drift, local or not, excludes a law that moves away and
+comes back within the periods that carry weight: the two halves of the diagnostic past then look alike, the rate bound is
+small, and the rule pools days whose laws differ. We run SD-WF+ with days as observations at the plug-in dispersion on
+pasts of ELEC2's size whose daily mean follows $A\sin(2\pi j/T)$. At amplitude $0.5$ or $1$, reversals over 100 to 400
+days defeat it in 15--32\% of pasts with a random phase, and in every past at amplitude $0.5$ over 100 days when the target
+sits at the peak. The guard catches the slow reversals (it fires in 82--100\% of pasts at $T=400$ and lets no failure
+through) but never fires at $T=20$ or $100$. The alarm, a sub-Gaussian version of the guard outside the certificates'
+assumptions, fires in every past of these three worlds, lets no failure through, and never fires without drift or under
+steady drift. Run day by day as on the real series, amplitude $0.5$ over 100 days makes 25--29\% of each simulated series'
+certified days invalid, while their mean coverage ($0.86$--$0.87$) and adjusted flags (4.6--6.8\%) pass the pre-specified
+checks on two of four series; the alarm fires on every certified day.
+
+\begin{table}[h]
+\centering\small
+\caption{Drift that reverses, at the size of ELEC2 ($\alpha=0.2$, $\delta=0.1$, $M=2$; 909 days of 48 scores, day shocks of
+dispersion $2.7$; 200 pasts per row). Daily mean: none, steady ($c\,j$), or $A\sin(2\pi j/T)$ with a random phase or with the
+target day at the peak. For the pipeline with days as observations: share of pasts certified (\%), failure rates (\%,
+coverage of the target day given the past below $0.8$\,/\,below $0.79$), share of pasts in which the guard and the alarm
+($c=4$) fire, and the failures that each lets through.}
+\label{tab:reversal}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & & & & & \multicolumn{2}{c}{failures let through}\\
+\cmidrule(l){7-8}
+Daily mean & phase & certified & fail & guard & alarm & guard & alarm\\
+\midrule
+\tabinput{tab_reversal_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Learned-similarity rules, and the pasts they select (Figure~\ref{fig:past})}\label{app:learned}
+
+Figure~\ref{fig:past} shows, for one prediction, the weight each rule puts on each past day; Table~\ref{tab:pastseries}
+repeats the measurement on eight series. Series and days were picked by a rule, not by eye: the client series of Run~S,
+in file order, that have a bad day, at least 740 days into their scores, on which both the pooled certificate and the
+certificate given the state were issued, and of each its last such day. The figure shows the
+first (client column 3, day 1{,}059). Every rule is given the same days before the prediction, the longest window of the
+two certificates rounded up to 30 days (540 for the figure). \emph{Split conformal} weights every past score equally and
+\emph{NexCP} by $0.99^{\rm age}$ over the last 20 days, as in our runs. \emph{HopCPT} \citep{auer2023hopcpt} is our
+re-implementation: a linear encoder of each hour's context, the forecaster's five features and its forecast (the context
+of the released configuration), a Hopfield retrieval over the memory of those days' scores, trained on the series'
+earlier hours by the squared error between the retrieved and the realised score; the weights are the target's retrieval
+weights. \emph{DistMatch} \citep{menadjiev2026} is our re-implementation of the released code: windows of 100 scores,
+matched by the Kolmogorov--Smirnov statistic, ten trees on bags of 90\%, and a quantile forest in the leaf the query
+reaches; a past score's weight is its weight in that forest, averaged over the trees. Its picture depends on the match
+threshold: at the released configuration's $0.1$, used in the figure, the query reaches leaves of about two thousand
+windows; at $0.5$ every window matches the first pivot and the leaf is the whole past (the table's last row).
+\emph{Ours} are the weights of Corollary~\ref{cor:window}(b) and of Theorem~\ref{thm:state}, as the rule file of Run~S
+computes them (for the figure: 186 days at level $0.861$ for a promise of $0.8$, and 102 of the 104
+days in the target's state at level $0.784$ for a promise of $0.6$).
+
+The \emph{effective number of scores} is $1/\sum_jp_j^2$ for the weight shares $p_j$ of single scores, the unit every
+rule shares. Across the eight series the
+certificate's effective sample is set by its stated costs and hardly moves; that of the learned rules varies by a factor
+of nine (HopCPT) and thirty (DistMatch).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{What past each rule uses, on eight series} (median; range): effective number of scores, and share of the
+weight on days older than the pooled certificate's window (173 to 201 days; 450 to 540 days shown).}
+\label{tab:pastseries}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rule & effective scores & weight older than the window\\
+\midrule
+\tabinput{tab_past_series_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+We do not report the coverage of
+learned-similarity methods (KOWCPI \citep{lee2025kowcpi}, SPCI \citep{xu2023spci}, HopCPT, DistMatch and EnbPI
+\citep{xu2021enbpi}). None claims a calibration-conditional guarantee, so they are not competitors for the claim studied
+here; and our re-implementations for a one-sided threshold, run under this paper's protocol and not at their authors'
+settings, did not reproduce the published behaviour of all of them, so their coverage would describe our code and not
+the methods.
+
+\paragraph{Compute.} Everything ran on CPUs, in under seven CPU-hours: about one for the paper's own rules, two for this
+appendix's analyses, under three for the pre-specified runs and one for what was computed after them.
+
+\section{The closest prior work, side by side}\label{app:prior}
+
+Table~\ref{tab:prior} sets out the comparison of Section~\ref{sec:related} in detail, from the versions cited (arXiv v1 of \citealp{han2024}, v2 of \citealp{liang2026}, v1 of
+\citealp{halkiewicz2026}).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Four results on windows under drift.} ``cov'' is the coverage of the deployed threshold given the
+calibration data, except in the third column, where it is marginal.}
+\label{tab:prior}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}@{}}
+\toprule
+& \citet{han2024} & \citet{liang2026} & \citet{halkiewicz2026} & This paper\\
+\midrule
+Bounded & $\lvert\mathrm{cov}-(1-\alpha)\rvert$, with probability $1-\delta$ &
+$\sum_{t\le T}\EE\lvert\mathrm{cov}_t-(1-\alpha)\rvert$ & $\lvert\PP(\text{cover})-(1-\alpha)\rvert$, marginal &
+$\PP(\mathrm{cov}<1-\alpha)\le\delta$, and the over-coverage\\\addlinespace[2pt]
+Data & independent & independent & $\alpha$-mixing, locally stationary & periods as martingale increments, dispersion
+$\phi$ within a period\\\addlinespace[2pt]
+Drift & Kolmogorov distance to the target, largest in the window & cumulative Kolmogorov (or total-variation) budget
+over $T$ steps; change points & H\"older-$\beta$ in rescaled time, in sup norm & displacement at the target's
+threshold, on weighted average\\\addlinespace[2pt]
+Unknown drift & adaptive window, oracle inequality & adaptive, by drift detection & window by cross-validation of an
+interval score & not certifiable from data (Theorem~\ref{thm:res}); adaptive under steady drift at a price $M^{1/3}$
+(Theorems~\ref{thm:sd}--\ref{thm:sdlb})\\\addlinespace[2pt]
+Lower bound & none & minimax regret, $\sqrt T+\mathrm{KS}_T^{1/3}T^{2/3}$ & two-point, rate $T^{-\beta/(2\beta+1)}$ &
+two-point, binding at the stationary world (Theorem~\ref{thm:count}(b)); for learning, Theorems~\ref{thm:res}
+and~\ref{thm:sdlb}\\\addlinespace[2pt]
+Role of $\alpha$ & in the stochastic term, $\sqrt{\alpha(1-\alpha)/B}$ & not explicit & not explicit & margin
+$(\alpha\Delta)^{1/3}$, window $(\alpha/\Delta^2)^{1/3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At a drift of $\Delta$ per step the first three rates are the same per step: $\Delta^{1/3}$ in \citet{han2024};
+$\mathrm{KS}_T=T\Delta$ gives regret $T\Delta^{1/3}$ in \citet{liang2026}; and $\beta=1$ with $\Delta\asymp1/T$ gives
+$T^{-1/3}$ in \citet{halkiewicz2026}. Our margin has the same exponent, and balancing the $\alpha$-dependent stochastic
+term of \citet{han2024} against their drift term gives the same $(\alpha\Delta)^{1/3}$; the rate is not what is new here. What is new
+is the direction of the claim and what follows from it. The first three results bound a two-sided error, and for a
+two-sided error an unknown drift is no obstacle: the window can be chosen from the data and the oracle rate is kept.
+None of them certifies coverage of at least $1-\alpha$; \citet{halkiewicz2026} notes that widening the interval by the
+error bound would require constants that are not known. Theorems~\ref{thm:count}(b) and~\ref{thm:res} show that this is not
+an accident of technique: a rule valid over a class of drifts pays that class's worst-case margin at the stationary world,
+and costs cannot be learned without an axiom. The other additions are those the claim needs on real series: costs at a threshold and on
+average, periods of dependent scores with dispersion priced exactly (Proposition~\ref{prop:displb}), and the separation
+of the past's displacement from the target's own (Theorem~\ref{thm:main}(ii)).
+

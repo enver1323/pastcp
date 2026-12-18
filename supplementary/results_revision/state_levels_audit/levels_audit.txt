@@ -1,0 +1,17 @@
+Run S: {'qualify': 168, 'certified': 137465, 'share_good': 0.9286208292567727, 'days_good': 110101, 'promise_good': 0.8, 'cov_good': 0.8958030153222949, 'margin_good': 0.09580301532229495, 'below_good': (0, 168), 'daysbelow_good': 0.15674698685752173, 'share_bad': 0.9265045510120907, 'days_bad': 27280, 'promise_bad': 0.8, 'cov_bad': 0.8399360487536657, 'margin_bad': 0.039936048753665646, 'below_bad': (3, 167), 'daysbelow_bad': 0.3119868035190616}
+Run S withheld: {'qualify': 165, 'certified': 110168, 'share_good': 0.9434762816823987, 'days_good': 109848, 'promise_good': 0.8, 'cov_good': 0.8957693767751803, 'margin_good': 0.0957693767751802, 'below_good': (0, 165), 'daysbelow_good': 0.15684400262180467, 'share_bad': 0.0, 'days_bad': 0, 'promise_bad': nan, 'cov_bad': nan, 'margin_bad': nan, 'below_bad': (0, 0), 'daysbelow_bad': nan}
+levels per state: {'qualify': 309, 'certified': 130761, 'share_good': 0.5269089236430543, 'days_good': 114550, 'promise_good': 0.8, 'cov_good': 0.8944841924487122, 'margin_good': 0.09477882361414226, 'below_good': (0, 301), 'daysbelow_good': 0.16501964207769532, 'share_bad': 0.29422385963632386, 'days_bad': 16132, 'promise_bad': 0.7, 'cov_bad': 0.8061952393999505, 'margin_bad': 0.13191120766179024, 'below_bad': (2, 183), 'daysbelow_bad': 0.15441358789982643}
+qualify under both 167, only levels per state 142, only Run S 1
+Run S stated label gap, median: qualifying under Run S 0.050; not qualifying under Run S 0.100; infinite gap (no certificate possible) in 0 series
+stated phi, median: qualifying under Run S 2.55; not 2.90
+stated alpha after a bad day, series: {0.25: 43, 0.3: 186, 0.35: 65, 0.4: 12, nan: 5}
+stated alpha after a good day, series: {0.2: 309, 0.25: 1, 0.3: 1}
+good-state days 0-180 days after the burn-in: levels per state certifies 10%, Run S 50%
+good-state days 180-365 days after the burn-in: levels per state certifies 65%, Run S 50%
+good-state days 365-10000 days after the burn-in: levels per state certifies 63%, Run S 50%
+cycle term |.| under state weights: median 0.0004, 99th pct 0.0075, max 0.0207; under age weights: median 0.0001, 99th pct 0.0005; largest ratio to the water level 0.158 (99th pct 0.063)
+share of bad days by weekday (place in the week, pooled): {0: 0.188, 1: 0.194, 2: 0.244, 3: 0.214, 4: 0.197, 5: 0.186, 6: 0.187}
+sim ('as stated', 'good', np.float64(0.8), np.float64(0.533), np.float64(0.0), np.float64(0.8541423023725482), np.float64(0.04033588532192017), np.float64(0.0), np.float64(0.8842963751329778))
+sim ('as stated', 'bad', np.float64(0.75), np.float64(0.4725), np.float64(0.0), np.float64(0.8530425383175786), np.float64(0.08401524900270108), np.float64(1.0), np.float64(0.6830044872674981))
+sim ('inputs broken', 'good', np.float64(0.8), np.float64(0.533), np.float64(0.057), np.float64(0.8164679947658646), np.float64(-0.004943806233107473), np.float64(0.0005), np.float64(0.8515934452321648))
+sim ('inputs broken', 'bad', np.float64(0.75), np.float64(0.4725), np.float64(0.021), np.float64(0.78663757868752), np.float64(0.0012453297477254216), np.float64(1.0), np.float64(0.6590996138179142))

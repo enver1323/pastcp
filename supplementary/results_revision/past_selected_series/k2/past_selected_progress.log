@@ -1,0 +1,2 @@
+0.1 {'leaf_pairs': [3581, 133, 3494, 3602, 3446, 3322, 3416, 3085, 3485, 2905], 'distinct_scores_with_weight': 4263, 'seconds': 11.6}
+0.5 {'leaf_pairs': [11016, 11016, 11016, 11016, 11016, 11016, 11016, 11016, 11016, 11016], 'distinct_scores_with_weight': 11818, 'seconds': 14.4}

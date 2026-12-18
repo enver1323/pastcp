@@ -1,0 +1,34 @@
+qualifying: pooled 310, offset_lo 310, offset_hi 310, state 294, runS 168
+common to the four new rules: 294
+pooled: {'series': 294, 'days': 213440, 'good_share': np.float64(0.8246699909162947), 'good_promise': np.float64(0.8), 'good_cov': np.float64(0.8790165875484102), 'good_med': np.float64(0.07858686522454505), 'good_p5': np.float64(0.06481180627438744), 'good_below': 0, 'good_sig': 0, 'good_n': 294, 'bad_share': np.float64(0.8215754082612873), 'bad_promise': np.float64(0.8), 'bad_cov': np.float64(0.8091593909688282), 'bad_med': np.float64(0.011716804511278153), 'bad_p5': np.float64(-0.0272135143559144), 'bad_below': 82, 'bad_sig': 13, 'bad_n': 293}
+offset_lo: {'series': 294, 'days': 213440, 'good_share': np.float64(0.8246699909162947), 'good_promise': np.float64(0.8), 'good_cov': np.float64(0.8790165875484102), 'good_med': np.float64(0.0789070233877579), 'good_p5': np.float64(0.06486227528671759), 'good_below': 0, 'good_sig': 0, 'good_n': 294, 'bad_share': np.float64(0.8215754082612873), 'bad_promise': np.float64(0.73), 'bad_cov': np.float64(0.8091593909688282), 'bad_med': np.float64(0.08699325675675676), 'bad_p5': np.float64(0.0250433353077368), 'bad_below': 2, 'bad_sig': 1, 'bad_n': 293}
+offset_hi: {'series': 294, 'days': 194517, 'good_share': np.float64(0.8246554956417541), 'good_promise': np.float64(0.8), 'good_cov': np.float64(0.8791702158793958), 'good_med': np.float64(0.07867623659003828), 'good_p5': np.float64(0.06486227528671759), 'good_below': 0, 'good_sig': 0, 'good_n': 294, 'bad_share': np.float64(0.4580787704130644), 'bad_promise': np.float64(0.8), 'bad_cov': np.float64(0.8698656973115798), 'bad_med': np.float64(0.06975714569536419), 'bad_p5': np.float64(0.02572718351864879), 'bad_below': 1, 'bad_sig': 1, 'bad_n': 163}
+state: {'series': 294, 'days': 123588, 'good_share': np.float64(0.5496028294775903), 'good_promise': np.float64(0.8), 'good_cov': np.float64(0.8973153880419876), 'good_med': np.float64(0.10074785384615381), 'good_p5': np.float64(0.0827639879296989), 'good_below': 0, 'good_sig': 0, 'good_n': 293, 'bad_share': np.float64(0.18904899135446687), 'bad_promise': np.float64(0.6), 'bad_cov': np.float64(0.7721968076219512), 'bad_med': np.float64(0.14874571464946532), 'bad_p5': np.float64(0.07916908449248124), 'bad_below': 1, 'bad_sig': 0, 'bad_n': 118}
+runS: {'series': 156, 'days': 127008, 'good_share': np.float64(0.9246253959322218), 'good_promise': np.float64(0.8), 'good_cov': np.float64(0.8961660134670881), 'good_med': np.float64(0.09910406635694245), 'good_p5': np.float64(0.07332220464766795), 'good_below': 0, 'good_sig': 0, 'good_n': 156, 'bad_share': np.float64(0.9221003192309104), 'bad_promise': np.float64(0.8), 'bad_cov': np.float64(0.8391131734978113), 'bad_med': np.float64(0.04122284023668634), 'bad_p5': np.float64(0.008179518725842952), 'bad_below': 3, 'bad_sig': 1, 'bad_n': 155}
+offset after a bad day: stated median 0.07 (IQR 0.05-0.10); realised over the whole evaluation median 0.054; exceeded on 32% of 309 series and in 30% of 2420 series-quarters; by more than 0.03 in 13%
+Run S's label gap: qualifying with the label (Run S) 168, without (pooled) 310
+bad days certified by both pooled and state rules: 9795; coverage pooled 0.794, state 0.773
+cycle term, state rule after a good day: median |.| 0.0004, 99th pct 0.0040; paid e_cyc median 0.0032; |cycle| above e_cyc on 0.0% of days, above e + e_cyc on 0.0%
+cycle term, state rule after a bad day: median |.| 0.0012, 99th pct 0.0109; paid e_cyc median 0.0102; |cycle| above e_cyc on 0.0% of days, above e + e_cyc on 0.0%
+stated cycle amplitude g: median 0.045, IQR 0.035-0.055
+pooled rule's paid cycle allowance: median 0.0007
+sufficiency table:
+  rule state                           feature   days  margin     lo     hi
+ state  good    first good day after a bad one  15905   0.085  0.083  0.088
+ state  good                   2--3 days after  23590   0.095  0.093  0.097
+ state  good                   4--7 days after  28634   0.093  0.091  0.094
+ state  good                  8--30 days after  41056   0.108  0.106  0.110
+ state  good                over 30 days after   4563   0.156  0.142  0.168
+ state  good place in the week: range of means 113748   0.019    NaN    NaN
+ state   bad                     first bad day   5905   0.161  0.154  0.168
+ state   bad  second or later bad day in a row   3935   0.130  0.118  0.139
+ state   bad place in the week: range of means   9840   0.039    NaN    NaN
+pooled  good    first good day after a bad one  28908   0.060  0.059  0.062
+pooled  good                   2--3 days after  41453   0.072  0.071  0.073
+pooled  good                   4--7 days after  47098   0.071  0.070  0.072
+pooled  good                  8--30 days after  57698   0.094  0.093  0.096
+pooled  good                over 30 days after   4723   0.149  0.136  0.165
+pooled  good place in the week: range of means 179880   0.025    NaN    NaN
+pooled   bad                     first bad day  28894   0.023  0.021  0.025
+pooled   bad  second or later bad day in a row  16207  -0.014 -0.019 -0.010
+pooled   bad place in the week: range of means  45101   0.033    NaN    NaN

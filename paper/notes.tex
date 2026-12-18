@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[round]{natbib}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\externaldocument{main}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+% everything numbered here carries the prefix N, so that plain numbers are the paper's
+\renewcommand{\thesection}{N\arabic{section}}
+\renewcommand{\thetheorem}{N\arabic{theorem}}
+\renewcommand{\theproposition}{N\arabic{proposition}}
+\renewcommand{\thecorollary}{N\arabic{corollary}}
+\renewcommand{\thelemma}{N\arabic{lemma}}
+\renewcommand{\thedefinition}{N\arabic{definition}}
+\renewcommand{\theremark}{N\arabic{remark}}
+\renewcommand{\thetable}{N\arabic{table}}
+\renewcommand{\thefigure}{N\arabic{figure}}
+\renewcommand{\theequation}{N\arabic{equation}}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\SD}{\mathrm{SD}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Dhat}{\widehat D}
+\newcommand{\Dbar}{\bar\Delta}
+\newcommand{\Fs}{F_\star}
+\newcommand{\us}{u_\star}
+\makeatletter\def\tabinput#1{\@@input #1.tex }\makeatother
+
+\title{Supplementary notes to ``What Past Do We Need? Certifying Calibration-Conditional Coverage for Drifting Time Series''}
+\author{Anonymous Authors}
+\date{}
+\begin{document}
+\maketitle
+\input{sec_notes.tex}
+\input{refs.tex}
+\end{document}

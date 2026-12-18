@@ -1,0 +1,4 @@
+window_days,dispersion,mean_cost,noise,radius,margin,fail_pct,median_coverage,margin_needed_by_90pct
+28,1.69,0.004,0.0546,Bernstein,0.0587,0.1,0.8563,0.0258
+56,1.69,0.0079,0.0378,Bernstein,0.0456,0.25,0.8388,0.024
+112,1.69,0.0153,0.0266,Bernstein,0.0419,0.25,0.8282,0.0263

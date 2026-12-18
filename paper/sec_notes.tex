@@ -1,0 +1,633 @@
+These notes hold analyses that earlier versions of the paper carried in its appendix and that no claim of the paper
+rests on. They are kept so that nothing computed is lost. Theorems, tables and sections numbered without the prefix N are
+the paper's; the code and outputs named here are in the supplement.
+
+\section{A second axiom: relative magnitudes}\label{n:rm}
+
+\label{sec:rm}
+
+Steady drift (Section~\ref{sec:sd}) lets a rule pool. A weaker axiom, that of sensitivity analysis for parallel trends
+\citep{rambachan2023}, certifies without pooling, and also certifies states never visited. The model is the period
+model with \emph{groups} in place of periods: observed groups $v\in\mathcal V$ (periods, or cells of a state space),
+each with $b$ i.i.d.\ scores from a continuous law $F_v$ with survival function $S_v$, independent across groups, and an
+unobserved target group with survival function $S_\star$. Fix a reference group $v_0$ and a set $\mathcal E$ of observed
+pairs of groups; let $D$ be the largest distance between the upper tails of the laws of a pair in $\mathcal E$ and
+$D_\star$ that between the reference group and the target (defined below). The class $\RM(M)$ holds the worlds with
+$D_\star\le M\,D$: \emph{the unseen step is at most $M$ times the largest observed one}. For the next period the groups
+are the last periods and $\mathcal E$ the adjacent pairs; for a \emph{first visit} they are cells of a state space, the
+target a cell with no data and $v_0$ its nearest observed cell. The rule takes the reference group's quantile at the
+tail level $\alpha-\hat m(M)$, $\hat m(M)=r_b+M(\widehat D+2r_b)$, with $\widehat D$ the empirical $D$ and
+$r_b\approx\sqrt{6\alpha\Lambda/b}$ a sampling radius with a logarithmic $\Lambda$.
+
+\begin{theorem}[Relative-magnitude certificate]\label{thm:rm}
+In every world, with probability at least $1-\delta$, simultaneously for all $M\ge0$ with the world in $\RM(M)$:
+(i) the threshold covers the target with probability at least $1-\alpha$; (ii) if $\hat m(M)<\alpha$, the
+over-coverage is at most $2\hat m(M)+1/b$; (iii) $\hat m(M)\le r_b+M(D^++4r_b)$, with $D^+$ the tail drift over
+$\mathcal E$ at level $2\alpha+2r_b$. The rule is finite exactly for $M$ below the \emph{breakdown value}
+$\widehat M^\ast=(\alpha-r_b)/(\widehat D+2r_b)$.
+\end{theorem}
+
+A matching lower bound (Proposition~\ref{prop:rm}) puts the certified and the necessary margins at order
+$MD+(1+M)\sqrt{\alpha/b}$: more groups do not help, a larger reference group does. For a first visit the rule certifies
+a regime that has never occurred. Relative magnitudes certify, but never pool. Note that the axiom is stated on the
+upper tail only, in the spirit of Assumption~\ref{as:budget}.
+
+\begin{lemma}[Tail deviation]\label{lem:tail}
+Let $\widehat S$ be the empirical survival function of $b$ i.i.d.\ draws from a continuous law with
+survival function $S$. For $s_0\in(0,1]$, an integer $Q\ge1$ and $x>0$, with probability at least
+$1-2Qe^{-x}$, $\sup_{u:S(u)\le s_0}\lvert\widehat S(u)-S(u)\rvert\le\sqrt{2s_0x/b}+x/(3b)+s_0/Q$.
+\end{lemma}
+
+\begin{proof}
+Take $t_k$ with $S(t_k)=ks_0/Q$, $k=1,\dots,Q$. Bernstein's inequality and a union bound give
+$\lvert\widehat S(t_k)-S(t_k)\rvert\le\sqrt{2s_0x/b}+x/(3b)$ for all $k$; both functions are
+monotone and consecutive grid values of $S$ differ by $s_0/Q$.
+\end{proof}
+
+\paragraph{Theorem~\ref{thm:rm}: definitions.} The \emph{tail drift} between two survival functions is
+$d_s(S,S')=\sup\{\lvert S(u)-S'(u)\rvert:\max(S(u),S'(u))\le s\}$; $D=\max_{(v,v')\in\mathcal E}d_{2\alpha}(S_v,S_{v'})$ and
+$D_\star=d_{2\alpha}(S_{v_0},S_\star)$. With $Q=\lceil\sqrt{3\alpha b}\,\rceil$ and
+$\Lambda=\log(2\lvert\mathcal V\rvert Q/\delta)$, the radius is $r_b=\sqrt{6\alpha\Lambda/b}+\Lambda/(3b)+\sqrt{3\alpha/b}$,
+assumed below $\alpha/2$. $\widehat D$ is the empirical tail drift over $\mathcal E$ on the region where both empirical
+tails are at most $2\alpha+r_b$, $\hat m(M)=r_b+M(\widehat D+2r_b)$, and
+$\hat q_M=\inf\{u:\widehat S_{v_0}(u)\le\alpha-\hat m(M)\}$ if $\hat m(M)<\alpha$, else $+\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rm}]
+By Lemma~\ref{lem:tail} with $s_0=3\alpha$, $x=\Lambda$ and a union bound over the $\lvert\mathcal V\rvert$
+groups, the event $E$ that $\sup_{u:S_v(u)\le3\alpha}\lvert\widehat S_v(u)-S_v(u)\rvert\le r_b$
+for every group has probability at least $1-\delta$. Work on $E$, fix $M$ with $\hat m=\hat m(M)<\alpha$
+and write $\hat q=\hat q_M$.
+
+\emph{$D\le\Dhat+2r_b$.} If $\max(S_v,S_{v'})(u)\le2\alpha$ then both empirical tails at $u$ are
+at most $2\alpha+r_b$, so $u$ is in the empirical region and
+$\lvert S_v-S_{v'}\rvert(u)\le\Dhat+2r_b$.
+
+\emph{$S_{v_0}(\hat q)\le\alpha-\hat m+r_b$.} Otherwise pick $u'\ge\hat q$ with
+$S_{v_0}(u')=\min(S_{v_0}(\hat q),3\alpha)>\alpha-\hat m+r_b$; then $\widehat S_{v_0}(u')>\alpha-\hat m$,
+contradicting $\widehat S_{v_0}(u')\le\widehat S_{v_0}(\hat q)\le\alpha-\hat m$.
+
+\emph{(i).} If $S_\star(\hat q)\le2\alpha$, then $\hat q$ lies in the region defining $D_\star$, so
+$S_\star(\hat q)\le S_{v_0}(\hat q)+MD\le\alpha-\hat m+r_b+M(\Dhat+2r_b)=\alpha$. If instead
+$S_\star(\hat q)>2\alpha$, pick $u'\ge\hat q$ with $S_\star(u')=2\alpha$; then $S_{v_0}(u')\le\alpha$, so
+$D_\star\ge\alpha$, contradicting $D_\star\le M(\Dhat+2r_b)<\alpha$.
+
+\emph{(ii).} With no ties, $\widehat S_{v_0}(\hat q)>\alpha-\hat m-1/b$, hence
+$S_\star(\hat q)\ge S_{v_0}(\hat q)-MD\ge\widehat S_{v_0}(\hat q)-r_b-MD>\alpha-2\hat m-1/b$.
+
+\emph{(iii).} A point of the empirical region has both true tails at most $2\alpha+2r_b$
+(otherwise take $u'\ge u$ with $S_v(u')=\min(S_v(u),3\alpha)$ and use $r_b<\alpha/2$), so
+$\Dhat\le D^++2r_b$. The breakdown value solves $\hat m(M)=\alpha$.
+\end{proof}
+
+\begin{proposition}[Lower bounds]\label{prop:rm}
+Suppose $v_0$ lies in some pair of $\mathcal E$. (a) If $(1+M)\tau_b\le\alpha/2$, every rule honest
+over $\RM(M)$ over-covers by $\tfrac23(1+M)\tau_b$ at the stationary world with probability
+$\tfrac12-\delta$, however many groups are observed. (b) If $MD_0\le\alpha/2$, at a world whose
+observed drift is $D_0$ it over-covers by $\tfrac23MD_0$ with probability $1-\delta$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rm}]
+By Lemma~\ref{lem:family}(d), $d_{2\alpha}(S^g,S^{g'})=\lvert g-g'\rvert$ when $\max(g,g')\le\alpha$.
+(a) Let $(v_0,v)\in\mathcal E$ and let $P_1$ agree with the stationary world except $F_{v_0}=F^{\tau_b}$ and
+$F_\star=F^{(1+M)\tau_b}$. Then $D=\tau_b$ and $D_\star=M\tau_b$, so $P_1\in\RM(M)$; the pasts differ
+only in the $b$ scores of group $v_0$, with divergence at most $\tfrac12$; conclude as in
+Theorem~\ref{thm:count}(b). (b) Let some pair have drift $D_0$ while $F_{v_0}$ is uniform; the world with the
+same past and $F_\star=F^{MD_0}$ is in $\RM(M)$, and the two pasts are identical.
+\end{proof}
+
+\paragraph{Relative magnitudes (Table~\ref{tab:rm}).} Groups have $b=20{,}000$ scores. \emph{Next period}: five
+periods of $N(m_j,1)$ with $m\equiv0$ (stationary), $m_j=0.02j$ (steady) or a shift of $0.3$ at the
+target only. \emph{First visit}: five cells of $N(0,\sigma_a^2)$, $\sigma_a=1+0.05a$, adjacent cells
+compared, reference cell 5, and an unseen sixth cell with $\sigma_6=1.30$ (smooth) or $1.60$ (jump).
+The naive rule is split conformal on the reference group. A break at the target violates
+$\RM(1)$; the rule still covers there because its margin, about $3r_b\approx0.06$, exceeds
+the induced tail shift. At $\alpha=0.1$ with five groups the rule is non-vacuous when the observed
+drift is zero only if $b\ge7{,}322$ ($M=1$) or $b\ge21{,}052$ ($M=2$).
+
+\begin{table}[h]
+\centering\small
+\caption{Relative-magnitude rule (Theorem~\ref{thm:rm}), 200 pasts per row: failure rate (\%), mean
+coverage, median breakdown value $\widehat M^\ast$, and the naive rule's failure rate (\%) and mean
+coverage.}
+\label{tab:rm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Instance & scenario & $M$ & fail & cov. & $\widehat M^\ast$ & naive fail & naive cov.\\
+\midrule
+Next period & stationary & 1 & 0 & 0.969 & 1.66 & 55 & 0.900 \\
+Next period & stationary & 2 & 0 & $1$ (vacuous) & 1.65 & 53 & 0.900 \\
+Next period & steady drift & 1 & 0 & 0.972 & 1.53 & 94 & 0.897 \\
+Next period & steady drift & 2 & 0 & $1$ (vacuous) & 1.52 & 96 & 0.896 \\
+Next period & break at target & 1 & 0 & 0.942 & 1.65 & 100 & 0.837 \\
+Next period & break at target & 2 & 0 & $1$ (vacuous) & 1.65 & 100 & 0.837 \\
+First visit & smooth extrapolation & 1 & 0 & 0.974 & 1.38 & 100 & 0.891 \\
+First visit & smooth extrapolation & 2 & 0 & $1$ (vacuous) & 1.39 & 100 & 0.891 \\
+First visit & jump & 1 & 0 & 0.942 & 1.39 & 100 & 0.842 \\
+First visit & jump & 2 & 0 & $1$ (vacuous) & 1.39 & 100 & 0.842 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{A class with random walks}\label{n:walks}
+
+\paragraph{A class with random walks.} A class built for random walks lets the distance to the target grow like the square
+root of the lag. Tile the last $Kh$ periods into $K\ge2$ blocks of $h$, with average laws $\bar F_1,\dots,\bar F_K$, and put
+$c_h=3h/(2h^2+1)$ and $\sigma_h(P)^2=c_h(K-1)^{-1}\sum_i\norm{\bar F_{i+1}-\bar F_i}^2$; for a walk with steps of size $s$ on a
+family with $\norm{F^g-F^{g'}}=\lvert g-g'\rvert$, $\EE\,\sigma_h^2=s^2$. Let
+$\mathrm{SDiff}(M,h)=\{P:\norm{F_{J+1-k}-F_{J+1}}\le M\sigma_h(P)\sqrt k\ \text{for}\ k\le J\}$. A rule built as SD-WF+, with
+$\sigma_h$ bounded through the two-sample radius and costs $\bar S\sqrt{J+1-j}$, is honest over it by the proof of
+Corollary~\ref{cor:sdplus}. What such a rule must pay does not depend on its construction:
+
+\begin{proposition}[The unseen step under diffusion]\label{prop:unseen}
+For a world $P$ put $d_k=\norm{F_{J+1-k}-F_{J+1}}$ and $\varepsilon_P=\min\{\alpha/2,\min_k(M\sigma_h(P)\sqrt k-d_k)\}$. If
+$\varepsilon_P>0$, every rule honest over $\mathrm{SDiff}(M,h)$ satisfies
+$\PP_P\bigl(F_{J+1}(\hat q)\ge1-\alpha+\tfrac23\varepsilon_P\bigr)\ge1-\delta$.
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon\le\varepsilon_P$ and replace the target's law by $F'=F^\varepsilon\circ F_{J+1}$, with $F^\varepsilon$ of
+Lemma~\ref{lem:family}: $F'$ is a continuous CDF and $\norm{F'-F_{J+1}}=\norm{F^\varepsilon-F^0}=\varepsilon$. The past is
+unchanged, so $\sigma_h$ and the data's law are too, and every distance to the target grows by at most $\varepsilon$, so the
+moved world is in the class. An honest rule covers the moved target with probability $1-\delta$ under the same data law, that
+is, $F^\varepsilon(F_{J+1}(\hat q))\ge1-\alpha$, which by Lemma~\ref{lem:family}(b) means
+$F_{J+1}(\hat q)\ge p+\alpha\varepsilon/(\alpha+\varepsilon)\ge p+\tfrac23\varepsilon$.
+\end{proof}
+
+The class lets the next step be as large as $M\sigma_h(P)$, and no past rules it out. Steady drift bounds the next step by $M$
+times the observable rate, $0.004$ in the steady scenario of Table~\ref{tab:syn}; diffusion bounds it by $M\sigma_h$, $0.052$
+for the same past, above $\alpha/2$. So no rule honest over random walks of that visible size certifies that steady drift at
+$\alpha=0.1$ (a note in the supplement). Steady drift stays the paper's axiom; the diffusion class
+prices random walks.
+
+
+\section{A rare regime that drifts}\label{n:regime}
+
+\paragraph{A rare regime that drifts (Table~\ref{tab:regsim}).}\label{app:regimes} Regimes follow a two-state Markov chain,
+independent of the scores' innovations, with stay probability $0.995$ and stationary share $0.2$ for state 2, so
+Proposition~\ref{prop:cond} makes the guarantee conditional on the regime. Given the regime, the score is $|N(0,s^2)|$ with
+$s=1$ in state 1 and $s=2(1+0.3\,t/n)$ in state 2; $J=200$ periods of $b=500$ steps, 200 pasts per level. WF uses the
+Kolmogorov distance between each step's law and the target's as its cost; SD-WF per regime runs on the target regime's
+subsequence. Pooled rules over-cover the common regime and fail in every past in the rare one; per-regime split conformal
+\citep{vovk2005} removes the regime mismatch but not the drift and still fails in every past; SD-WF per regime abstains
+on the rare regime at $\alpha=0.1$ and certifies it without a failure at $0.2$; WF with regime- and time-aware costs fails
+in at most 0.5\% of pasts in either regime.
+
+\begin{table}[h]
+\centering\small
+\caption{Regime-conditional failure rate (\%, share of 200 pasts with conditional coverage below $1-\alpha$ in the target
+regime) and median excess of the threshold over the true quantile (in units of the target's scale). $\infty$: the rule
+declines to certify in every past; a superscript gives the share of pasts in which it certifies.}
+\label{tab:regsim}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{$\alpha=0.1$} & \multicolumn{4}{c}{$\alpha=0.2$}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{common} & \multicolumn{2}{c}{rare, drifting} & \multicolumn{2}{c}{common} & \multicolumn{2}{c}{rare, drifting}\\
+Rule & fail & excess & fail & excess & fail & excess & fail & excess\\
+\midrule
+\tabinput{tab_regime_sim_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Development: four series with scores as observations, and two pilot runs}\label{n:dev}
+
+\subsection{Scores as observations}
+
+\paragraph{Data and flags.} ELEC2 \citep{harries1999}: target \texttt{nswdemand}, features its lags
+1, 2, 48 and 336 and the lagged NSW price and Victoria demand; 48 half-hours a day. French spot
+prices 2016--2019 as released by \citet{zaffran2022}, with the provided features. Atlanta 2018 solar
+irradiance as released by \citet{xu2021enbpi}: lags 1 and 24, weather covariates and hour indicators. ETTm1
+\citep{zhou2021informer}: target oil temperature, features its lags 1, 2, 96 and
+672 and the six load series at lag 1; 96 quarter-hours a day. Ridge regression ($\lambda=1$, standardised
+features) is refitted each day on the last 28 days; evaluation starts 60 days after the first scores.
+A day is flagged if $\PP(\mathrm{Bin}(b,1-\alpha)\le k)<0.05$ for its number $k$ of covered scores. Misses are positively
+correlated within a day, which inflates the false-alarm rate of that test, so the adjusted flag replaces $b$ by
+$b_{\rm eff}=b(1-\varrho)/(1+\varrho)$ and $k$ by $k\,b_{\rm eff}/b$, with $\varrho$ the lag-one correlation of the rule's
+misses within days, pooled over days. The correction is a heuristic, exact for an AR(1) sequence: on simulated days with
+exact coverage and misses as correlated as split conformal's on the French prices ($\varrho=0.74$), the raw flag's
+false-alarm rate is 16--23\% and the adjusted flag's $1.8$--$4.6\%$. A rule certified at
+$\delta=0.1$ may fail on up to 10\% of days, so its adjusted flag rate can reach about 15\%.
+
+\begin{table*}[h]
+\centering\footnotesize
+\caption{The four development series with scores as observations, a model that Appendix~\ref{app:guardtest} rejects. Mean
+coverage, share of days flagged (\%, raw/adjusted), and width relative to split conformal.
+Days $\times$ scores: ELEC2 $849\times48$, ETTm1 $630\times96$, French prices $1366\times24$, solar $276\times24$. Top:
+$\alpha=0.1$, all days, except SD-WF and SD-WF+, which are scored on the days on which each returns a threshold; the paired
+comparisons in the text use the same days for every rule. Bottom: $\alpha=0.15$, the smallest of the levels $0.1$, $0.15$,
+$0.2$ at which SD-WF returns a threshold on three series, every rule on those days. Every rule sets one threshold per
+day.}
+\label{tab:real}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{ELEC2} & \multicolumn{3}{c}{ETTm1} & \multicolumn{3}{c}{French spot price} & \multicolumn{3}{c}{Atlanta solar}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Rule & cov. & flag & width & cov. & flag & width & cov. & flag & width & cov. & flag & width\\
+\midrule
+\tabinput{tab_real_body}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Reading Table~\ref{tab:real}.} Paired over the days SD-WF+ returns a threshold at $\alpha=0.1$, its daily raw
+flags are fewer than each of the seven other daily rules' in all 21 comparisons, significantly at $p<0.01$ in 16 by a
+moving-block bootstrap over blocks of 14 days. The advantage is the level, not the weights: run
+at the certified level $1-\alpha+\bar\mu$ on the same days, a 28-day window matches the certified rule within one point of
+adjusted flag rate and 4\% of width on every series. Online methods run through their authors' code on the same forecasts,
+which react to the same day's misses, can do better on this criterion: on the French prices
+at $\alpha=0.1$ SAOCP \citep{bhatnagar2023} is flagged on 2.4\% of days at $0.91$ times split conformal's width, against
+20.5\% (9.0\% adjusted) for split conformal and, on the 21\% of days on which it returns a threshold, 9.3\% (3.9\%) at
+$1.51$ for SD-WF+. These methods carry no calibration-conditional guarantee, but a once-per-day certificate does not
+dominate them.
+
+\paragraph{Development.} With one observation per day and no dispersion bound, a stationary stream is first certified
+after 10{,}701 days at $\alpha=0.1$ and 4{,}021 at $0.2$; the four series have 336 to 1{,}426 scored days, so no day is
+certified. With the plug-in dispersion and the label allowance the pipeline certifies 37\% of ELEC2's days at $\alpha=0.2$
+(median level $0.883$, coverage $0.884$) and no other development day. The four series were used to develop every part of
+the pipeline, so these shares confirm nothing.
+
+\paragraph{The first two runs.}\label{app:confirm2} Before the third run the pipeline met new data twice, each time once
+and under a protocol written before any score was computed (our own
+records, not public registrations), with three checks on every series and
+level with at least 30 certified days: mean coverage on the certified days at least $1-\alpha$, at most 5\% of them
+flagged, and the guard firing on at most 10\% of them. The \emph{first run}, on the half-hourly demand of Victoria
+\citep{hyndman2021}, one client of the UCI electricity data \citep{lai2018}, the German day-ahead price
+\citep{marcjasz2023} and one Alabama solar plant \citep{lai2018}, used the pipeline without the label allowance. Three
+series and levels qualified and passed, and the price and solar series had no certified day; but the previous day
+predicted more of a day's miss share than the certificates tolerate, which led to the label allowance, worked out on the
+development series. The pipeline amended with that allowance was then run once on the same four series, under a written
+amendment to the protocol; every day it certifies had been certified in the first run, so its checks are not
+independent of the first run's and we count it as part of the first run. The \emph{second run} used the pipeline as defined above on the last 1{,}096 days of the twelve PJM
+hourly load series and on four client columns drawn at random among those never used. At $\alpha=0.1$ it certifies no
+day; at $\alpha=0.2$ fourteen series qualify and pass, certifying 18--44\% of their days at coverage $0.886$--$0.920$.
+A further pre-specified expectation failed: with scores as observations the guard fires on more than half of the days in
+only 18 of 32 series and levels, so the rejection of scores as observations is not general. And, computed after that
+run, the previous day still predicts more of a day's miss share within labels than the median tolerated gap on thirteen
+of the fourteen series. In both runs the output passed and part of the model did not,
+which the third run was designed to test with inputs fixed in advance; the supplement holds both protocols and every
+output.
+
+
+\section{Run~L: further audits}\label{n:runl}
+
+\paragraph{Other rules on the certified days.} Split conformal at the rule's own level is flagged on $0$--$1.6\%$ of the
+certified days ($0$--$3.1\%$ at $0.9$) at $1.23$--$1.39$ ($1.20$--$1.27$) times the nominal width, against the rule's
+$1.20$--$1.38$ ($1.18$--$1.26$); DtACI, and ACI updated once a day, are flagged on $0.7$--$7.4\%$
+(after the run). By calendar year (computed after the run for the uncertified rules), split conformal at the nominal level is below it in 11 of 61 series-years at
+$\alpha=0.2$ and in 5 of 16 at $0.1$, by up to $0.021$ and beyond two standard errors only on Duquesne in 2014 and 2015;
+the 28-day window in 27 and 6, by up to $0.026$; the online rules, which sit within $0.01$ of the nominal level by
+construction, in half or more of the years; the certified rule, and split conformal at its level, in none. By quarter
+(90 days from the first evaluation day, at least 45 of them certified; after
+the run) the certified rule is below its level in none of 216 quarters at $\alpha=0.2$ (lowest $0.807$) and none of 52 at
+$\alpha=0.1$ ($0.909$), as are split conformal and a 28-day window at the rule's level; at the nominal level split
+conformal is below it in 72 and 18 quarters, the 28-day window in 98 and 24, and the online rules in 100--123 and
+24--27.
+
+\paragraph{A certificate in hand, and where the history goes (computed after the run).} From its first certificate on,
+the rule certifies 92--100\% of the days at $\alpha=0.2$ (78\% on Duke OH/KY) and, at $\alpha=0.1$, 90\% and 97\% of
+Duquesne's and PJM West's days but 47\% and 40\% of AEP's and Dayton's, where it switches on or off 44 and 41 times. By the
+bound of Remark~\ref{rem:inhand}, a certificate in hand then fails with probability at most $0.10$--$0.11$ ($0.13$ on Duke),
+and $0.21$--$0.25$ on AEP and Dayton at level $0.9$. The weights sit on a median 191--477 days, 10--18\% of the history
+available; the rest serves the rate bound. The level is raised by a median $\bar\mu+\hat\tau$ of $0.04$--$0.10$ and the
+certified days over-cover by $0.04$--$0.11$: the thresholds cover at about their raised level, so on these series the
+raise is margin, not bias absorbed.
+
+\paragraph{The series' own drift, and injected drift (Table~\ref{tab:drift}; computed after the run).} That margin is not
+needed here because the loads drift the safe way: over the run's days the daily $0.8$-quantile of the scores falls by
+$0.2$--$1.7\%$ a year on five of the six long series, and Duquesne's fell by 16\% from 2005 to 2009 and rose by 9\% from
+2013 to 2014, which is where split conformal falls short. For the injected drift
+the scores of day $t$ are multiplied by $e^{gt/365}$ with $g$ of 0, 1, 2, 5, 10 and 20\% a year, a list fixed before
+computing; the rule runs on every fourth day with the run's stated bounds, beside split conformal on all history at the
+nominal level and at the median level the rule used on that series at $g=0$, and a 28-day window. The rule's median level
+rises from $0.87$--$0.88$ without injected drift to $0.90$ at 10\%, and on the days it certifies its coverage is at or
+above nominal in every series-year. All history at the rule's undrifted level is below nominal in some years from 5\% a
+year on and on average from 10\%. A 28-day window at that level covers $0.86$--$0.89$ at every rate and is below $0.8$ in
+none of 72 series-years ($0.94$--$0.95$ and none of 47 at level $0.9$): by \eqref{eq:bias} it loses at most $0.004$ to a
+drift of 20\% a year. At level $0.9$ an injected 1--2\% a year raises the certified share of AEP, Dayton and Duquesne
+from 14--15\% of their days to 25--36\%; from 5\% on no day is certified at that level.
+
+\begin{table*}[h]
+\centering\footnotesize
+\caption{\textbf{Injected drift and the breakdown frontier} (six PJM series longer than ten years; ranges over the series;
+computed after the third run). Left: scores multiplied by $e^{gt}$, $g$ in \% a year. Share of days certified (\%);
+coverage of the certified rule on those days, of split conformal at the nominal level, of split conformal at the rule's
+level at $g=0$ (`at level') and of a 28-day window at the nominal level; `years': series-years with mean coverage below nominal, of those with
+at least 20 sampled days. Right: share of days certified (\%) when the stated $\phi$ and $d$ are multiplied by $c$.}
+\label{tab:drift}
+\begin{minipage}[t]{0.6\textwidth}\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}[t]{@{}rccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{certified rule} & split & \multicolumn{2}{c}{split, at level} & window\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+$g$ & cert. & cov. & years & cov. & cov. & years & cov.\\
+\midrule
+\tabinput{tab_drift_body}
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}[t]{@{}rcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{level $0.8$} & \multicolumn{3}{c}{level $0.9$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$c$ & $M{=}1$ & $2$ & $4$ & $M{=}1$ & $2$ & $4$\\
+\midrule
+\tabinput{tab_frontier_body}
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}
+
+\paragraph{The breakdown frontier (Table~\ref{tab:drift}; computed after the run).} The rule was re-run on every fifth day
+with $M$ of 1, 2 and 4 and the stated $\phi$ and $d$ of each series multiplied by a common $c$, in the manner of a
+breakdown frontier \citep{masten2020}. At level $0.8$ the
+certificates survive bounds a quarter larger on every series (37--72\% of days), are lost on Dominion at $c=1.5$ and
+on every series at $c=2$ (Duquesne keeps 2\% of its days); $M=4$ costs about as much as $c=1.25$. At level $0.9$ the run stood on the frontier: at $c=1$ two of
+the six series certify no day, and at $c=1.25$ only PJM West keeps more than 2\% of its days. A user who doubts the stated
+bounds by a quarter can keep level $0.8$ and not level $0.9$.
+
+\paragraph{Dependence between days (computed after the run).} Within labels the previous day predicts $0.013$--$0.027$ of
+a day's miss share, more than the further uniform gap $\eta^\star$ that the certificates tolerate ($0$ to $0.0125$) on
+all thirteen series and levels; paying for it as a gap $\eta$ in Proposition~\ref{prop:label} leaves no certified day on
+eleven of them. A uniform $\eta$ is the wrong price, since it
+must bound the worst day at every threshold; Proposition~\ref{prop:avg} asks for averages. As a diagnostic we regressed
+each day's miss share at split conformal's threshold, centred within cells, on those of the seven days before: the
+averages of the fitted part with the weights of each certified day are below $0.016$--$0.055\,\lVert w\rVert_2$ on 99\%
+of the certified days and at most $0.113\,\lVert w\rVert_2$. The rule of
+Proposition~\ref{prop:avg}, run on every evaluation day with the run's stated $\phi$ and $d$, $\bar q=1$ and $\varsigma$
+of $0.05$, $0.1$ and $0.2$ (fixed before the diagnostic was computed), certifies 48--71\%, 40--69\% and 23--61\% of the
+days of the six long series at $\alpha=0.2$ (the run: 59--80\%), at coverage $0.875$--$0.902$; the three shorter series
+are certified no longer, and at $\alpha=0.1$ only PJM West is. The diagnostic sees linear dependence on one week of miss
+shares at one threshold: it supports $\varsigma=0.1$ and cannot establish it; the fourth run states $\varsigma=0.05$ in
+advance. The alarm fires on 92\% of Dominion's certified days, on 6--23\% of those of seven other series and levels and
+on under 1\% of five.
+
+\paragraph{Bounds stated forward in time (computed after the run).} The run's bounds came from later years of the same
+series. With bounds a user at the time could have stated (each series' largest plug-in over its first 1{,}096
+evaluation days, rounded up and frozen), the rule certifies 66--100\% of the later days
+of the six long series at $\alpha=0.2$, at coverage $0.873$--$0.891$ and a lowest calendar year of $0.851$, and at
+$\alpha=0.1$ 5--25\% of the later days of three series and none of three others. The fourth run states its bounds
+forward by design.
+
+
+\section{Run~S: coverage given the past, before the account of the state's effect}\label{n:runs}
+
+\paragraph{Coverage given the past (Table~\ref{tab:target}; computed for this revision).} The certificate states the
+coverage of a period drawn from the target's cycle given its label. A period's coverage $X_t$ has conditional mean
+$G_{t-1}(\hat q_t)$, the coverage given the past, so for any set of periods chosen from what was known the period before,
+the mean of $X_t$ over the set estimates the mean coverage given the past over it, without bias. We used three families of such sets, fixed before computing: the previous period
+covered below $0.8$ or not; the mean coverage of the previous three periods, in four bins; and the place in the cycle.
+Table~\ref{tab:target} gives the result on the certified days of both runs, with intervals from resampling whole series.
+After a day below $0.8$, coverage given the past is $0.821$ in Run~S and $0.825$ in Run~L; in the median series a bad day
+lowers the next by $0.075$ (10\%--90\% of series: $0.041$--$0.117$) and $0.061$. No pooled state is below $0.8$, and the
+place in the cycle moves coverage by at most $0.022$ in Run~S and $0.030$ in Run~L. Per series (164 of Run~S with at least 20 periods after a bad day,
+a median 159), coverage after a bad day is below $0.8$ on 24, by a median $0.018$ and at most $0.089$; if every series
+had the pooled mean after a bad day, sampling alone would put about 5\% of them below $0.8$, not $14.6$\%, though
+differences in the series' overall levels can also explain that. \emph{Time scale.} The drop fades: coverage is $0.821$
+one day after a day below $0.8$, $0.871$ two days after, $0.882$ three, $0.887$ four to seven, $0.916$ eight to thirty and
+$0.933$ later. Compared within 30-day blocks of one series, where slow changes cancel, the drop is
+$0.043$ of the pooled $0.079$. So about half is persistence that the next day inherits, the target's own displacement;
+the rest moves over months, a long-window threshold lagging the season, which in \eqref{eq:bias} is the past's
+displacement exceeding the stated drift at short lags (Table~\ref{tab:inputs}). A constant target cost cannot pay for the
+first half: stated from each burn-in it is a median $0.07$ ($0.03$--$0.13$), and with it 12 of the 168 series stay
+certified. The label of the runs, whether the previous day's mean score was above its median, is a statement about the
+mean; the persistence is in the tail. The next paragraph conditions on it.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{Coverage given the past} on the certified periods at level $0.8$: mean coverage of the periods that
+follow each state (an unbiased estimate of their mean coverage given the past), share of certified periods in the state,
+and a 95\% interval from resampling whole series (2{,}000 draws). Computed for this revision.}
+\label{tab:target}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Run S (168 series)} & \multicolumn{3}{c}{Run L (9 series)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+State before the period & share & coverage & interval & share & coverage & interval\\
+\midrule
+\tabinput{tab_target_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{The sixth run, zone by zone}\label{n:zones}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The sixth run, zone by zone} (description). Share of bad days; dispersion stated for the pooled law and for
+the law after a bad day; the offset stated for a bad day; the state's effect; the pooled rule's margin at a promise of $0.8$
+after good and after bad days; the lower-promise rule's margin after bad days; and the level Theorem~\ref{thm:state} could
+promise after a bad day.}
+\label{tab:run6zones}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& bad & $\phi$ / $\phi_{\rm bad}$ & offset & state's effect & \multicolumn{2}{c}{ignore: margin} & stated: margin & certified:\\
+\cmidrule(lr){6-7}
+zone & days & stated & stated & of a bad day & good days & bad days & bad days & level, bad days\\
+\midrule
+\tabinput{tab_isone_zones_body}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Further items from the appendix}\label{n:more}
+
+\paragraph{The plug-ins are assumptions.} The rule of Proposition~\ref{prop:grid}, which covers the data's choice of
+bounds among 36 to 117 pairs, certifies no day of any development series at $\alpha=0.2$. The loss is the confidence: on
+ELEC2 the plug-in rule keeps 37\%, 30\%, 23\%, 14\% and none of the days at $\delta=0.1$, $0.05$, $0.025$, $0.01$ and
+$0.001$. The dispersion and the gap are therefore assumptions of the pipeline, as $M$
+is: $M=1$, $2$ and $4$ give 60\%, 37\% and 10\% of ELEC2's days, and doubling the plug-in dispersion cuts 37\% to 16\%.
+
+\paragraph{The assumptions.} Both plug-ins of the day's past stay within the stated bounds on 65--98\% of the evaluation
+days of the qualifying series at $\alpha=0.2$ and on 69--96\% at $\alpha=0.1$; on the certified days, on 76--100\%. The
+dispersion exceeds its bound most often on Duquesne (26\% of days) and Dayton (17\%), the gap on ComEd (28\%) and, at
+$\alpha=0.1$, on PJM West (27\%). On the certified days where a plug-in exceeds its bound, coverage is $0.833$--$0.919$ at
+$\alpha=0.2$ (11 to 143 such days per series) and $0.941$--$0.958$ at $0.1$, above nominal on every series. The stated $d$ also inherits the plug-in's two thresholds (Appendix~\ref{app:dep}).
+
+\paragraph{Read after the run.} \emph{Comparators.} On the primary arm's quarters, split conformal at the certificate's
+level is below $0.8$ in 50 ($3.2$\%; lowest quarter $0.22$) and a 28-day window at that level in one (lowest $0.78$);
+the certificate's lowest quarter is $0.52$. Appendix~\ref{app:after} takes this up: at the certificate's level a window of
+four weeks is as safe as its own, a median 194 days, which is the longest that level pays for. \emph{The stated bounds.} On the 4{,}872 dates at which the plug-ins of a
+series' past were computed, the dispersion exceeded the stated $\phi$ on 19\% and the gap the stated $d$ on 33\% (95th
+percentile of the ratio: $1.25$ and $1.71$), on 118 and 102 of the 168 series at some date. The 145 series with an
+exceeded bound have coverage $0.83$--$0.91$, like the others. Bounds stated from six months of data are thus often too
+low by their own estimator, and the checks pass through the slack of the certificate, not through its inputs.
+\emph{Level $0.9$.} The reported arm qualifies 145 series with coverage $0.89$--$0.96$, one of them below $0.9$, and
+100 of 1{,}372 quarters below $0.9$ ($7.3$\%; 32 below $0.88$): its window of about nine months is exposed to the season
+as the long window is at level $0.8$. \emph{What the run cannot show.} That the stated bounds hold, that the weights are needed, or how often the claim
+would fail over other pasts. It shows that a certificate whose every input was fixed from the first 180 days of a series,
+on a system the rule was not developed on, kept its level over the year, and that the theory predicted which stated
+drift would not.
+
+\paragraph{What shared shocks do (Table~\ref{tab:dispsim}).} On simulated pasts with the size of two series and day shocks
+that persist with autoregression coefficient $\varrho$, SD-WF+ with scores as observations fails in 3.5--9\% of pasts at
+$\varrho=0.2$, where the miss shares are as correlated as on ELEC2, and in 12.5--20.5\% at $\varrho=0.4$, as correlated as
+on ETTm1 and the French prices: beyond $\delta$ at the dependence the real series show, so the guard's rejections are not a
+formality. With days as observations the rule fails in no past at $\varrho=0.2$, in at most 2\% at $\varrho=0.4$ and in at
+most 7\% at $\varrho=0.6$, and heavy tails cost nothing. Persistent shocks are dependence between days with no label to
+carry it: no uniform gap $\eta$ is small here, the deviations average out as Proposition~\ref{prop:avg} asks, and the
+rule holds with no allowance for them.
+
+\begin{table}[h]
+\centering\small
+\caption{Persistent and heavy-tailed day shocks at the size of two real series ($\alpha=0.2$, $\delta=0.1$, $M=2$; 200 pasts
+per row). ELEC2: 909 days of 48 scores, dispersion 2.7 at the threshold. ETTm1: 690 days of 96, dispersion 4.9 at the threshold (its plug-in, 14,
+is the largest over eleven thresholds). The day shocks are a Gaussian
+autoregression with coefficient $\varrho$ or independent Student $t_3$; nothing drifts. Median plug-in dispersion, median
+lag-one autocorrelation of the daily miss shares, and for SD-WF+ with days as observations at the plug-in: share of pasts
+certified (\%), failure rates (\%, coverage of the next day given the past shocks below $0.8$\,/\,below $0.79$) and share in
+which its guard ($c=4$) fires. Last column: failure rates of SD-WF+ with scores as observations, which returns a threshold in
+every past.}
+\label{tab:dispsim}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+& & & & \multicolumn{3}{c}{days as observations} & scores\\
+\cmidrule(lr){5-7}
+Size of & day shocks & $\hat\phi$ & autocorr. & certified & fail & guard & fail\\
+\midrule
+\tabinput{tab_dispsim_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The stated offset at other safety factors (Table~\ref{tab:factor}).} The stated offset is the burn-in's drop times $1.25$. With a factor
+of $1$ it would just cover the effect on average (unpaid part $-0.009$ $(-0.019,+0.002)$ on electricity and $-0.005$
+$(-0.013,+0.001)$ on traffic); with $0.5$ it would not ($+0.021$, $+0.015$). Yet from a factor of $0.5$ up the realised
+margin after bad days stays well above zero and the model puts 1--4\% of series truly below: the certificate's unspent
+margin absorbs an offset that is too small, which is slack again and no guarantee. Even at $1.25$ the later effect exceeds
+the offset on 31\% and 35\% of series, those whose burn-in showed little or no drop; on the New England zones the burn-in
+overstated the effect threefold (Appendix~\ref{app:run6}). A stated offset is a bound that later data can exceed in either
+direction, like $\phi$ and $d$ (Table~\ref{tab:inputs}). It is safe while the state's effect stays where the burn-in saw
+it, and a certificate given the state is what remains when it may not (Table~\ref{tab:sim}, world ``grow'').
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The stated offset at other safety factors} (the lower-promise variant; post hoc). The offset is the
+burn-in's drop times the factor, rounded up to $0.01$ (mean over series). Unpaid: the state's effect less the offset.
+Exceeded: the share of series whose later effect is above their offset. Factor $0$ is the rule that ignores the state;
+$1.25$ is the rule as run. Intervals as in Table~\ref{tab:state}.}
+\label{tab:factor}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+factor & offset & promise & unpaid part & exceeded & margin after bad days & truly below (model)\\
+\midrule
+\tabinput{tab_factor_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The state's effect: the inputs within states, and the cycle.} Run~S's $\phi$ is exceeded by the later plug-in on bad days alone in 60\% of series,
+against 11\% on all days: the law after a bad day is more dispersed, which is why each state now states its own $\phi_s$;
+that is exceeded in 32\% of series. Drift at a fixed threshold (the mean absolute change of 28-day block coverage six blocks
+apart, less that of adjacent blocks, over the 140 days between) is above the stated $\Delta$ in 25\% of series within the bad
+state and 17\% over all days; the bad state's estimate rests on few days a block, and $\Delta$ is common to the states.
+
+The allowance paid for the cycle is a median $0.0032$ after a good day and $0.0102$ after a bad one
+($0.0007$ for the pooled rule, whose age weights balance the week). The cycle term measured on each certified day, the
+weighted mean over the past days with weight of their weekday's deviation in coverage, is a median $0.0004$ and $0.0012$,
+$0.0040$ and $0.0109$ at the 99th percentile, and never above what was paid.
+
+\paragraph{What pooled checks cannot see.} The pre-specified checks pool the certified days, and a mean over days cannot
+see a certificate that fails on a minority of them while the others over-cover. On 25 simulated series of ELEC2's size in which the previous day's level moves a day's
+law by a gap $d=0.12$, run day by day without the label allowance, 15\% of the certified days are invalid on average (up
+to 27\%), yet the three checks pass on 24 series, because the calm days over-cover. Checks within labels catch this but
+do not test validity either: at $d=0.08$, where 0.3\% of the certified days are invalid, they fail on 17 of 25 series.
+
+\paragraph{A direct check of the general form (computed after the runs).} Theorem~\ref{thm:main} with fixed
+weights and days as observations was also checked on its own: days of 24 scores
+that share a Gaussian shock, which gives a dispersion of $1.69$ at the threshold, and drift by $0.001$ standard
+deviations a day; target $0.8$, $\delta=0.1$, the exact displacement at the threshold as cost. Uniform windows of 28,
+56 and 112 days get margins of $0.059$, $0.046$ and $0.042$ from \eqref{eq:margin}, by the Bernstein radius in each
+case, and fail in $0.10$\%, $0.25$\% and $0.25$\% of 4{,}000 pasts; the margins that 90\% of pasts need are $0.026$,
+$0.024$ and $0.026$. The certificate is valid and, as on the resampled pasts of Appendix~\ref{app:after}, cautious: its
+margins are $1.6$ to $2.3$ times what is needed.
+
+\paragraph{Coverage by day of the week, and weights by type of day.} Beyond Appendix~\ref{app:after}: on the regional
+series Mondays are covered $0.04$ less than the week at its $0.8$-quantile in the median series, Tuesdays to Thursdays
+$0.025$ less and weekends $0.06$ more, and at
+level $0.9$ the third run's coverage is $0.92$--$0.95$ from Monday to Thursday and $0.96$--$0.98$ at weekends on the four
+series certified there. On the fourth run's client series the median series covers $0.876$ on Mondays and
+$0.884$--$0.894$ on the other days; a 28-day window at the certificate's level has two cells of series and weekday below
+$0.8$ and split conformal at that level twelve, against the certificate's one. Weighting only the days of the target's
+type (Monday to Friday, or the weekend) at the same level narrows the range over the days of the week from $0.046$ to
+$0.037$ in the median series and leaves the quarters about as they were.
+
+\paragraph{Costs at the threshold (Table~\ref{tab:thr}).} Theorem~\ref{thm:main} asks for
+the displacement at the target's quantile, not for the distance between whole laws. For a Gaussian shift of $s$
+standard deviations the displacement at the $0.9$-quantile is $\Phi(z_{0.9}+s)-0.9\approx0.18\,s$, and the Kolmogorov
+distance $2\Phi(s/2)-1\approx0.40\,s$. We reran WF on the five scenarios of Table~\ref{tab:syn}, with 500 new pasts
+each and an implementation written independently of the paper's code (in the
+supplement). The first row repeats Table~\ref{tab:syn}'s and agrees with it. With the constant of
+Theorem~\ref{thm:main} the margin under steady drift falls from $0.018$ to $0.016$. With costs at the threshold it
+falls to $0.011$ on 13 periods instead of 7, the excess over the true quantile halves, and the rule stays valid: it
+fails in at most $1.4$\% of pasts. The last column is about units, not foresight. A shift of $0.3$ in the target period
+moves the law by $0.119$ in Kolmogorov distance, more than $\alpha/2$, so no level is certified; at the threshold it
+moves it by $0.043$, which a level of $0.946$ pays for. No data reveals such a shift in advance
+(Theorem~\ref{thm:res}): a user would have to state it.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The certificate with known costs, three ways} (500 new pasts per scenario; scenarios, failure rates and
+excess as in Table~\ref{tab:syn}; computed for this revision). Kolmogorov costs with the two-sided constant of
+Theorem~\ref{thm:cert}, as in Table~\ref{tab:syn}; the same costs with the constant of Theorem~\ref{thm:main}; and the
+displacement at the target's $0.9$-quantile as cost.}
+\label{tab:thr}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{No drift} & \multicolumn{2}{c}{Steady} & \multicolumn{2}{c}{Oscillating}
+& \multicolumn{2}{c}{Random walk} & \multicolumn{2}{c}{Late break}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Costs and constant & fail & excess & fail & excess & fail & excess & fail & excess & fail & excess\\
+\midrule
+\tabinput{tab_thr_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The fifth run's own tables.} The run's results and checks as its protocol fixed them; the paper reads the run through its account (Table~\ref{tab:state}).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The fifth run, fixed in advance: road traffic} (848 sensors, 516 evaluation days; every constant carried
+over from electricity). Each rule on its qualifying sensors (at least 90 certified days); a sensor's margin is its mean
+coverage less the promise over a state's certified days (at least 20); significantly: more than two standard errors below.}
+\label{tab:run5}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& Ignore & \multicolumn{2}{c}{State the offset} & Certify\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}\cmidrule(l){5-5}
+& pooled & lower promise & raise level & given the state\\
+\midrule
+\tabinput{tab_traffic_body}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{\textbf{The fifth run's checks and predictions}, as fixed in the protocol, and what happened.}
+\label{tab:run5checks}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+& & bar & result & \\
+\midrule
+\tabinput{tab_traffic_checks_body}
+\bottomrule
+\end{tabular}
+\end{table}

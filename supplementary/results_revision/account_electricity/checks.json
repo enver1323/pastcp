@@ -1,0 +1,97 @@
+{
+ "C1": {
+  "what": "the state's effect of a bad day: lower end of the interval above 0.02",
+  "value": [
+   0.05496218823577728,
+   [
+    0.04528946972939916,
+    0.06456996214542927
+   ]
+  ],
+  "met": true
+ },
+ "C2": {
+  "what": "stated offset, lower promise: margins after good and bad days and parity, lower ends above 0",
+  "value": [
+   [
+    0.07062268105277002,
+    0.08725085628187039
+   ],
+   [
+    0.06918171670216923,
+    0.10697834158675333
+   ],
+   [
+    0.03330663730698942,
+    0.064153311563099
+   ]
+  ],
+  "met": true
+ },
+ "C3": {
+  "what": "stated offset, raised level: margins after good and bad days and parity, lower ends above 0",
+  "value": [
+   [
+    0.07060731161712301,
+    0.08724606958243476
+   ],
+   [
+    0.051997361229317564,
+    0.08634593499468748
+   ],
+   [
+    0.01725519068016024,
+    0.04479914514092393
+   ]
+  ],
+  "met": true
+ },
+ "C4": {
+  "what": "certificate given the state: margins after good and bad days and parity, lower ends above 0",
+  "value": [
+   [
+    0.09684037114569596,
+    0.10802889097884506
+   ],
+   [
+    0.12431191253918585,
+    0.16682731037126225
+   ],
+   [
+    0.07180084037200418,
+    0.11263915444491292
+   ]
+  ],
+  "met": true
+ },
+ "P1": {
+  "what": "ignoring the state fails parity: upper end of the interval below 0",
+  "value": [
+   -0.029627828663644874,
+   [
+    -0.044833294433625,
+    -0.01398662017751539
+   ]
+  ],
+  "met": true
+ },
+ "P2": {
+  "what": "the stated offset covers the state's effect on average: upper end of the unpaid part below 0",
+  "value": [
+   -0.02326306773691895,
+   [
+    -0.032935786243297085,
+    -0.013655293827266988
+   ]
+  ],
+  "met": true
+ },
+ "P3": {
+  "what": "the one-day state's largest shortfall (days since a bad day; a run of bad days) is under half the shortfall of no state",
+  "value": [
+   0.018787344048227794,
+   0.055861210366441656
+  ],
+  "met": true
+ }
+}

@@ -1,0 +1,2 @@
+pooled drop 0.0786
+within 30-day blocks 0.0433

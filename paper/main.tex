@@ -1,0 +1,103 @@
+\documentclass{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\SD}{\mathrm{SD}}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Dhat}{\widehat D}
+\newcommand{\Dbar}{\bar\Delta}
+\newcommand{\Fs}{F_\star}
+\newcommand{\us}{u_\star}
+
+\icmltitlerunning{What Past Do We Need? Calibration-Conditional Coverage under Drift}
+
+\makeatletter\def\tabinput#1{\@@input #1.tex }\makeatother
+\begin{document}
+
+\twocolumn[
+  \icmltitle{What Past Do We Need? Certifying Calibration-Conditional\\ Coverage for Drifting Time Series}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{a}
+  \end{icmlauthorlist}
+  \icmlaffiliation{a}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.org}
+  \icmlkeywords{conformal prediction, time series, training-conditional coverage, distribution shift}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Conformal prediction guarantees coverage on average over all the pasts a forecaster might have observed, but a
+forecaster has one past, and when the data drifts the threshold computed from it can under-cover with near certainty.
+Existing methods for time series restore coverage on average over time, or estimate the size of the coverage error;
+none certifies, for the past actually observed, a level that the deployed threshold keeps. We give such a certificate against
+a reference law the user states: it bounds how far the pooled past is displaced from that law, which decides how much
+recent past to pool and how far to raise the level, and we prove that no rule can certify with a smaller margin, up to
+constants. What separates this from coverage given the whole past is the next period's own displacement; we show how the
+part that an observable state reveals, such as a badly covered previous day, can be measured and then stated or
+certified, and when the drift rate can be learned instead of stated. On simulated drift and on electricity and traffic
+data, including runs fixed in advance, the certified thresholds kept a level announced before the data was seen, at
+wider intervals than online feedback needs to hold an average over time. Rules that use a state, feedback among them,
+can remove its effect on average; none says in advance what level holds, which is what the certificate adds.
+\end{abstract}
+
+\input{sec_intro.tex}
+\input{sec_theory.tex}
+\input{sec_rest.tex}
+
+\section*{Impact Statement}
+This paper studies when a prediction interval for a drifting time series can be certified to cover its
+target with high probability given the data used to calibrate it. Such intervals size reserves in energy
+systems and risk limits in finance, where a threshold that under-covers in the realised past, and not only
+on average, has a cost. A certificate holds only under its stated bounds on drift and dependence, which the data
+cannot verify in advance; a user who reads it as unconditional could take risks it does not cover. The rules
+therefore abstain when the stated bounds cannot be paid for, and we report what each certificate assumes, how its
+inputs fared when audited after the fact, and how far they can move.
+
+\section*{AI Disclosure Statement}
+Generative AI (Claude, Anthropic) was used substantively in this work: to develop and check proofs, to
+search and summarise related literature, to write the experiment code, and to draft and edit the text.
+The authors take full responsibility for the content of the paper.
+
+\input{refs.tex}
+
+\newpage
+\appendix
+\onecolumn
+\input{sec_appendix.tex}
+
+\end{document}

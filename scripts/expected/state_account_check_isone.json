@@ -1,0 +1,28 @@
+{
+ "series": 8,
+ "days": 39680,
+ "states_agree": 39680,
+ "rules": {
+  "pooled": {
+   "days": 39680,
+   "cert_agree": 39680,
+   "certified": 38396,
+   "level_max": 0.0,
+   "cov_max": 0.0
+  },
+  "offset_hi": {
+   "days": 39680,
+   "cert_agree": 39680,
+   "certified": 33652,
+   "level_max": 0.0,
+   "cov_max": 0.0
+  },
+  "state": {
+   "days": 39680,
+   "cert_agree": 39680,
+   "certified": 16341,
+   "level_max": 0.0,
+   "cov_max": 0.0
+  }
+ }
+}

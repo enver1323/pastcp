@@ -1,0 +1,122 @@
+{
+ "No drift": {
+  "Kolmogorov, two-sided (Thm~\\ref{thm:cert})": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.0146205355026785,
+   "mu": 0.0026053755724981535,
+   "periods": 100.0,
+   "vacuous": 0
+  },
+  "Kolmogorov, Thm~\\ref{thm:main}": {
+   "fail": 0.6,
+   "fail01": 0.0,
+   "excess": 0.012010448958167386,
+   "mu": 0.0021691154053985187,
+   "periods": 100.0,
+   "vacuous": 0
+  },
+  "At the threshold, Thm~\\ref{thm:main}": {
+   "fail": 0.6,
+   "fail01": 0.0,
+   "excess": 0.012010448958167386,
+   "mu": 0.002169115405398631,
+   "periods": 100.0,
+   "vacuous": 0
+  }
+ },
+ "Steady": {
+  "Kolmogorov, two-sided (Thm~\\ref{thm:cert})": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.09099406906874719,
+   "mu": 0.01772017453467169,
+   "periods": 8.0,
+   "vacuous": 0
+  },
+  "Kolmogorov, Thm~\\ref{thm:main}": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.08054471141398212,
+   "mu": 0.015739354094649605,
+   "periods": 7.0,
+   "vacuous": 0
+  },
+  "At the threshold, Thm~\\ref{thm:main}": {
+   "fail": 1.4000000000000001,
+   "fail01": 0.0,
+   "excess": 0.04229422186596454,
+   "mu": 0.011409348189760042,
+   "periods": 13.0,
+   "vacuous": 0
+  }
+ },
+ "Oscillating": {
+  "Kolmogorov, two-sided (Thm~\\ref{thm:cert})": {
+   "fail": 0.2,
+   "fail01": 0.0,
+   "excess": 0.049321270411399,
+   "mu": 0.008471150611104037,
+   "periods": 10.0,
+   "vacuous": 0
+  },
+  "Kolmogorov, Thm~\\ref{thm:main}": {
+   "fail": 1.2,
+   "fail01": 0.0,
+   "excess": 0.041052382162190426,
+   "mu": 0.00702030422644942,
+   "periods": 10.0,
+   "vacuous": 0
+  },
+  "At the threshold, Thm~\\ref{thm:main}": {
+   "fail": 1.2,
+   "fail01": 0.0,
+   "excess": 0.041052382162190426,
+   "mu": 0.007020304226449374,
+   "periods": 10.0,
+   "vacuous": 0
+  }
+ },
+ "Random walk": {
+  "Kolmogorov, two-sided (Thm~\\ref{thm:cert})": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.052654609436378674,
+   "mu": 0.008863626113692142,
+   "periods": 28.0,
+   "vacuous": 0
+  },
+  "Kolmogorov, Thm~\\ref{thm:main}": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.04687309942870721,
+   "mu": 0.007856517208800628,
+   "periods": 26.0,
+   "vacuous": 0
+  },
+  "At the threshold, Thm~\\ref{thm:main}": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.03341593332290782,
+   "mu": 0.005924604088145797,
+   "periods": 43.0,
+   "vacuous": 0
+  }
+ },
+ "Late break": {
+  "Kolmogorov, two-sided (Thm~\\ref{thm:cert})": {
+   "vacuous": 500
+  },
+  "Kolmogorov, Thm~\\ref{thm:main}": {
+   "vacuous": 500
+  },
+  "At the threshold, Thm~\\ref{thm:main}": {
+   "fail": 0.0,
+   "fail01": 0.0,
+   "excess": 0.02294262785394574,
+   "mu": 0.04571445451548435,
+   "periods": 100.0,
+   "vacuous": 0
+  }
+ }
+}

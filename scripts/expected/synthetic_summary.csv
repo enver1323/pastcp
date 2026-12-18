@@ -1,0 +1,51 @@
+scenario,method,fail,median_cov
+late break,ACI,1.0,0.8368645539129096
+late break,Lepski window,1.0,0.8367741230190435
+late break,NexCP,1.0,0.8369589990638213
+late break,PAC split,1.0,0.8384782576883247
+late break,PAC window(5),1.0,0.8445530659522804
+late break,SD-WF (M=2),1.0,0.8695223520817892
+late break,SD-WF+ (M=2),1.0,0.8595409348615551
+late break,Split,1.0,0.8367741230190435
+late break,WF (oracle costs),0.0,1.0
+late break,Window(5),1.0,0.8366841075948205
+oscillating,ACI,1.0,0.8601777452391517
+oscillating,Lepski window,1.0,0.8617457137285733
+oscillating,NexCP,1.0,0.874965882987355
+oscillating,PAC split,1.0,0.8909244659743868
+oscillating,PAC window(5),1.0,0.866621107566976
+oscillating,SD-WF (M=2),0.832,0.8958441216680427
+oscillating,SD-WF+ (M=2),0.998,0.8830480722699091
+oscillating,Split,1.0,0.889568334805893
+oscillating,WF (oracle costs),0.0,0.908409113183888
+oscillating,Window(5),1.0,0.8597042799616146
+random walk,ACI,0.52,0.8995325385252472
+random walk,Lepski window,0.462,0.9007279514132541
+random walk,NexCP,0.502,0.8999850366893143
+random walk,PAC split,0.424,0.902289796181508
+random walk,PAC window(5),0.14,0.9051157223428683
+random walk,SD-WF (M=2),0.0,0.9267557230559191
+random walk,SD-WF+ (M=2),0.0,0.9179355046389512
+random walk,Split,0.466,0.9011963765849731
+random walk,WF (oracle costs),0.0,0.9086934847130334
+random walk,Window(5),0.518,0.8996103181790358
+stationary,ACI,0.516,0.8998123391484811
+stationary,Lepski window,0.504,0.899977572874462
+stationary,NexCP,0.504,0.8999654608182108
+stationary,PAC split,0.106,0.9011772650309003
+stationary,PAC window(5),0.106,0.9054178163528066
+stationary,SD-WF (M=2),0.0,0.9226322275819263
+stationary,SD-WF+ (M=2),0.0,0.9158041041217821
+stationary,Split,0.504,0.899977572874462
+stationary,WF (oracle costs),0.006,0.9025875872673914
+stationary,Window(5),0.526,0.899831369110916
+steady,ACI,0.492,0.9001126676463753
+steady,Lepski window,1.0,0.8867334038670631
+steady,NexCP,1.0,0.8912560195388199
+steady,PAC split,1.0,0.8529872935819525
+steady,PAC window(5),0.24,0.9029765956999591
+steady,SD-WF (M=2),0.0,0.9373413706007003
+steady,SD-WF+ (M=2),0.0,0.9327357280162571
+steady,Split,1.0,0.8513389501739932
+steady,WF (oracle costs),0.0,0.9149514242977785
+steady,Window(5),0.718,0.8975025640144254

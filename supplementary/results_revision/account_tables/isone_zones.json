@@ -1,0 +1,186 @@
+[
+ {
+  "zone": "CT",
+  "bad_share": 0.1372983870967742,
+  "phi": 2.7,
+  "phi_bad": 4.8,
+  "c0": 0.17,
+  "effect": 0.06475710647361477,
+  "effect_ci": [
+   0.05422540253588462,
+   0.07629175132433375
+  ],
+  "pooled_good": 0.07631494290532395,
+  "pooled_bad": 0.0012771972685887251,
+  "pooled_bad_ci": [
+   -0.011680595243454904,
+   0.01353897387974523
+  ],
+  "offset_lo_bad": 0.17127719726858873,
+  "level_after_bad": null,
+  "state_good_certified": 0.6001402196774948,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "ME",
+  "bad_share": 0.14758064516129032,
+  "phi": 3.3,
+  "phi_bad": 3.3,
+  "c0": 0.07,
+  "effect": 0.03885965644072742,
+  "effect_ci": [
+   0.029482644057114073,
+   0.048781220065182415
+  ],
+  "pooled_good": 0.07541767603911975,
+  "pooled_bad": 0.02981221126760559,
+  "pooled_bad_ci": [
+   0.018274367096818286,
+   0.04098316796082026
+  ],
+  "offset_lo_bad": 0.09981221126760559,
+  "level_after_bad": null,
+  "state_good_certified": 0.5558183538315988,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.9726775956284153
+ },
+ {
+  "zone": "NEMASSBOST",
+  "bad_share": 0.14153225806451614,
+  "phi": 2.6,
+  "phi_bad": 5.8,
+  "c0": 0.22,
+  "effect": 0.05219960986453065,
+  "effect_ci": [
+   0.04266845374839631,
+   0.06266103226220074
+  ],
+  "pooled_good": 0.07433332824242415,
+  "pooled_bad": 0.01344011062590971,
+  "pooled_bad_ci": [
+   0.0014037010322819484,
+   0.024857823184497745
+  ],
+  "offset_lo_bad": 0.23344011062590972,
+  "level_after_bad": null,
+  "state_good_certified": 0.4687646782527008,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "NH",
+  "bad_share": 0.1409274193548387,
+  "phi": 2.8,
+  "phi_bad": 6.3,
+  "c0": 0.18,
+  "effect": 0.06259031779376212,
+  "effect_ci": [
+   0.051487141471635474,
+   0.07426583788790588
+  ],
+  "pooled_good": 0.07621035681433064,
+  "pooled_bad": 0.003377711538461495,
+  "pooled_bad_ci": [
+   -0.010531525495997167,
+   0.01721968706568234
+  ],
+  "offset_lo_bad": 0.1833777115384615,
+  "level_after_bad": null,
+  "state_good_certified": 0.231870452945318,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "RI",
+  "bad_share": 0.1310483870967742,
+  "phi": 3.3,
+  "phi_bad": 6.7,
+  "c0": 0.1,
+  "effect": 0.05858323193569481,
+  "effect_ci": [
+   0.04610414409125452,
+   0.07162771276356071
+  ],
+  "pooled_good": 0.07775110804321722,
+  "pooled_bad": 0.010236218897637749,
+  "pooled_bad_ci": [
+   -0.005476216965132574,
+   0.02570750918911086
+  ],
+  "offset_lo_bad": 0.11023621889763775,
+  "level_after_bad": null,
+  "state_good_certified": 0.6278422273781903,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "SEMASS",
+  "bad_share": 0.14153225806451614,
+  "phi": 4.4,
+  "phi_bad": 6.9,
+  "c0": 0.17,
+  "effect": 0.05405185438796578,
+  "effect_ci": [
+   0.04375120768033329,
+   0.06462504523179709
+  ],
+  "pooled_good": 0.0822097877829155,
+  "pooled_bad": 0.01919971659324519,
+  "pooled_bad_ci": [
+   0.005777173735676613,
+   0.03222923296957109
+  ],
+  "offset_lo_bad": 0.1891997165932452,
+  "level_after_bad": null,
+  "state_good_certified": 0.44128698919680603,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "VT",
+  "bad_share": 0.15120967741935484,
+  "phi": 4.0,
+  "phi_bad": 7.4,
+  "c0": 0.13,
+  "effect": 0.041554904235079126,
+  "effect_ci": [
+   0.03184809542570267,
+   0.05149364556020655
+  ],
+  "pooled_good": 0.0777723008871365,
+  "pooled_bad": 0.028864902506963764,
+  "pooled_bad_ci": [
+   0.017091807897076795,
+   0.04048473350004601
+  ],
+  "offset_lo_bad": 0.15886490250696378,
+  "level_after_bad": null,
+  "state_good_certified": 0.3154394299287411,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ },
+ {
+  "zone": "WCMASS",
+  "bad_share": 0.14294354838709677,
+  "phi": 3.8,
+  "phi_bad": 5.6,
+  "c0": 0.18,
+  "effect": 0.05857756452067664,
+  "effect_ci": [
+   0.049000454644499265,
+   0.06900843736028613
+  ],
+  "pooled_good": 0.08096975042568713,
+  "pooled_bad": 0.012560388405797058,
+  "pooled_bad_ci": [
+   0.0006814659763536234,
+   0.024188867623575337
+  ],
+  "offset_lo_bad": 0.19256038840579706,
+  "level_after_bad": null,
+  "state_good_certified": 0.5942131263232181,
+  "state_bad_certified": 0.0,
+  "offset_hi_bad_certified": 0.0
+ }
+]

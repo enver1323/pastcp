@@ -1,0 +1,11 @@
+hashed at 2026-12-15T08:13:45Z, before any day of the ISO New England data was scored
+0615c24fb20632c51cf224ac69825387b587309bd4217361dcd0f5c30d404763  isone_protocol.md
+e46a456a56dbc7d10410ebdb1241bb44ec99da7cf122ac3003223bc21d8e471a  isone_prepare.py
+ca107db375c3fb2bf22f646594043cdefa764860ad69538ade7282150dd06f81  revision_state_menu.py
+8b6960f5ffe265b837c7b8bf71da4eb5671c55d9b7a0487e0451f55b0642b8f3  revision_state_account.py
+5de624ebc9b9c889318115795c37c843496242078586e1893037522b2e6b0c1d  isone_checks.py
+8bb671eb3a9db085cc8cdc263970c3aa47ea385e9d45ab13f77a4460a50daaa1  isone_hourly.csv (uncompressed, written by isone_prepare.py)
+
+deviation recorded at 2026-12-15T08:15:08Z: the account script was changed after the first launch stopped with an error (see isone_deviation.md)
+8b6960f5ffe265b837c7b8bf71da4eb5671c55d9b7a0487e0451f55b0642b8f3  revision_state_account.hashed.py (the version hashed above, kept)
+2abf9ec75ab93ba087b7087d82e6078b0d21b075cb6a5a47fa9947f7839dc046  revision_state_account.py (as run)

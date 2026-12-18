@@ -1,0 +1,3 @@
+run,series_with_enough,series_below_08_after_low,share_below_08_after_low,share_below_08_if_no_effect,share_below_08_if_same_effect_everywhere,median_drop_after_low,drop_q10,drop_q90,shortfall_median,shortfall_max,periods_after_low_per_series_median
+Run S (stated drift),164,24,0.14634146341463414,0.0,0.04746341463414635,-0.07535435023860398,-0.11655927815492595,-0.04069251528210499,0.01754184444620943,0.0890528413284134,159.0
+Run L (learned drift),8,0,0.0,0.0,0.01575,-0.06060168437219443,-0.08193126531245147,-0.04939916205238094,0.0,0.0,481.5

@@ -1,0 +1,171 @@
+{
+ "column": 4,
+ "day": 1060,
+ "days_of_scores": 1061,
+ "horizon_days": 510,
+ "bad_days_in_horizon": 97,
+ "pooled": {
+  "level": 0.8604918397702236,
+  "mu": 0.05549999999999995,
+  "window_days": 184
+ },
+ "state": {
+  "level": 0.8195886358029423,
+  "alpha": 0.35,
+  "mu": 0.15249999999999989,
+  "promise": 0.65,
+  "days_with_weight": 97
+ },
+ "hopcpt": {
+  "context": "five forecaster features and the forecast",
+  "memory_scores": 12240,
+  "training_queries": 13200,
+  "epochs": 20,
+  "batch": 256,
+  "mse_retrieved": 212.25535957486022,
+  "mse_equal_weights": 229.85416352515128,
+  "seconds": 69.1
+ },
+ "distmatch": {
+  "window": 100,
+  "trees": 10,
+  "ks_check_max_gap": 1.4305114814927578e-08,
+  "seconds": 93.3,
+  "by_threshold": {
+   "0.1": {
+    "leaf_pairs": [
+     3403,
+     3408,
+     3486,
+     2766,
+     2508,
+     3289,
+     2678,
+     2971,
+     3006,
+     3057
+    ],
+    "distinct_scores_with_weight": 4522,
+    "seconds": 8.7
+   },
+   "0.5": {
+    "leaf_pairs": [
+     11016,
+     11016,
+     11016,
+     11016,
+     11016,
+     11016,
+     11016,
+     11016,
+     11016,
+     11016
+    ],
+    "distinct_scores_with_weight": 12238,
+    "seconds": 13.0
+   }
+  }
+ },
+ "summary": {
+  "split": {
+   "days_with_weight": 510,
+   "effective_days": 510.0,
+   "share_last_28_days": 0.054901960784313725,
+   "share_older_than_pooled_window": 0.6392156862745098,
+   "share_on_bad_days": 0.19019607843137254,
+   "mean_age_days": 255.5
+  },
+  "nexcp": {
+   "days_with_weight": 20,
+   "effective_days": 8.198963211317292,
+   "share_last_28_days": 1.0,
+   "share_older_than_pooled_window": 0.0,
+   "share_on_bad_days": 0.13437604438760045,
+   "mean_age_days": 4.503912730788484
+  },
+  "hopcpt": {
+   "days_with_weight": 510,
+   "effective_days": 202.41172673544273,
+   "share_last_28_days": 0.15415773038563105,
+   "share_older_than_pooled_window": 0.7438058134033418,
+   "share_on_bad_days": 0.17028271811861856,
+   "mean_age_days": 267.2517679672699
+  },
+  "distmatch": {
+   "days_with_weight": 275,
+   "effective_days": 190.66786763784629,
+   "share_last_28_days": 0.13698123564195075,
+   "share_older_than_pooled_window": 0.7028272094579568,
+   "share_on_bad_days": 0.21283198553124605,
+   "mean_age_days": 274.12980124408574
+  },
+  "distmatch_thr05": {
+   "days_with_weight": 510,
+   "effective_days": 485.3095659915416,
+   "share_last_28_days": 0.06132363769976261,
+   "share_older_than_pooled_window": 0.6450830815648159,
+   "share_on_bad_days": 0.212102609809473,
+   "mean_age_days": 258.32498048725904
+  },
+  "ours": {
+   "days_with_weight": 184,
+   "effective_days": 138.3739837398373,
+   "share_last_28_days": 0.28049353701527635,
+   "share_older_than_pooled_window": 0.0,
+   "share_on_bad_days": 0.19712103407755577,
+   "mean_age_days": 61.99999999999996
+  },
+  "ours_state": {
+   "days_with_weight": 97,
+   "effective_days": 71.57591730600734,
+   "share_last_28_days": 0.12051835853131758,
+   "share_older_than_pooled_window": 0.3534692224622028,
+   "share_on_bad_days": 1.0,
+   "mean_age_days": 163.33833693304524
+  }
+ },
+ "per_score": {
+  "split": {
+   "effective_scores": 12240.000000000004,
+   "scores_with_weight": 12240,
+   "share_same_hour_of_day": 0.041666666666666664,
+   "largest_single_score_share": 8.169934640522875e-05
+  },
+  "nexcp": {
+   "effective_scores": 195.8282306035109,
+   "scores_with_weight": 480,
+   "share_same_hour_of_day": 0.03702908730974589,
+   "largest_single_score_share": 0.010080983456438188
+  },
+  "hopcpt": {
+   "effective_scores": 3258.33392748721,
+   "scores_with_weight": 12240,
+   "share_same_hour_of_day": 0.08768424635012517,
+   "largest_single_score_share": 0.0012392407198608807
+  },
+  "distmatch": {
+   "effective_scores": 3321.5299856832794,
+   "scores_with_weight": 4522,
+   "share_same_hour_of_day": 0.041288070510316445,
+   "largest_single_score_share": 0.0008365165568312651
+  },
+  "distmatch_thr05": {
+   "effective_scores": 6811.400585225508,
+   "scores_with_weight": 12238,
+   "share_same_hour_of_day": 0.04467128723334643,
+   "largest_single_score_share": 0.0005711429456624138
+  },
+  "ours": {
+   "effective_scores": 3320.9756097560958,
+   "scores_with_weight": 4416,
+   "share_same_hour_of_day": 0.04166666666666666,
+   "largest_single_score_share": 0.00045045045045045073
+  },
+  "ours_state": {
+   "effective_scores": 1717.822015344176,
+   "scores_with_weight": 2328,
+   "share_same_hour_of_day": 0.04166666666666667,
+   "largest_single_score_share": 0.0008459323254139677
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "series": 311,
+ "days": 273991,
+ "stated_bounds_equal": 311,
+ "certification_agrees": 273991,
+ "certified_days": 137465,
+ "level_max_abs_diff": 0.0,
+ "coverage_max_abs_diff": 0.0,
+ "qualifying_series": 168,
+ "quarters": 1566,
+ "quarters_below_080": 0.01532567049808429,
+ "median_level": 0.88901
+}

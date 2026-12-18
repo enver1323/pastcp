@@ -1,0 +1,514 @@
+{
+ "series": 8,
+ "common": 8,
+ "blocks": 178,
+ "block_days": 28,
+ "interval": "ci_cal",
+ "qualifying": {
+  "pooled": 8,
+  "offset_lo": 8,
+  "offset_hi": 8,
+  "state": 8
+ },
+ "effect": {
+  "est": -0.05265697310409287,
+  "ci_cal": [
+   -0.057342632907628754,
+   -0.0479999522954465
+  ],
+  "ci_two": [
+   -0.061858991673911415,
+   -0.04335177455269777
+  ],
+  "n": 8,
+  "share_positive": 0.0,
+  "share_positive_lower_bound": 0.0
+ },
+ "effect_vs_good": {
+  "est": -0.061408581232203135,
+  "ci_cal": [
+   -0.06673357506290165,
+   -0.055914722956319295
+  ],
+  "ci_two": [
+   -0.07215886956692688,
+   -0.05042749718729963
+  ],
+  "n": 8
+ },
+ "pooled_level": 0.867516,
+ "pooled_cov_all": {
+  "est": 0.8000247253081351,
+  "ci_cal": [
+   0.7992198240690105,
+   0.8008975976729521
+  ],
+  "ci_two": [
+   0.7991815019378365,
+   0.800922540884813
+  ],
+  "n": 8
+ },
+ "offset": {
+  "median": 0.17,
+  "mean": 0.15250000000000002
+ },
+ "unpaid": {
+  "est": -0.20515697310409287,
+  "ci_cal": [
+   -0.20984263290762875,
+   -0.20049995229544645
+  ],
+  "ci_two": [
+   -0.23211456980231504,
+   -0.17810897686629076
+  ],
+  "n": 8,
+  "share_exceeded": 0.0
+ },
+ "rules": {
+  "pooled": {
+   "series": 8,
+   "good": {
+    "est": -0.008726882819975213,
+    "ci_cal": [
+     -0.009863239849657583,
+     -0.007518027249582017
+    ],
+    "ci_two": [
+     -0.010535272558277655,
+     -0.00680220337002379
+    ],
+    "n": 8,
+    "share_certified": 0.9672588459844369,
+    "promise_median": 0.8,
+    "coverage": 0.7912821291236591,
+    "below": 8,
+    "sig_iid": 8,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "bad": {
+    "est": 0.052681698412227834,
+    "ci_cal": [
+     0.047886487615777316,
+     0.05759392645095925
+    ],
+    "ci_two": [
+     0.043462921475634166,
+     0.06195828095260687
+    ],
+    "n": 8,
+    "share_certified": 0.9699555555555556,
+    "promise_median": 0.8,
+    "coverage": 0.8528073069403713,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "parity": {
+    "est": 0.057045139822215436,
+    "ci_cal": [
+     0.05188526600094437,
+     0.06209586902417056
+    ],
+    "ci_two": [
+     0.04693596868635986,
+     0.067032559896765
+    ],
+    "n": 8
+   },
+   "bad_minus_good": {
+    "est": 0.06140858123220304,
+    "ci_cal": [
+     0.05591472295631936,
+     0.06673357506290156
+    ],
+    "ci_two": [
+     0.050427497187299615,
+     0.07215886956692699
+    ],
+    "n": 8
+   }
+  },
+  "offset_lo": {
+   "series": 8,
+   "good": {
+    "est": 0.07762240639251936,
+    "ci_cal": [
+     0.07404107220766337,
+     0.08098850986530685
+    ],
+    "ci_two": [
+     0.07371631531076374,
+     0.08140437588332179
+    ],
+    "n": 8,
+    "share_certified": 0.9672588459844369,
+    "promise_median": 0.8,
+    "coverage": 0.877619660291439,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "bad": {
+    "est": 0.1673460571380262,
+    "ci_cal": [
+     0.1573023060265641,
+     0.1766701092534092
+    ],
+    "ci_two": [
+     0.1373340117458422,
+     0.19747398279819492
+    ],
+    "n": 8,
+    "share_certified": 0.9699555555555556,
+    "promise_median": 0.63,
+    "coverage": 0.8151194475806451,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "parity": {
+    "est": 0.12853485394176653,
+    "ci_cal": [
+     0.11889983749319692,
+     0.1376184407189185
+    ],
+    "ci_two": [
+     0.09885026136550273,
+     0.15870387645332973
+    ],
+    "n": 8
+   },
+   "bad_minus_good": {
+    "est": 0.08972365074550684,
+    "ci_cal": [
+     0.08021876543860504,
+     0.09865320183609465
+    ],
+    "ci_two": [
+     0.05989639166273522,
+     0.11993598718362862
+    ],
+    "n": 8
+   }
+  },
+  "offset_hi": {
+   "series": 8,
+   "good": {
+    "est": 0.07762240639251936,
+    "ci_cal": [
+     0.07404107220766337,
+     0.08098850986530685
+    ],
+    "ci_two": [
+     0.07371631531076374,
+     0.08140437588332179
+    ],
+    "n": 8,
+    "share_certified": 0.9672588459844369,
+    "promise_median": 0.8,
+    "coverage": 0.877619660291439,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "bad": {
+    "est": 0.11391616432584264,
+    "ci_cal": [
+     0.10610542138734992,
+     0.12146194187945955
+    ],
+    "ci_two": [
+     0.1061356834772705,
+     0.12134830886645284
+    ],
+    "n": 1,
+    "share_certified": 0.1265777777777778,
+    "promise_median": 0.8,
+    "coverage": 0.9139161643258429,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "parity": {
+    "est": 0.07620732630628277,
+    "ci_cal": [
+     0.06838201225809484,
+     0.08376339246630905
+    ],
+    "ci_two": [
+     0.06841174293665712,
+     0.08359448117682348
+    ],
+    "n": 1
+   },
+   "bad_minus_good": {
+    "est": 0.03849848828672289,
+    "ci_cal": [
+     0.030385499228339732,
+     0.046348707224052946
+    ],
+    "ci_two": [
+     0.030264366604398782,
+     0.046261455082565496
+    ],
+    "n": 1
+   }
+  },
+  "state": {
+   "series": 8,
+   "good": {
+    "est": 0.09523749066048476,
+    "ci_cal": [
+     0.09135780827565368,
+     0.09880604551568704
+    ],
+    "ci_two": [
+     0.08945396325857928,
+     0.10094144195261191
+    ],
+    "n": 8,
+    "share_certified": 0.4798414329760681,
+    "promise_median": 0.8,
+    "coverage": 0.8940573672357873,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "bad": {
+    "est": NaN,
+    "ci_cal": [
+     NaN,
+     NaN
+    ],
+    "ci_two": [
+     NaN,
+     NaN
+    ],
+    "n": 0,
+    "share_certified": 0.0,
+    "promise_median": null,
+    "coverage": null,
+    "below": 0,
+    "sig_iid": 0,
+    "truly_below": {
+     "est": null,
+     "ci": null,
+     "tau": null
+    }
+   },
+   "parity": {
+    "est": NaN,
+    "ci_cal": [
+     NaN,
+     NaN
+    ],
+    "ci_two": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "bad_minus_good": {
+    "est": NaN,
+    "ci_cal": [
+     NaN,
+     NaN
+    ],
+    "ci_two": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   }
+  }
+ },
+ "sufficiency": {
+  "state|good|days since the last bad day": {
+   "state_margin": 0.09405736723578724,
+   "days": 16341,
+   "worst_cell": "4--7 days after",
+   "cell_days": 3735,
+   "shortfall": 0.006618730823471364,
+   "ci": [
+    0.003628282579435113,
+    0.011895015051931137
+   ],
+   "cells": {
+    "first good day after a bad one": 0.09605541577825154,
+    "2--3 days after": 0.0987156035598705,
+    "4--7 days after": 0.08743863641231588,
+    "8--30 days after": 0.09548479288389508,
+    "over 30 days after": 0.0926080864714086
+   }
+  },
+  "state|good|the weekday": {
+   "state_margin": 0.09405736723578724,
+   "days": 16341,
+   "worst_cell": "place 2 in the week",
+   "cell_days": 2516,
+   "shortfall": 0.04754171540748841,
+   "ci": [
+    0.04133296461499392,
+    0.054567980687208896
+   ],
+   "cells": {
+    "place 0 in the week": 0.1361978327922078,
+    "place 1 in the week": 0.12494964466800798,
+    "place 2 in the week": 0.04651565182829883,
+    "place 3 in the week": 0.07761423648648647,
+    "place 4 in the week": 0.08568472182786152,
+    "place 5 in the week": 0.07947341542506567,
+    "place 6 in the week": 0.10518445149911813
+   }
+  },
+  "state|bad|a run of bad days": {
+   "state_margin": NaN,
+   "days": 0,
+   "worst_cell": "--",
+   "cell_days": 0,
+   "shortfall": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "cells": {}
+  },
+  "state|bad|the weekday": {
+   "state_margin": NaN,
+   "days": 0,
+   "worst_cell": "--",
+   "cell_days": 0,
+   "shortfall": NaN,
+   "ci": [
+    NaN,
+    NaN
+   ],
+   "cells": {}
+  },
+  "pooled|good|days since the last bad day": {
+   "state_margin": -0.008717870876340874,
+   "days": 32940,
+   "worst_cell": "over 30 days after",
+   "cell_days": 810,
+   "shortfall": 0.02250640895905013,
+   "ci": [
+    0.017291217528902617,
+    0.03191261667886183
+   ],
+   "cells": {
+    "first good day after a bad one": 0.05252379704829266,
+    "2--3 days after": 0.012222486520773814,
+    "4--7 days after": -0.026822395035544615,
+    "8--30 days after": -0.023061513806706162,
+    "over 30 days after": -0.031224279835391004
+   }
+  },
+  "pooled|good|the weekday": {
+   "state_margin": -0.008717870876340874,
+   "days": 32940,
+   "worst_cell": "place 2 in the week",
+   "cell_days": 5076,
+   "shortfall": 0.09015591425630955,
+   "ci": [
+    0.0816051523368259,
+    0.09838109561624356
+   ],
+   "cells": {
+    "place 0 in the week": 0.050859192525859145,
+    "place 1 in the week": 0.022767419038272774,
+    "place 2 in the week": -0.09887378513265042,
+    "place 3 in the week": -0.035286395217321104,
+    "place 4 in the week": -0.008185775416851164,
+    "place 5 in the week": -0.012510921799912676,
+    "place 6 in the week": 0.01856876098418273
+   }
+  },
+  "pooled|bad|a run of bad days": {
+   "state_margin": 0.0528073069403714,
+   "days": 5456,
+   "worst_cell": "first bad day",
+   "cell_days": 3815,
+   "shortfall": 0.012232820264967345,
+   "ci": [
+    0.008936959325882699,
+    0.01608200968069348
+   ],
+   "cells": {
+    "first bad day": 0.04057448667540405,
+    "second or later bad day in a row": 0.08124619134673976
+   }
+  },
+  "pooled|bad|the weekday": {
+   "state_margin": 0.0528073069403714,
+   "days": 5456,
+   "worst_cell": "place 2 in the week",
+   "cell_days": 405,
+   "shortfall": 0.05229290364819038,
+   "ci": [
+    0.026509594002929574,
+    0.0871981619942473
+   ],
+   "cells": {
+    "place 0 in the week": 0.10914469235970245,
+    "place 1 in the week": 0.09234348561759724,
+    "place 2 in the week": 0.000514403292181019,
+    "place 3 in the week": 0.04669985250737459,
+    "place 4 in the week": 0.03148052395725607,
+    "place 5 in the week": 0.036043733921352385,
+    "place 6 in the week": 0.07629371877230545
+   }
+  },
+  "none|all|the previous day was bad": {
+   "state_margin": 2.474216064168413e-05,
+   "days": 38396,
+   "worst_cell": "the previous day was bad",
+   "cell_days": 5456,
+   "shortfall": -0.052782564779729715,
+   "ci": [
+    -0.05749385092398981,
+    -0.04810740207869348
+   ]
+  },
+  "none|all|a second or later bad day in a row": {
+   "state_margin": 2.474216064168413e-05,
+   "days": 38396,
+   "worst_cell": "a second or later bad day in a row",
+   "cell_days": 1641,
+   "shortfall": -0.08122144918609807,
+   "ci": [
+    -0.08883361801752794,
+    -0.0738937730669942
+   ]
+  }
+ }
+}

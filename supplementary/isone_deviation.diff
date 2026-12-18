@@ -1,0 +1,51 @@
+--- revision_state_account.hashed.py	2026-12-15 17:14:55.577693978 +0900
++++ revision_state_account.py	2026-12-15 17:14:55.601001158 +0900
+@@ -102,6 +102,8 @@
+ 
+ def ci(x):
+     x = x[np.isfinite(x)]
++    if len(x) == 0:                                   # a quantity with no eligible series: no interval (added after the sixth run's
++        return [float("nan"), float("nan")]           # first launch stopped here; see isone_deviation.md)
+     return [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]
+ 
+ 
+@@ -244,6 +246,10 @@
+                     short.append(base - m)
+                     sizes.append(k)
+                 short = np.array(short)
++                if not np.isfinite(short[:, 0]).any():                # no certified day of this state: nothing to compare
++                    res["sufficiency"][f"{r}|{lab}|{name}"] = dict(state_margin=float("nan"), days=n_base, worst_cell="--", cell_days=0,
++                                                                     shortfall=float("nan"), ci=[float("nan"), float("nan")], cells={})
++                    continue
+                 j = int(np.nanargmax(short[:, 0]))
+                 res["sufficiency"][f"{r}|{lab}|{name}"] = dict(state_margin=float(base[0]), days=n_base, worst_cell=cells[j][0], cell_days=sizes[j],
+                                                                  shortfall=float(short[j, 0]), ci=ci(np.nanmax(short[:, 1:], axis=0)),
+@@ -260,9 +266,15 @@
+ 
+ 
+ def fmt(s, key, d=3):
++    if s["est"] is None or s["est"] != s["est"]:
++        return "--"
+     return f"${s['est']:+.{d}f}$ ({s[key][0]:+.{d}f}, {s[key][1]:+.{d}f})"
+ 
+ 
++def f2(v):
++    return "--" if v is None or v != v else f"{v:.2f}"
++
++
+ def tex(res, out, order=("pooled", "offset_lo", "offset_hi", "state", "runS")):
+     key = res["interval"]
+     cols = [r for r in order if r in res["rules"]]
+@@ -276,10 +288,10 @@
+     rows = [("set aside for a bad day's effect", [budget[c] for c in cols]),
+             ("series", [str(R[c]["series"]) for c in cols]),
+             ("\\emph{after a good day}: days certified", [f"{100 * R[c]['good']['share_certified']:.0f}\\%" for c in cols]),
+-            ("\\quad promise (median)", [f"{R[c]['good']['promise_median']:.2f}" for c in cols]),
++            ("\\quad promise (median)", [f2(R[c]["good"]["promise_median"]) for c in cols]),
+             ("\\quad margin, mean over series", [fmt(R[c]["good"], key) for c in cols]),
+             ("\\emph{after a bad day}: days certified", [f"{100 * R[c]['bad']['share_certified']:.0f}\\%" for c in cols]),
+-            ("\\quad promise (median)", [f"{R[c]['bad']['promise_median']:.2f}" for c in cols]),
++            ("\\quad promise (median)", [f2(R[c]["bad"]["promise_median"]) for c in cols]),
+             ("\\quad margin, mean over series", [fmt(R[c]["bad"], key) for c in cols]),
+             ("\\quad less half the good-day margin", [fmt(R[c]["parity"], key) for c in cols]),
+             ("\\quad series truly below (model)", [tb(R[c]["bad"]) for c in cols])]
